@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="WoW Classic Hub karakterler sayfası.">
+    <meta name="description" content="World of Warcraft Classic Era fraksiyonlarını, ırklarını, sınıflarını ve uzmanlıklarını keşfet.">
     <title>Karakterler | WoW Classic Hub</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
@@ -31,21 +31,162 @@
 
     <main id="main-content">
       <div class="page-shell">
-        <section class="page-hero" aria-labelledby="page-title">
-          <div class="hero-copy">
-            <p class="eyebrow">02 — Seçim</p>
-            <h1 class="page-title" id="page-title">Karakterler</h1>
+        <section class="character-intro" aria-labelledby="page-title">
+          <p class="eyebrow">World of Warcraft Classic Era</p>
+          <h1 id="page-title">Yolunu seç.</h1>
+          <p>Fraksiyonundan uzmanlığına uzanan kendi karakter rehberini kur.</p>
+        </section>
+
+        <section class="character-explorer" id="character-explorer" aria-label="Karakter keşif rehberi">
+          <p class="character-status" id="character-loading" role="status" aria-live="polite">Karakter bilgileri yükleniyor…</p>
+          <div class="character-error" id="character-error" role="alert" hidden>
+            <p>Karakter bilgileri yüklenemedi. Sayfayı yerel bir sunucudan açıp yeniden deneyin.</p>
+            <button class="reset-button" id="retry-load" type="button">Yeniden dene</button>
+          </div>
+
+          <div class="browser-content" id="browser-content" hidden>
+            <form class="explorer-filters" id="character-filters" aria-label="Karakter filtreleri">
+              <label class="filter-field" for="faction-filter">
+                <span>Fraksiyon</span>
+                <select id="faction-filter" name="faction">
+                  <option value="">Tüm fraksiyonlar</option>
+                </select>
+              </label>
+              <label class="filter-field" for="race-filter">
+                <span>Irk</span>
+                <select id="race-filter" name="race" disabled>
+                  <option value="">Tüm ırklar</option>
+                </select>
+              </label>
+              <label class="filter-field" for="role-filter">
+                <span>Ana rol</span>
+                <select id="role-filter" name="role">
+                  <option value="">Tüm roller</option>
+                </select>
+              </label>
+              <div class="explorer-filter-actions">
+                <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+                <button class="reset-button" id="reset-filters" type="button">Seçimleri sıfırla</button>
+              </div>
+            </form>
+
+            <nav class="explorer-breadcrumbs" id="explorer-breadcrumbs" aria-label="Seçim yolu" hidden></nav>
+
+            <section class="explorer-stage faction-start-stage" id="faction-choice-view" aria-labelledby="faction-heading">
+              <div class="explorer-heading">
+                <div>
+                  <p class="section-index">İlk karar</p>
+                  <h2 id="faction-heading">Fraksiyonunu seç.</h2>
+                </div>
+                <p>Her tarafın kendine ait ırkları ve Classic Era sınıf seçenekleri var.</p>
+              </div>
+              <div class="faction-choice-list" id="faction-choice-list"></div>
+            </section>
+
+            <section class="explorer-stage faction-detail-stage" id="faction-detail-view" aria-labelledby="faction-detail-name" hidden>
+              <header class="faction-banner">
+                <img class="faction-landscape" id="faction-landscape" src="img/characters/alliance-landscape.webp" alt="Alliance için temsili özgün manzara illüstrasyonu">
+                <div class="faction-banner-copy">
+                  <p class="detail-label">Fraksiyon</p>
+                  <h2 id="faction-detail-name"></h2>
+                  <p id="faction-detail-summary"></p>
+                  <span class="faction-race-count" id="faction-race-count"></span>
+                </div>
+              </header>
+
+              <section class="race-stage" aria-labelledby="race-heading">
+                <div class="explorer-heading">
+                  <div>
+                    <p class="section-index">İkinci karar</p>
+                    <h3 id="race-heading">Irkını seç.</h3>
+                  </div>
+                  <p class="illustration-note">Portreler temsili özgün illüstrasyonlardır; karakter özelleştirmesini veya oyun içi görünümü birebir göstermez.</p>
+                </div>
+                <div class="race-choice-list" id="race-choice-list"></div>
+              </section>
+
+              <section class="class-stage" id="class-stage" aria-labelledby="class-heading" hidden>
+                <div class="selected-race-line">
+                  <div>
+                    <p class="detail-label">Seçilen ırk</p>
+                    <h3 id="active-race-name"></h3>
+                  </div>
+                  <button class="text-button" id="change-race" type="button">Başka ırk seç <span aria-hidden="true">↗</span></button>
+                </div>
+
+                <div class="class-stage-layout">
+                  <section class="class-picker" aria-labelledby="class-heading">
+                    <div class="explorer-heading class-picker-heading">
+                      <div>
+                        <p class="section-index">Üçüncü karar</p>
+                        <h3 id="class-heading">Sınıfını seç.</h3>
+                      </div>
+                      <p>Bu ırkla oynanabilen sınıflar.</p>
+                    </div>
+                    <div class="class-choice-list" id="class-choice-list" aria-label="Bu ırkla oynanabilen sınıflar"></div>
+                    <p class="empty-results" id="empty-results" role="status" hidden>Bu ırk ve rol filtresine uygun sınıf bulunamadı. Rol filtresini değiştir ya da sıfırla.</p>
+                  </section>
+
+                  <section class="class-detail" id="class-detail" aria-labelledby="selected-class-name" hidden>
+                    <header class="class-detail-header">
+                      <div class="class-art-frame">
+                        <div class="atlas-portrait class-art" id="class-art" role="img"></div>
+                        <p class="portrait-caption" id="portrait-caption">Temsili özgün illüstrasyon</p>
+                      </div>
+                      <div class="class-detail-intro">
+                        <p class="detail-label">Classic Era sınıfı</p>
+                        <h3 id="selected-class-name" aria-live="polite"></h3>
+                        <p class="class-summary" id="class-summary"></p>
+                        <div class="race-summary">
+                          <h4>Oynanabilir ırklar</h4>
+                          <ul class="race-tag-list" id="race-tag-list"></ul>
+                        </div>
+                      </div>
+                    </header>
+
+                    <section class="specialization-section" aria-labelledby="specialization-heading">
+                      <div class="detail-section-heading">
+                        <div>
+                          <p class="section-index">Dördüncü karar</p>
+                          <h4 id="specialization-heading">Talent uzmanlığı</h4>
+                        </div>
+                        <p>Seçim portreyi ve rol ayrıntılarını günceller.</p>
+                      </div>
+                      <div class="specialization-choice-list" id="specialization-choice-list"></div>
+                    </section>
+
+                    <section class="specialization-focus" id="specialization-focus" aria-labelledby="specialization-focus-name" aria-live="polite" hidden>
+                      <div class="specialization-focus-copy">
+                        <p class="detail-label">Grup içindeki temel rol</p>
+                        <h4 id="specialization-focus-name"></h4>
+                        <div class="role-badge-list" id="specialization-roles"></div>
+                        <p id="specialization-description"></p>
+                        <p class="specialization-note" id="specialization-note" hidden></p>
+                      </div>
+                    </section>
+
+                    <aside class="leveling-advice" aria-labelledby="leveling-heading">
+                      <span class="leveling-mark" aria-hidden="true">✦</span>
+                      <div>
+                        <h4 id="leveling-heading">Leveling önerisi</h4>
+                        <p id="leveling-advice-text"></p>
+                      </div>
+                    </aside>
+                  </section>
+                </div>
+              </section>
+            </section>
           </div>
         </section>
-        <section class="content-section" aria-labelledby="characters-section-title">
-          <div class="section-heading">
-            <div>
-              <p class="section-index">Kendi yolunu bul</p>
-              <h2 id="characters-section-title">İçerik alanı</h2>
-            </div>
-          </div>
-          <!-- Öğrenci: Kaynakları kontrol edip bu sayfanın içeriğini yaz. -->
-          <article class="page-placeholder" aria-label="Karakterler içeriği için ayrılmış alan"></article>
+
+        <section class="character-sources" aria-labelledby="character-sources-heading">
+          <h2 id="character-sources-heading">Kaynaklar</h2>
+          <ul>
+            <li><a class="character-source-link" href="https://worldofwarcraft.blizzard.com/en-us/news/23090134">WoW Classic Primer for New Players — Blizzard <span aria-hidden="true">↗</span></a></li>
+            <li><a class="character-source-link" href="https://www.wowhead.com/classic/guide/classic-wow-classes-and-talent-overview">Classic Class and Talent Overview — Wowhead <span aria-hidden="true">↗</span></a></li>
+            <li><a class="character-source-link" href="https://www.wowhead.com/classic/guide/classic-wow-leveling">Classic WoW Leveling Guide — Wowhead <span aria-hidden="true">↗</span></a></li>
+            <li><a class="character-source-link" href="https://www.wowhead.com/classic/guide/classes/druid/overview-basics">Druid Class Overview — Wowhead <span aria-hidden="true">↗</span></a></li>
+          </ul>
         </section>
       </div>
     </main>

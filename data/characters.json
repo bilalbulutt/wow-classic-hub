@@ -1,0 +1,152 @@
+{
+  "roles": [
+    { "id": "tank", "name": "Tank", "symbol": "⬟" },
+    { "id": "dps", "name": "DPS", "symbol": "✦" },
+    { "id": "healer", "name": "Healer", "symbol": "✚" }
+  ],
+  "factions": [
+    {
+      "id": "alliance",
+      "name": "Alliance",
+      "mark": "A",
+      "summary": "İnsanlar, cüceler, gnomlar ve gece elfleri bu fraksiyonda bir araya gelir. Classic Era'da Paladin Alliance'a özeldir.",
+      "raceIds": ["human", "dwarf", "gnome", "night-elf"]
+    },
+    {
+      "id": "horde",
+      "name": "Horde",
+      "mark": "H",
+      "summary": "Orklar, taurenler, troller ve Undead bu fraksiyonda yer alır. Classic Era'da Shaman Horde'a özeldir.",
+      "raceIds": ["orc", "tauren", "troll", "undead"]
+    }
+  ],
+  "races": [
+    { "id": "human", "name": "İnsan", "factionId": "alliance", "classIds": ["mage", "paladin", "priest", "rogue", "warlock", "warrior"] },
+    { "id": "dwarf", "name": "Cüce", "factionId": "alliance", "classIds": ["hunter", "paladin", "priest", "rogue", "warrior"] },
+    { "id": "gnome", "name": "Gnom", "factionId": "alliance", "classIds": ["mage", "rogue", "warlock", "warrior"] },
+    { "id": "night-elf", "name": "Gece Elfi", "factionId": "alliance", "classIds": ["druid", "hunter", "priest", "rogue", "warrior"] },
+    { "id": "orc", "name": "Ork", "factionId": "horde", "classIds": ["hunter", "rogue", "shaman", "warlock", "warrior"] },
+    { "id": "tauren", "name": "Tauren", "factionId": "horde", "classIds": ["druid", "hunter", "shaman", "warrior"] },
+    { "id": "troll", "name": "Trol", "factionId": "horde", "classIds": ["hunter", "mage", "priest", "rogue", "shaman", "warrior"] },
+    { "id": "undead", "name": "Undead", "factionId": "horde", "classIds": ["mage", "priest", "rogue", "warlock", "warrior"] }
+  ],
+  "classes": [
+    {
+      "id": "druid",
+      "name": "Druid",
+      "mark": "DR",
+      "raceIds": ["night-elf", "tauren"],
+      "summary": "Form değiştirerek yakın dövüş, büyü, tanklık ve iyileştirme arasında esneklik sunar.",
+      "levelingAdvice": "Feral Combat'a ağırlık vermek, Kedi formunda solo hasar ve Ayı formunda dungeon tanklığı arasında geçiş sağlar.",
+      "specializations": [
+        { "id": "balance", "name": "Balance", "roles": ["dps"], "description": "Doğa ve gizemli güçleri kullanarak uzaktan büyü hasarı verir." },
+        { "id": "feral-combat", "name": "Feral Combat", "roles": ["dps", "tank"], "description": "Aynı talent ağacı Kedi formunda yakın dövüş DPS, Ayı formunda Tank rolü sunar.", "roleNote": "Hangi rolün öne çıktığı formuna, ekipmanına ve talent dağılımına bağlıdır." },
+        { "id": "restoration", "name": "Restoration", "roles": ["healer"], "description": "Doğa büyüleriyle grup arkadaşlarının sağlığını yeniler." }
+      ]
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "mark": "HU",
+      "raceIds": ["dwarf", "night-elf", "orc", "tauren", "troll"],
+      "summary": "Menzilli silahlar ve evcil hayvanıyla uzaktan fiziksel hasar verir; solo görevlerde esnektir.",
+      "levelingAdvice": "Beast Mastery ağırlığıyla ilerlemek, evcil hayvanını güçlendirir ve solo görevlerde düşmanların dikkatini ondan uzak tutmana yardımcı olur.",
+      "specializations": [
+        { "id": "beast-mastery", "name": "Beast Mastery", "roles": ["dps"], "description": "Evcil hayvanının gücünü ve savaş katkısını artırır." },
+        { "id": "marksmanship", "name": "Marksmanship", "roles": ["dps"], "description": "Menzilli silah saldırılarını ve doğrudan hasarı öne çıkarır." },
+        { "id": "survival", "name": "Survival", "roles": ["dps"], "description": "Tuzaklar ve hayatta kalma odaklı yeteneklerle fiziksel hasar verir." }
+      ]
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "mark": "MA",
+      "raceIds": ["gnome", "human", "troll", "undead"],
+      "summary": "Arcane, Fire ve Frost büyüleriyle uzaktan hasar verir; kontrol ve grup araçları sunar.",
+      "levelingAdvice": "Frost ağırlıklı bir yol, yavaşlatma ve kontrol büyüleriyle düşmanları yönetmeyi kolaylaştırır.",
+      "specializations": [
+        { "id": "arcane", "name": "Arcane", "roles": ["dps"], "description": "Arcane büyüleri ve mana yönetimi çevresinde şekillenir." },
+        { "id": "fire", "name": "Fire", "roles": ["dps"], "description": "Ateş büyüleriyle yüksek doğrudan ve alan hasarı verir." },
+        { "id": "frost", "name": "Frost", "roles": ["dps"], "description": "Buz hasarına yavaşlatma ve kontrol yetenekleri eşlik eder." }
+      ]
+    },
+    {
+      "id": "paladin",
+      "name": "Paladin",
+      "mark": "PA",
+      "raceIds": ["dwarf", "human"],
+      "summary": "Alliance'a özgü destek sınıfı; farklı talent ağaçlarıyla iyileştirme, tanklık veya hasar rollerine yönelir.",
+      "levelingAdvice": "Solo görevlerde Retribution ile başlayabilir, grup içinde iyileştirme gerektiğinde Holy yetenekleri ve uygun ekipmanla destek verebilirsin.",
+      "specializations": [
+        { "id": "holy", "name": "Holy", "roles": ["healer"], "description": "Holy Light büyüleriyle güçlü grup iyileştirmesi ve destek sağlar." },
+        { "id": "protection", "name": "Protection", "roles": ["tank"], "description": "Savunma ve tehdit oluşturan yeteneklerle özellikle dungeon tanklığına yönelir." },
+        { "id": "retribution", "name": "Retribution", "roles": ["dps"], "description": "Silah saldırıları ve Holy hasarıyla düşmanlara karşılık verir." }
+      ]
+    },
+    {
+      "id": "priest",
+      "name": "Priest",
+      "mark": "PR",
+      "raceIds": ["dwarf", "human", "night-elf", "troll", "undead"],
+      "summary": "Kutsal büyülerle iyileştirme ve koruma, Shadow büyüleriyle uzaktan hasar sunar.",
+      "levelingAdvice": "Solo görevlerde Shadow ağırlıklı ilerlemek hasarını destekler; grup içeriklerinde Discipline veya Holy ile iyileştirmeye yönelebilirsin.",
+      "specializations": [
+        { "id": "discipline", "name": "Discipline", "roles": ["healer"], "description": "İyileştirmeyi koruma ve destek yetenekleriyle birleştirir." },
+        { "id": "holy", "name": "Holy", "roles": ["healer"], "description": "Doğrudan ve alan iyileştirmesi için geniş bir büyü seçeneği sunar." },
+        { "id": "shadow", "name": "Shadow", "roles": ["dps"], "description": "Shadow büyüleriyle doğrudan ve zaman içinde uzaktan hasar verir." }
+      ]
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "mark": "RO",
+      "raceIds": ["dwarf", "gnome", "human", "night-elf", "orc", "troll", "undead"],
+      "summary": "Stealth, combo point saldırıları ve yakın dövüş hasarı üzerine kurulu çevik bir sınıftır.",
+      "levelingAdvice": "Combat, düzenli silah hasarı ve güçlü saldırılarla anlaşılır bir leveling rotası sunar; yeni silah seçeneklerini de takip et.",
+      "specializations": [
+        { "id": "assassination", "name": "Assassination", "roles": ["dps"], "description": "Zehirler, combo point'ler ve bitirici saldırılarla tek hedef hasarı verir." },
+        { "id": "combat", "name": "Combat", "roles": ["dps"], "description": "Silah kullanımını ve sürekli yakın dövüş hasarını öne çıkarır." },
+        { "id": "subtlety", "name": "Subtlety", "roles": ["dps"], "description": "Stealth, kontrol ve fırsat kollayan saldırılar üzerinde durur." }
+      ]
+    },
+    {
+      "id": "shaman",
+      "name": "Shaman",
+      "mark": "SH",
+      "raceIds": ["orc", "tauren", "troll"],
+      "summary": "Horde'a özgü totem destekli sınıf; element büyüsü, yakın dövüş ve iyileştirme seçenekleri bulunur.",
+      "levelingAdvice": "Enhancement ağırlığı ve silah güçlendirmeleriyle yakın dövüşe odaklanabilirsin; iyileştirme araçlarını grup görevleri için hazır tut.",
+      "specializations": [
+        { "id": "elemental", "name": "Elemental", "roles": ["dps"], "description": "Lightning ve diğer element büyüleriyle uzaktan hasar verir.", "roleNote": "Bazı Elemental/Restoration hibrit talent dağılımları şifa araçlarını da güçlendirebilir." },
+        { "id": "enhancement", "name": "Enhancement", "roles": ["dps"], "description": "Silah saldırılarını ve element güçlendirmelerini öne çıkarır." },
+        { "id": "restoration", "name": "Restoration", "roles": ["healer"], "description": "Tek hedef ve grup iyileştirmesiyle destek verir." }
+      ]
+    },
+    {
+      "id": "warlock",
+      "name": "Warlock",
+      "mark": "WL",
+      "raceIds": ["gnome", "human", "orc", "undead"],
+      "summary": "Demon pet'leri, lanetler ve Shadow/Fire büyüleriyle uzaktan hasar verir.",
+      "levelingAdvice": "Affliction ağırlıklı yeteneklerle ilerlemek, zaman içinde hasar veren büyüler ve pet desteğiyle solo görevleri kolaylaştırır.",
+      "specializations": [
+        { "id": "affliction", "name": "Affliction", "roles": ["dps"], "description": "Lanetler ve zaman içinde hasar veren büyüler üzerinde durur." },
+        { "id": "demonology", "name": "Demonology", "roles": ["dps"], "description": "Demon pet'lerini ve onların savaş katkısını güçlendirir." },
+        { "id": "destruction", "name": "Destruction", "roles": ["dps"], "description": "Doğrudan Shadow ve Fire büyü hasarını öne çıkarır." }
+      ]
+    },
+    {
+      "id": "warrior",
+      "name": "Warrior",
+      "mark": "WA",
+      "raceIds": ["dwarf", "gnome", "human", "night-elf", "orc", "tauren", "troll", "undead"],
+      "summary": "Silah kullanımı ve Rage kaynağıyla hem yakın dövüş hasarı hem tanklık üstlenebilir.",
+      "levelingAdvice": "Arms ve iki elli silahlar leveling için yaygın bir yoldur. Silahını güncel tutmak yakın dövüş hasarını belirgin biçimde etkiler.",
+      "specializations": [
+        { "id": "arms", "name": "Arms", "roles": ["dps"], "description": "İki elli silahlar ve güçlü anlık saldırılarla yakın dövüş hasarı verir.", "roleNote": "Savunma duruşu ve kalkanla bazı leveling dungeonlarında tanklık da üstlenebilir; talent ağacının ana rolü DPS'tir." },
+        { "id": "fury", "name": "Fury", "roles": ["dps"], "description": "Hızlı saldırılar ve çoğunlukla çift silah kullanımıyla sürekli hasar verir." },
+        { "id": "protection", "name": "Protection", "roles": ["tank"], "description": "Kalkan, savunma yetenekleri ve tehdit yönetimiyle Tank rolüne odaklanır." }
+      ]
+    }
+  ]
+}
