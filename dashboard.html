@@ -23,6 +23,7 @@
           <a href="index.html">Ana Sayfa</a>
           <a href="getting-started.html">Başlangıç Rehberi</a>
           <a href="characters.html">Karakterler</a>
+          <a href="leveling.html">Leveling</a>
           <a href="addons.html">Addonlar</a>
           <a href="dashboard.html" aria-current="page">Macera Paneli</a>
         </nav>
@@ -33,19 +34,29 @@
       <div class="page-shell">
         <section class="page-hero" aria-labelledby="page-title">
           <div class="hero-copy">
-            <p class="eyebrow">04 — Kişisel alan</p>
             <h1 class="page-title" id="page-title">Macera Paneli</h1>
+            <p class="page-lede">Başlangıç adımlarını takip et, kendi görevlerini ekle ve ilerlemeni bu cihazda sakla.</p>
           </div>
         </section>
-        <section class="content-section" aria-labelledby="dashboard-section-title">
-          <div class="section-heading">
+        <section class="adventure-dashboard" id="adventure-dashboard" aria-labelledby="dashboard-section-title">
+          <div class="dashboard-heading">
             <div>
-              <p class="section-index">İlerleme ve notlar</p>
-              <h2 id="dashboard-section-title">İçerik alanı</h2>
+              <h2 id="dashboard-section-title">Yapılacaklar</h2>
+              <p id="dashboard-summary" role="status" aria-live="polite"></p>
             </div>
+            <button class="dashboard-reset-button" id="reset-dashboard" type="button">Başlangıç listesine dön</button>
           </div>
-          <!-- Öğrenci: Kaynakları kontrol edip bu sayfanın içeriğini yaz. -->
-          <article class="page-placeholder" aria-label="Macera paneli içeriği için ayrılmış alan"></article>
+          <form class="dashboard-task-form" id="dashboard-task-form">
+            <label for="dashboard-task-input">Yeni görev</label>
+            <div class="dashboard-task-entry">
+              <input id="dashboard-task-input" name="task" type="text" required minlength="3" maxlength="100" autocomplete="off" aria-describedby="dashboard-task-error" placeholder="Örnek: Başlangıç görevlerini tamamla">
+              <button class="button-link" type="submit">Görev ekle</button>
+            </div>
+            <p class="dashboard-form-error" id="dashboard-task-error" role="alert" hidden></p>
+          </form>
+          <ul class="dashboard-task-list" id="dashboard-task-list" aria-label="Kişisel görev listesi"></ul>
+          <p class="dashboard-empty" id="dashboard-empty" role="status" hidden>Listen boş. Yukarıdan yeni bir görev ekleyebilirsin.</p>
+          <p class="dashboard-save-status" id="dashboard-save-status" role="status" aria-live="polite"></p>
         </section>
       </div>
     </main>
@@ -58,6 +69,7 @@
           <a href="getting-started.html">Başlangıç</a>
           <a href="characters.html">Karakterler</a>
           <a href="addons.html">Addonlar</a>
+          <a href="leveling.html">Leveling</a>
         </nav>
       </div>
     </footer>

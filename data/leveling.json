@@ -1,0 +1,4616 @@
+{
+  "version": "Classic Era",
+  "note": "Dokuz önerilen rota kaynaklara göre düzenlenmiştir. Diğer 18 uzmanlık için Classic Era talent kurallarına dayalı, kural temelli alternatif örnekler sunulur. Tüm sıralamalar leveling içindir; endgame build’i değildir.",
+  "maxLevel": 60,
+  "firstTalentLevel": 10,
+  "classes": [
+    {
+      "id": "druid",
+      "name": "Druid",
+      "trees": [
+        "Balance",
+        "Feral Combat",
+        "Restoration"
+      ],
+      "spec": "Feral Combat",
+      "description": "Kedi ve ayı biçimleriyle görev, hareketlilik ve esneklik.",
+      "tip": "10'da Bear Form görevini, 20'de Cat Form'u ve hareket yeteneklerini önemse.",
+      "endgameNote": "Raid tankı, Feral DPS, Balance veya Restoration için ayrı dağılımlar gerekir.",
+      "sources": [
+        {
+          "title": "Icy Veins – Druid Classic leveling guide",
+          "url": "https://www.icy-veins.com/wow-classic/feral-druid-leveling-talent-build-from-1-to-60"
+        },
+        {
+          "title": "Wowhead – Feral Druid leveling",
+          "url": "https://www.wowhead.com/classic/guide/classes/druid/feral/leveling-tips"
+        },
+        {
+          "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+          "url": "https://www.icy-veins.com/wow-classic/class-guides"
+        }
+      ],
+      "profile": {
+        "overview": "Druid formlarıyla melee DPS, Tank, ranged DPS ve Healer rolleri arasında esneklik sağlar.",
+        "soloDifficulty": "Kolay · ilk seviyeler yavaş",
+        "solo": "Sınıf görevlerini tamamlayınca seviye 10’da Bear Form, seviye 20’de Cat Form açılır; Cat Form sonrası solo Feral akıcılaşır.",
+        "group": "Tanklık, DPS ve iyileştirme seçenekleri gruba uyum sağlar; Feral talent ile bile uygun Intellect/Spirit ekipmanıyla dungeon iyileştirmesi yapabilirsin.",
+        "recommendation": "Feral Combat, Cat ve Bear formlarını tek ağaçta buluşturur; solo görev, dayanıklılık ve hareketlilik arasında denge kurar.",
+        "endgame": "Restoration raidlerde en sık görülen Druid ağacıdır; Feral zaman zaman Tank veya DPS olur, Balance ise mana ve hasar sorunları yaşar.",
+        "advantage": "Formlar ve iyileştirme büyüleri hareketlilik, dayanıklılık ve rol çeşitliliği sağlar.",
+        "tradeoff": "Feral tanklık bazı dungeonlarda işe yarar, ancak raidlerde ana Tank veya DPS olarak daha seyrek tercih edilir."
+      },
+      "recommendedSpecId": "feral-combat",
+      "specializations": [
+        {
+          "id": "balance",
+          "name": "Balance",
+          "kind": "rule-based",
+          "focus": "solo",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, solo odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Balance, 20 puan Restoration ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Balance",
+              "talent": "Improved Wrath",
+              "talentId": 1,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 15,
+              "tree": "Balance",
+              "talent": "Nature's Grasp",
+              "talentId": 2,
+              "points": 1
+            },
+            {
+              "start": 16,
+              "end": 19,
+              "tree": "Balance",
+              "talent": "Improved Nature's Grasp",
+              "talentId": 3,
+              "points": 4
+            },
+            {
+              "start": 20,
+              "end": 22,
+              "tree": "Balance",
+              "talent": "Improved Entangling Roots",
+              "talentId": 4,
+              "points": 3
+            },
+            {
+              "start": 23,
+              "end": 27,
+              "tree": "Balance",
+              "talent": "Improved Moonfire",
+              "talentId": 5,
+              "points": 5
+            },
+            {
+              "start": 28,
+              "end": 32,
+              "tree": "Balance",
+              "talent": "Natural Weapons",
+              "talentId": 6,
+              "points": 5
+            },
+            {
+              "start": 33,
+              "end": 35,
+              "tree": "Balance",
+              "talent": "Natural Shapeshifter",
+              "talentId": 7,
+              "points": 3
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "tree": "Balance",
+              "talent": "Improved Thorns",
+              "talentId": 8,
+              "points": 3
+            },
+            {
+              "start": 39,
+              "end": 39,
+              "tree": "Balance",
+              "talent": "Omen of Clarity",
+              "talentId": 9,
+              "points": 1
+            },
+            {
+              "start": 40,
+              "end": 40,
+              "tree": "Balance",
+              "talent": "Nature's Reach",
+              "talentId": 10,
+              "points": 1
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Restoration",
+              "talent": "Improved Mark of the Wild",
+              "talentId": 33,
+              "points": 5
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Restoration",
+              "talent": "Furor",
+              "talentId": 34,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 55,
+              "tree": "Restoration",
+              "talent": "Improved Healing Touch",
+              "talentId": 35,
+              "points": 5
+            },
+            {
+              "start": 56,
+              "end": 60,
+              "tree": "Restoration",
+              "talent": "Nature's Focus",
+              "talentId": 36,
+              "points": 5
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Balance": 31,
+            "Feral Combat": 0,
+            "Restoration": 20
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "feral-combat",
+          "name": "Feral Combat",
+          "kind": "source-based",
+          "focus": "solo",
+          "label": "Kaynaklandırılmış leveling rotası",
+          "note": "Bu leveling dağılımı, sınıf rehberlerindeki seviye önerileri temel alınarak düzenlendi. Talent rank, kademe ve ön koşulları Classic Era ağacıyla eşleştirildi; Raid, dungeon ve PvP için oyun sonu dağılımı farklı olabilir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Feral Combat",
+              "talent": "Ferocity",
+              "points": 5,
+              "talentId": 17
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Feral Combat",
+              "talent": "Feral Aggression",
+              "points": 5,
+              "talentId": 18
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "tree": "Feral Combat",
+              "talent": "Feline Swiftness",
+              "points": 2,
+              "talentId": 22
+            },
+            {
+              "start": 22,
+              "end": 22,
+              "tree": "Feral Combat",
+              "talent": "Feral Charge",
+              "points": 1,
+              "talentId": 23
+            },
+            {
+              "start": 23,
+              "end": 27,
+              "tree": "Restoration",
+              "talent": "Furor",
+              "points": 5,
+              "talentId": 34
+            },
+            {
+              "start": 28,
+              "end": 30,
+              "tree": "Feral Combat",
+              "talent": "Sharpened Claws",
+              "points": 3,
+              "talentId": 24
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "tree": "Feral Combat",
+              "talent": "Predatory Strikes",
+              "points": 3,
+              "talentId": 26
+            },
+            {
+              "start": 34,
+              "end": 35,
+              "tree": "Feral Combat",
+              "talent": "Blood Frenzy",
+              "points": 2,
+              "talentId": 27
+            },
+            {
+              "start": 36,
+              "end": 36,
+              "tree": "Feral Combat",
+              "talent": "Faerie Fire (Feral)",
+              "points": 1,
+              "talentId": 30
+            },
+            {
+              "start": 37,
+              "end": 38,
+              "tree": "Feral Combat",
+              "talent": "Savage Fury",
+              "points": 2,
+              "talentId": 29
+            },
+            {
+              "start": 39,
+              "end": 39,
+              "tree": "Feral Combat",
+              "talent": "Primal Fury",
+              "points": 1,
+              "talentId": 28
+            },
+            {
+              "start": 40,
+              "end": 44,
+              "tree": "Feral Combat",
+              "talent": "Heart of the Wild",
+              "points": 5,
+              "talentId": 31
+            },
+            {
+              "start": 45,
+              "end": 45,
+              "tree": "Feral Combat",
+              "talent": "Leader of the Pack",
+              "points": 1,
+              "talentId": 32
+            },
+            {
+              "start": 46,
+              "end": 46,
+              "tree": "Feral Combat",
+              "talent": "Primal Fury",
+              "points": 1,
+              "talentId": 28
+            },
+            {
+              "start": 47,
+              "end": 47,
+              "tree": "Balance",
+              "talent": "Nature's Grasp",
+              "points": 1,
+              "talentId": 2
+            },
+            {
+              "start": 48,
+              "end": 51,
+              "tree": "Balance",
+              "talent": "Improved Nature's Grasp",
+              "points": 4,
+              "talentId": 3
+            },
+            {
+              "start": 52,
+              "end": 54,
+              "tree": "Balance",
+              "talent": "Natural Shapeshifter",
+              "points": 3,
+              "talentId": 7
+            },
+            {
+              "start": 55,
+              "end": 59,
+              "tree": "Balance",
+              "talent": "Natural Weapons",
+              "points": 5,
+              "talentId": 6
+            },
+            {
+              "start": 60,
+              "end": 60,
+              "tree": "Balance",
+              "talent": "Omen of Clarity",
+              "points": 1,
+              "talentId": 9
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Balance": 14,
+            "Feral Combat": 32,
+            "Restoration": 5
+          },
+          "sources": [
+            {
+              "title": "Icy Veins – Druid Classic leveling guide",
+              "url": "https://www.icy-veins.com/wow-classic/feral-druid-leveling-talent-build-from-1-to-60"
+            },
+            {
+              "title": "Wowhead – Feral Druid leveling",
+              "url": "https://www.wowhead.com/classic/guide/classes/druid/feral/leveling-tips"
+            },
+            {
+              "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+              "url": "https://www.icy-veins.com/wow-classic/class-guides"
+            },
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "restoration",
+          "name": "Restoration",
+          "kind": "rule-based",
+          "focus": "grup",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, grup odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Restoration, 20 puan Balance ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Restoration",
+              "talent": "Improved Mark of the Wild",
+              "talentId": 33,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Restoration",
+              "talent": "Furor",
+              "talentId": 34,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 24,
+              "tree": "Restoration",
+              "talent": "Improved Healing Touch",
+              "talentId": 35,
+              "points": 5
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Restoration",
+              "talent": "Nature's Focus",
+              "talentId": 36,
+              "points": 5
+            },
+            {
+              "start": 30,
+              "end": 31,
+              "tree": "Restoration",
+              "talent": "Improved Enrage",
+              "talentId": 37,
+              "points": 2
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "tree": "Restoration",
+              "talent": "Reflection",
+              "talentId": 38,
+              "points": 3
+            },
+            {
+              "start": 35,
+              "end": 35,
+              "tree": "Restoration",
+              "talent": "Insect Swarm",
+              "talentId": 39,
+              "points": 1
+            },
+            {
+              "start": 36,
+              "end": 40,
+              "tree": "Restoration",
+              "talent": "Subtlety",
+              "talentId": 40,
+              "points": 5
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Balance",
+              "talent": "Improved Wrath",
+              "talentId": 1,
+              "points": 5
+            },
+            {
+              "start": 46,
+              "end": 46,
+              "tree": "Balance",
+              "talent": "Nature's Grasp",
+              "talentId": 2,
+              "points": 1
+            },
+            {
+              "start": 47,
+              "end": 50,
+              "tree": "Balance",
+              "talent": "Improved Nature's Grasp",
+              "talentId": 3,
+              "points": 4
+            },
+            {
+              "start": 51,
+              "end": 53,
+              "tree": "Balance",
+              "talent": "Improved Entangling Roots",
+              "talentId": 4,
+              "points": 3
+            },
+            {
+              "start": 54,
+              "end": 58,
+              "tree": "Balance",
+              "talent": "Improved Moonfire",
+              "talentId": 5,
+              "points": 5
+            },
+            {
+              "start": 59,
+              "end": 60,
+              "tree": "Balance",
+              "talent": "Natural Weapons",
+              "talentId": 6,
+              "points": 2
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Balance": 20,
+            "Feral Combat": 0,
+            "Restoration": 31
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "trees": [
+        "Beast Mastery",
+        "Marksmanship",
+        "Survival"
+      ],
+      "spec": "Beast Mastery",
+      "description": "Hayvan yoldaşının desteğiyle güvenli uzak mesafe hasarı ve tekli görevler.",
+      "tip": "Pet görevini yap, yiyecek ve mühimmatını kontrol et, mesafeni koru.",
+      "endgameNote": "60. seviyede raid için Marksmanship ağırlıklı seçenekler de ayrı incelenebilir.",
+      "sources": [
+        {
+          "title": "Icy Veins – Hunter Classic leveling guide",
+          "url": "https://www.icy-veins.com/wow-classic/beast-mastery-hunter-leveling-guide-1-60"
+        },
+        {
+          "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+          "url": "https://www.icy-veins.com/wow-classic/class-guides"
+        }
+      ],
+      "profile": {
+        "overview": "Hunter menzilli fiziksel hasar verir; pet, tuzaklar ve iz sürme yetenekleri oyun tarzının önemli parçasıdır.",
+        "soloDifficulty": "Kolay",
+        "solo": "Seviye 10 pet görevi tamamlandığında pet düşmanları üzerinde tutar ve solo leveling çok daha güvenli, hızlı ilerler.",
+        "group": "Dungeonlarda menzilli DPS ve tuzaklarla katkı verir; petinin tehdit üretimini ve konumunu takip etmek gerekir.",
+        "recommendation": "Beast Mastery pet hasarını ve dayanıklılığını artırır; bu da solo görevlerde güvenli, istikrarlı ilerlemeyi destekler.",
+        "endgame": "Marksmanship raid DPS için sık kullanılan ağaçtır; Hunter ayrıca Tranquilizing Shot gibi araçlarla gruba fayda sağlar.",
+        "advantage": "Pet düşmanı oyalarken menzilden saldırabilir, bu da bekleme ve iyileşme ihtiyacını azaltır.",
+        "tradeoff": "Pet sağlığını ve tehdit dengesini izlemen, mühimmatını da yanında taşıman gerekir; raid hasarı ilerleyen aşamalarda daha yavaş ölçeklenir."
+      },
+      "recommendedSpecId": "beast-mastery",
+      "specializations": [
+        {
+          "id": "beast-mastery",
+          "name": "Beast Mastery",
+          "kind": "source-based",
+          "focus": "solo",
+          "label": "Kaynaklandırılmış leveling rotası",
+          "note": "Bu leveling dağılımı, sınıf rehberlerindeki seviye önerileri temel alınarak düzenlendi. Talent rank, kademe ve ön koşulları Classic Era ağacıyla eşleştirildi; Raid, dungeon ve PvP için oyun sonu dağılımı farklı olabilir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Beast Mastery",
+              "talent": "Improved Aspect of the Hawk",
+              "points": 5,
+              "talentId": 48
+            },
+            {
+              "start": 15,
+              "end": 16,
+              "tree": "Beast Mastery",
+              "talent": "Improved Revive Pet",
+              "points": 2,
+              "talentId": 53
+            },
+            {
+              "start": 17,
+              "end": 19,
+              "tree": "Beast Mastery",
+              "talent": "Thick Hide",
+              "points": 3,
+              "talentId": 52
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "tree": "Beast Mastery",
+              "talent": "Pathfinding",
+              "points": 2,
+              "talentId": 54
+            },
+            {
+              "start": 22,
+              "end": 22,
+              "tree": "Beast Mastery",
+              "talent": "Bestial Swiftness",
+              "points": 1,
+              "talentId": 55
+            },
+            {
+              "start": 23,
+              "end": 27,
+              "tree": "Beast Mastery",
+              "talent": "Unleashed Fury",
+              "points": 5,
+              "talentId": 56
+            },
+            {
+              "start": 28,
+              "end": 29,
+              "tree": "Beast Mastery",
+              "talent": "Ferocity",
+              "points": 2,
+              "talentId": 58
+            },
+            {
+              "start": 30,
+              "end": 30,
+              "tree": "Beast Mastery",
+              "talent": "Intimidation",
+              "points": 1,
+              "talentId": 60
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "tree": "Beast Mastery",
+              "talent": "Ferocity",
+              "points": 3,
+              "talentId": 58
+            },
+            {
+              "start": 34,
+              "end": 34,
+              "tree": "Beast Mastery",
+              "talent": "Bestial Discipline",
+              "points": 1,
+              "talentId": 61
+            },
+            {
+              "start": 35,
+              "end": 39,
+              "tree": "Beast Mastery",
+              "talent": "Frenzy",
+              "points": 5,
+              "talentId": 62
+            },
+            {
+              "start": 40,
+              "end": 40,
+              "tree": "Beast Mastery",
+              "talent": "Bestial Wrath",
+              "points": 1,
+              "talentId": 63
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Marksmanship",
+              "talent": "Efficiency",
+              "points": 5,
+              "talentId": 65
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Marksmanship",
+              "talent": "Lethal Shots",
+              "points": 5,
+              "talentId": 67
+            },
+            {
+              "start": 51,
+              "end": 51,
+              "tree": "Marksmanship",
+              "talent": "Aimed Shot",
+              "points": 1,
+              "talentId": 68
+            },
+            {
+              "start": 52,
+              "end": 54,
+              "tree": "Marksmanship",
+              "talent": "Hawk Eye",
+              "points": 3,
+              "talentId": 70
+            },
+            {
+              "start": 55,
+              "end": 55,
+              "tree": "Marksmanship",
+              "talent": "Improved Hunter's Mark",
+              "points": 1,
+              "talentId": 66
+            },
+            {
+              "start": 56,
+              "end": 60,
+              "tree": "Marksmanship",
+              "talent": "Mortal Shots",
+              "points": 5,
+              "talentId": 72
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Beast Mastery": 31,
+            "Marksmanship": 20,
+            "Survival": 0
+          },
+          "sources": [
+            {
+              "title": "Icy Veins – Hunter Classic leveling guide",
+              "url": "https://www.icy-veins.com/wow-classic/beast-mastery-hunter-leveling-guide-1-60"
+            },
+            {
+              "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+              "url": "https://www.icy-veins.com/wow-classic/class-guides"
+            },
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "marksmanship",
+          "name": "Marksmanship",
+          "kind": "rule-based",
+          "focus": "grup",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, grup odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Marksmanship, 20 puan Beast Mastery ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Marksmanship",
+              "talent": "Improved Concussive Shot",
+              "talentId": 64,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Marksmanship",
+              "talent": "Efficiency",
+              "talentId": 65,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 24,
+              "tree": "Marksmanship",
+              "talent": "Improved Hunter's Mark",
+              "talentId": 66,
+              "points": 5
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Marksmanship",
+              "talent": "Lethal Shots",
+              "talentId": 67,
+              "points": 5
+            },
+            {
+              "start": 30,
+              "end": 30,
+              "tree": "Marksmanship",
+              "talent": "Aimed Shot",
+              "talentId": 68,
+              "points": 1
+            },
+            {
+              "start": 31,
+              "end": 35,
+              "tree": "Marksmanship",
+              "talent": "Improved Arcane Shot",
+              "talentId": 69,
+              "points": 5
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "tree": "Marksmanship",
+              "talent": "Hawk Eye",
+              "talentId": 70,
+              "points": 3
+            },
+            {
+              "start": 39,
+              "end": 40,
+              "tree": "Marksmanship",
+              "talent": "Improved Serpent Sting",
+              "talentId": 71,
+              "points": 2
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Beast Mastery",
+              "talent": "Improved Aspect of the Hawk",
+              "talentId": 48,
+              "points": 5
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Beast Mastery",
+              "talent": "Endurance Training",
+              "talentId": 49,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 52,
+              "tree": "Beast Mastery",
+              "talent": "Improved Eyes of the Beast",
+              "talentId": 50,
+              "points": 2
+            },
+            {
+              "start": 53,
+              "end": 57,
+              "tree": "Beast Mastery",
+              "talent": "Improved Aspect of the Monkey",
+              "talentId": 51,
+              "points": 5
+            },
+            {
+              "start": 58,
+              "end": 60,
+              "tree": "Beast Mastery",
+              "talent": "Thick Hide",
+              "talentId": 52,
+              "points": 3
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Beast Mastery": 20,
+            "Marksmanship": 31,
+            "Survival": 0
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "survival",
+          "name": "Survival",
+          "kind": "rule-based",
+          "focus": "PvP",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, PvP odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Survival, 20 puan Beast Mastery ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 12,
+              "tree": "Survival",
+              "talent": "Monster Slaying",
+              "talentId": 78,
+              "points": 3
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "tree": "Survival",
+              "talent": "Humanoid Slaying",
+              "talentId": 79,
+              "points": 3
+            },
+            {
+              "start": 16,
+              "end": 20,
+              "tree": "Survival",
+              "talent": "Deflection",
+              "talentId": 80,
+              "points": 5
+            },
+            {
+              "start": 21,
+              "end": 25,
+              "tree": "Survival",
+              "talent": "Entrapment",
+              "talentId": 81,
+              "points": 5
+            },
+            {
+              "start": 26,
+              "end": 27,
+              "tree": "Survival",
+              "talent": "Savage Strikes",
+              "talentId": 82,
+              "points": 2
+            },
+            {
+              "start": 28,
+              "end": 32,
+              "tree": "Survival",
+              "talent": "Improved Wing Clip",
+              "talentId": 83,
+              "points": 5
+            },
+            {
+              "start": 33,
+              "end": 34,
+              "tree": "Survival",
+              "talent": "Clever Traps",
+              "talentId": 84,
+              "points": 2
+            },
+            {
+              "start": 35,
+              "end": 39,
+              "tree": "Survival",
+              "talent": "Survivalist",
+              "talentId": 85,
+              "points": 5
+            },
+            {
+              "start": 40,
+              "end": 40,
+              "tree": "Survival",
+              "talent": "Deterrence",
+              "talentId": 86,
+              "points": 1
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Beast Mastery",
+              "talent": "Improved Aspect of the Hawk",
+              "talentId": 48,
+              "points": 5
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Beast Mastery",
+              "talent": "Endurance Training",
+              "talentId": 49,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 52,
+              "tree": "Beast Mastery",
+              "talent": "Improved Eyes of the Beast",
+              "talentId": 50,
+              "points": 2
+            },
+            {
+              "start": 53,
+              "end": 57,
+              "tree": "Beast Mastery",
+              "talent": "Improved Aspect of the Monkey",
+              "talentId": 51,
+              "points": 5
+            },
+            {
+              "start": 58,
+              "end": 60,
+              "tree": "Beast Mastery",
+              "talent": "Thick Hide",
+              "talentId": 52,
+              "points": 3
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Beast Mastery": 20,
+            "Marksmanship": 0,
+            "Survival": 31
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "trees": [
+        "Arcane",
+        "Fire",
+        "Frost"
+      ],
+      "spec": "Frost",
+      "description": "Tek hedefe Frost büyüleri ile kontrollü ve güvenli ilerleme; AoE farming rotası değildir.",
+      "tip": "Yiyecek ve su hazırla; yavaşlatma ve hareket alanıyla mesafeni yönet.",
+      "endgameNote": "AoE farming, PvP ve raid için farklı Frost, Fire veya Arcane dağılımları mümkündür.",
+      "sources": [
+        {
+          "title": "Icy Veins – Mage Classic leveling guide",
+          "url": "https://www.icy-veins.com/wow-classic/single-target-frost-mage-leveling-talent-build-from-1-to-60"
+        },
+        {
+          "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+          "url": "https://www.icy-veins.com/wow-classic/class-guides"
+        }
+      ],
+      "profile": {
+        "overview": "Mage üç talent ağacında da ranged DPS yapar; yavaşlatma, dondurma ve alan büyüleriyle çatışmayı kontrol eder.",
+        "soloDifficulty": "Orta",
+        "solo": "Frost tek hedefte yavaşlatma ve dondurma ile güvenli ilerler; AoE leveling daha hızlı olabilir ama ayrı build ve dikkat ister.",
+        "group": "Yüksek ranged DPS ve kontrol sağlar; conjure ettiği yiyecek, su ve şehir portalları gruba ek fayda sunar.",
+        "recommendation": "Frost tek hedefte istikrarlı hasar ve güçlü kontrol verir; bu sayfadaki dağılım AoE farming için değildir.",
+        "endgame": "Molten Core ve Blackwing Lair’de Fire dirençleri nedeniyle Frost öne çıkar; Ahn’Qiraj döneminden itibaren Fire build’leri daha elverişli olur.",
+        "advantage": "Kontrol, alan hasarı ve conjure edilen su sayesinde hem savaşta hem molalarda etkilidir.",
+        "tradeoff": "Cloth zırhı ve düşük dayanıklılığı nedeniyle düşman yaklaşırsa tehlikededir; büyü kullanımı mana molaları doğurur."
+      },
+      "recommendedSpecId": "frost",
+      "specializations": [
+        {
+          "id": "arcane",
+          "name": "Arcane",
+          "kind": "rule-based",
+          "focus": "PvP",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, PvP odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Arcane, 20 puan Frost ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 11,
+              "tree": "Arcane",
+              "talent": "Arcane Subtlety",
+              "talentId": 94,
+              "points": 2
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "tree": "Arcane",
+              "talent": "Arcane Focus",
+              "talentId": 95,
+              "points": 5
+            },
+            {
+              "start": 17,
+              "end": 21,
+              "tree": "Arcane",
+              "talent": "Improved Arcane Missiles",
+              "talentId": 96,
+              "points": 5
+            },
+            {
+              "start": 22,
+              "end": 23,
+              "tree": "Arcane",
+              "talent": "Wand Specialization",
+              "talentId": 97,
+              "points": 2
+            },
+            {
+              "start": 24,
+              "end": 28,
+              "tree": "Arcane",
+              "talent": "Magic Absorption",
+              "talentId": 98,
+              "points": 5
+            },
+            {
+              "start": 29,
+              "end": 33,
+              "tree": "Arcane",
+              "talent": "Arcane Concentration",
+              "talentId": 99,
+              "points": 5
+            },
+            {
+              "start": 34,
+              "end": 35,
+              "tree": "Arcane",
+              "talent": "Magic Attunement",
+              "talentId": 100,
+              "points": 2
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "tree": "Arcane",
+              "talent": "Improved Arcane Explosion",
+              "talentId": 101,
+              "points": 3
+            },
+            {
+              "start": 39,
+              "end": 39,
+              "tree": "Arcane",
+              "talent": "Arcane Resilience",
+              "talentId": 102,
+              "points": 1
+            },
+            {
+              "start": 40,
+              "end": 40,
+              "tree": "Arcane",
+              "talent": "Improved Mana Shield",
+              "talentId": 103,
+              "points": 1
+            },
+            {
+              "start": 41,
+              "end": 42,
+              "tree": "Frost",
+              "talent": "Frost Warding",
+              "talentId": 126,
+              "points": 2
+            },
+            {
+              "start": 43,
+              "end": 47,
+              "tree": "Frost",
+              "talent": "Improved Frostbolt",
+              "talentId": 127,
+              "points": 5
+            },
+            {
+              "start": 48,
+              "end": 50,
+              "tree": "Frost",
+              "talent": "Elemental Precision",
+              "talentId": 128,
+              "points": 3
+            },
+            {
+              "start": 51,
+              "end": 55,
+              "tree": "Frost",
+              "talent": "Ice Shards",
+              "talentId": 129,
+              "points": 5
+            },
+            {
+              "start": 56,
+              "end": 58,
+              "tree": "Frost",
+              "talent": "Frostbite",
+              "talentId": 130,
+              "points": 3
+            },
+            {
+              "start": 59,
+              "end": 60,
+              "tree": "Frost",
+              "talent": "Improved Frost Nova",
+              "talentId": 131,
+              "points": 2
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Arcane": 31,
+            "Fire": 0,
+            "Frost": 20
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "fire",
+          "name": "Fire",
+          "kind": "rule-based",
+          "focus": "grup",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, grup odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Fire, 20 puan Arcane ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Fire",
+              "talent": "Improved Fireball",
+              "talentId": 110,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Fire",
+              "talent": "Impact",
+              "talentId": 111,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 24,
+              "tree": "Fire",
+              "talent": "Ignite",
+              "talentId": 112,
+              "points": 5
+            },
+            {
+              "start": 25,
+              "end": 26,
+              "tree": "Fire",
+              "talent": "Flame Throwing",
+              "talentId": 113,
+              "points": 2
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "tree": "Fire",
+              "talent": "Improved Fire Blast",
+              "talentId": 114,
+              "points": 3
+            },
+            {
+              "start": 30,
+              "end": 31,
+              "tree": "Fire",
+              "talent": "Incinerate",
+              "talentId": 115,
+              "points": 2
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "tree": "Fire",
+              "talent": "Improved Flamestrike",
+              "talentId": 116,
+              "points": 3
+            },
+            {
+              "start": 35,
+              "end": 35,
+              "tree": "Fire",
+              "talent": "Pyroblast",
+              "talentId": 117,
+              "points": 1
+            },
+            {
+              "start": 36,
+              "end": 37,
+              "tree": "Fire",
+              "talent": "Burning Soul",
+              "talentId": 118,
+              "points": 2
+            },
+            {
+              "start": 38,
+              "end": 40,
+              "tree": "Fire",
+              "talent": "Improved Scorch",
+              "talentId": 119,
+              "points": 3
+            },
+            {
+              "start": 41,
+              "end": 42,
+              "tree": "Arcane",
+              "talent": "Arcane Subtlety",
+              "talentId": 94,
+              "points": 2
+            },
+            {
+              "start": 43,
+              "end": 47,
+              "tree": "Arcane",
+              "talent": "Arcane Focus",
+              "talentId": 95,
+              "points": 5
+            },
+            {
+              "start": 48,
+              "end": 52,
+              "tree": "Arcane",
+              "talent": "Improved Arcane Missiles",
+              "talentId": 96,
+              "points": 5
+            },
+            {
+              "start": 53,
+              "end": 54,
+              "tree": "Arcane",
+              "talent": "Wand Specialization",
+              "talentId": 97,
+              "points": 2
+            },
+            {
+              "start": 55,
+              "end": 59,
+              "tree": "Arcane",
+              "talent": "Magic Absorption",
+              "talentId": 98,
+              "points": 5
+            },
+            {
+              "start": 60,
+              "end": 60,
+              "tree": "Arcane",
+              "talent": "Arcane Concentration",
+              "talentId": 99,
+              "points": 1
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Arcane": 20,
+            "Fire": 31,
+            "Frost": 0
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "frost",
+          "name": "Frost",
+          "kind": "source-based",
+          "focus": "solo",
+          "label": "Kaynaklandırılmış leveling rotası",
+          "note": "Bu leveling dağılımı, sınıf rehberlerindeki seviye önerileri temel alınarak düzenlendi. Talent rank, kademe ve ön koşulları Classic Era ağacıyla eşleştirildi; Raid, dungeon ve PvP için oyun sonu dağılımı farklı olabilir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 12,
+              "tree": "Frost",
+              "talent": "Elemental Precision",
+              "points": 3,
+              "talentId": 128
+            },
+            {
+              "start": 13,
+              "end": 14,
+              "tree": "Frost",
+              "talent": "Improved Frostbolt",
+              "points": 2,
+              "talentId": 127
+            },
+            {
+              "start": 15,
+              "end": 17,
+              "tree": "Frost",
+              "talent": "Frostbite",
+              "points": 3,
+              "talentId": 130
+            },
+            {
+              "start": 18,
+              "end": 22,
+              "tree": "Frost",
+              "talent": "Ice Shards",
+              "points": 5,
+              "talentId": 129
+            },
+            {
+              "start": 23,
+              "end": 24,
+              "tree": "Frost",
+              "talent": "Improved Frost Nova",
+              "points": 2,
+              "talentId": 131
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Frost",
+              "talent": "Shatter",
+              "points": 5,
+              "talentId": 138
+            },
+            {
+              "start": 30,
+              "end": 30,
+              "tree": "Frost",
+              "talent": "Ice Block",
+              "points": 1,
+              "talentId": 139
+            },
+            {
+              "start": 31,
+              "end": 31,
+              "tree": "Frost",
+              "talent": "Cold Snap",
+              "points": 1,
+              "talentId": 134
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "tree": "Frost",
+              "talent": "Improved Frostbolt",
+              "points": 3,
+              "talentId": 127
+            },
+            {
+              "start": 35,
+              "end": 37,
+              "tree": "Frost",
+              "talent": "Frost Channeling",
+              "points": 3,
+              "talentId": 137
+            },
+            {
+              "start": 38,
+              "end": 39,
+              "tree": "Frost",
+              "talent": "Piercing Ice",
+              "points": 2,
+              "talentId": 133
+            },
+            {
+              "start": 40,
+              "end": 40,
+              "tree": "Frost",
+              "talent": "Ice Barrier",
+              "points": 1,
+              "talentId": 142
+            },
+            {
+              "start": 41,
+              "end": 41,
+              "tree": "Frost",
+              "talent": "Piercing Ice",
+              "points": 1,
+              "talentId": 133
+            },
+            {
+              "start": 42,
+              "end": 43,
+              "tree": "Frost",
+              "talent": "Arctic Reach",
+              "points": 2,
+              "talentId": 136
+            },
+            {
+              "start": 44,
+              "end": 45,
+              "tree": "Arcane",
+              "talent": "Arcane Subtlety",
+              "points": 2,
+              "talentId": 94
+            },
+            {
+              "start": 46,
+              "end": 48,
+              "tree": "Arcane",
+              "talent": "Arcane Focus",
+              "points": 3,
+              "talentId": 95
+            },
+            {
+              "start": 49,
+              "end": 53,
+              "tree": "Arcane",
+              "talent": "Arcane Concentration",
+              "points": 5,
+              "talentId": 99
+            },
+            {
+              "start": 54,
+              "end": 54,
+              "tree": "Arcane",
+              "talent": "Arcane Resilience",
+              "points": 1,
+              "talentId": 102
+            },
+            {
+              "start": 55,
+              "end": 56,
+              "tree": "Arcane",
+              "talent": "Wand Specialization",
+              "points": 2,
+              "talentId": 97
+            },
+            {
+              "start": 57,
+              "end": 58,
+              "tree": "Arcane",
+              "talent": "Improved Arcane Explosion",
+              "points": 2,
+              "talentId": 101
+            },
+            {
+              "start": 59,
+              "end": 60,
+              "tree": "Arcane",
+              "talent": "Arcane Meditation",
+              "points": 2,
+              "talentId": 105
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Arcane": 17,
+            "Fire": 0,
+            "Frost": 34
+          },
+          "sources": [
+            {
+              "title": "Icy Veins – Mage Classic leveling guide",
+              "url": "https://www.icy-veins.com/wow-classic/single-target-frost-mage-leveling-talent-build-from-1-to-60"
+            },
+            {
+              "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+              "url": "https://www.icy-veins.com/wow-classic/class-guides"
+            },
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paladin",
+      "name": "Paladin",
+      "trees": [
+        "Holy",
+        "Protection",
+        "Retribution"
+      ],
+      "spec": "Retribution",
+      "description": "Yakın dövüş hasarı ve savunma araçlarıyla tek başına görev yapmaya uygun rota.",
+      "tip": "İki elli silah kullan; iyileştirme ve destek yeteneklerini de unutma.",
+      "endgameNote": "Holy iyileştirmesi, Protection tanklığı ve Retribution DPS için endgame build'leri ayrıca değerlendirilir.",
+      "sources": [
+        {
+          "title": "Icy Veins – Paladin Classic leveling guide",
+          "url": "https://www.icy-veins.com/wow-classic/retribution-paladin-leveling-talent-build-from-1-to-60"
+        },
+        {
+          "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+          "url": "https://www.icy-veins.com/wow-classic/class-guides"
+        }
+      ],
+      "profile": {
+        "overview": "Blessing ve auralarla grubu destekler; Holy ile iyileştirir, Protection ile Tanklık yapar, Retribution ile melee DPS sağlar.",
+        "soloDifficulty": "Kolay · yavaş",
+        "solo": "Kendi kendini iyileştirme ve savunma yetenekleri güven verir, ancak düşmanları kesme hızı düşüktür ve mana yönetimi önemlidir.",
+        "group": "Blessing, aura ve iyileştirmeleri grupta değerlidir; Holy dungeonlarda destek olur, Protection dungeon Tanklığı yapabilir.",
+        "recommendation": "Retribution solo görevlerde diğer iki ağaçtan daha tutarlı hasar verir; gerektiğinde grup arkadaşlarını da iyileştirebilirsin.",
+        "endgame": "Holy raid iyileştirmesinde en sık tercih edilir; Protection dungeonlarda iş görür, Retribution raidlerde daha az görülür.",
+        "advantage": "Dayanıklılığı, iyileştirmesi ve grup güçlendirmeleri solo ile grup oyununu rahatlatır.",
+        "tradeoff": "Saldırı temposu yavaştır; Seal, Judgement ve iyileştirmeler mana tükettiği için yenilenmeyi bekleyebilirsin."
+      },
+      "recommendedSpecId": "retribution",
+      "specializations": [
+        {
+          "id": "holy",
+          "name": "Holy",
+          "kind": "rule-based",
+          "focus": "grup",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, grup odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Holy, 20 puan Protection ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Holy",
+              "talent": "Divine Strength",
+              "talentId": 143,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Holy",
+              "talent": "Divine Intellect",
+              "talentId": 144,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 24,
+              "tree": "Holy",
+              "talent": "Spiritual Focus",
+              "talentId": 145,
+              "points": 5
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Holy",
+              "talent": "Improved Seal of Righteousness",
+              "talentId": 146,
+              "points": 5
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "tree": "Holy",
+              "talent": "Healing Light",
+              "talentId": 147,
+              "points": 3
+            },
+            {
+              "start": 33,
+              "end": 33,
+              "tree": "Holy",
+              "talent": "Consecration",
+              "talentId": 148,
+              "points": 1
+            },
+            {
+              "start": 34,
+              "end": 35,
+              "tree": "Holy",
+              "talent": "Improved Lay on Hands",
+              "talentId": 149,
+              "points": 2
+            },
+            {
+              "start": 36,
+              "end": 37,
+              "tree": "Holy",
+              "talent": "Unyielding Faith",
+              "talentId": 150,
+              "points": 2
+            },
+            {
+              "start": 38,
+              "end": 40,
+              "tree": "Holy",
+              "talent": "Illumination",
+              "talentId": 151,
+              "points": 3
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Protection",
+              "talent": "Improved Devotion Aura",
+              "talentId": 157,
+              "points": 5
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Protection",
+              "talent": "Redoubt",
+              "talentId": 158,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 53,
+              "tree": "Protection",
+              "talent": "Precision",
+              "talentId": 159,
+              "points": 3
+            },
+            {
+              "start": 54,
+              "end": 55,
+              "tree": "Protection",
+              "talent": "Guardian's Favor",
+              "talentId": 160,
+              "points": 2
+            },
+            {
+              "start": 56,
+              "end": 60,
+              "tree": "Protection",
+              "talent": "Toughness",
+              "talentId": 161,
+              "points": 5
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Holy": 31,
+            "Protection": 20,
+            "Retribution": 0
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "protection",
+          "name": "Protection",
+          "kind": "rule-based",
+          "focus": "grup",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, grup odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Protection, 20 puan Holy ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Protection",
+              "talent": "Improved Devotion Aura",
+              "talentId": 157,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Protection",
+              "talent": "Redoubt",
+              "talentId": 158,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 22,
+              "tree": "Protection",
+              "talent": "Precision",
+              "talentId": 159,
+              "points": 3
+            },
+            {
+              "start": 23,
+              "end": 24,
+              "tree": "Protection",
+              "talent": "Guardian's Favor",
+              "talentId": 160,
+              "points": 2
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Protection",
+              "talent": "Toughness",
+              "talentId": 161,
+              "points": 5
+            },
+            {
+              "start": 30,
+              "end": 30,
+              "tree": "Protection",
+              "talent": "Blessing of Kings",
+              "talentId": 162,
+              "points": 1
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "tree": "Protection",
+              "talent": "Improved Righteous Fury",
+              "talentId": 163,
+              "points": 3
+            },
+            {
+              "start": 34,
+              "end": 36,
+              "tree": "Protection",
+              "talent": "Shield Specialization",
+              "talentId": 164,
+              "points": 3
+            },
+            {
+              "start": 37,
+              "end": 40,
+              "tree": "Protection",
+              "talent": "Anticipation",
+              "talentId": 165,
+              "points": 4
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Holy",
+              "talent": "Divine Strength",
+              "talentId": 143,
+              "points": 5
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Holy",
+              "talent": "Divine Intellect",
+              "talentId": 144,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 55,
+              "tree": "Holy",
+              "talent": "Spiritual Focus",
+              "talentId": 145,
+              "points": 5
+            },
+            {
+              "start": 56,
+              "end": 60,
+              "tree": "Holy",
+              "talent": "Improved Seal of Righteousness",
+              "talentId": 146,
+              "points": 5
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Holy": 20,
+            "Protection": 31,
+            "Retribution": 0
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "retribution",
+          "name": "Retribution",
+          "kind": "source-based",
+          "focus": "solo",
+          "label": "Kaynaklandırılmış leveling rotası",
+          "note": "Bu leveling dağılımı, sınıf rehberlerindeki seviye önerileri temel alınarak düzenlendi. Talent rank, kademe ve ön koşulları Classic Era ağacıyla eşleştirildi; Raid, dungeon ve PvP için oyun sonu dağılımı farklı olabilir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Retribution",
+              "talent": "Benediction",
+              "points": 5,
+              "talentId": 173
+            },
+            {
+              "start": 15,
+              "end": 16,
+              "tree": "Retribution",
+              "talent": "Improved Judgement",
+              "points": 2,
+              "talentId": 174
+            },
+            {
+              "start": 17,
+              "end": 19,
+              "tree": "Retribution",
+              "talent": "Deflection",
+              "points": 3,
+              "talentId": 176
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "tree": "Retribution",
+              "talent": "Pursuit of Justice",
+              "points": 2,
+              "talentId": 180
+            },
+            {
+              "start": 22,
+              "end": 22,
+              "tree": "Retribution",
+              "talent": "Seal of Command",
+              "points": 1,
+              "talentId": 179
+            },
+            {
+              "start": 23,
+              "end": 27,
+              "tree": "Retribution",
+              "talent": "Conviction",
+              "points": 5,
+              "talentId": 178
+            },
+            {
+              "start": 28,
+              "end": 29,
+              "tree": "Retribution",
+              "talent": "Deflection",
+              "points": 2,
+              "talentId": 176
+            },
+            {
+              "start": 30,
+              "end": 30,
+              "tree": "Retribution",
+              "talent": "Sanctity Aura",
+              "points": 1,
+              "talentId": 184
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "tree": "Retribution",
+              "talent": "Two-Handed Weapon Specialization",
+              "points": 3,
+              "talentId": 183
+            },
+            {
+              "start": 34,
+              "end": 34,
+              "tree": "Retribution",
+              "talent": "Improved Blessing of Might",
+              "points": 1,
+              "talentId": 172
+            },
+            {
+              "start": 35,
+              "end": 39,
+              "tree": "Retribution",
+              "talent": "Vengeance",
+              "points": 5,
+              "talentId": 185
+            },
+            {
+              "start": 40,
+              "end": 40,
+              "tree": "Retribution",
+              "talent": "Repentance",
+              "points": 1,
+              "talentId": 186
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Holy",
+              "talent": "Divine Strength",
+              "points": 5,
+              "talentId": 143
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Holy",
+              "talent": "Improved Seal of Righteousness",
+              "points": 5,
+              "talentId": 146
+            },
+            {
+              "start": 51,
+              "end": 51,
+              "tree": "Holy",
+              "talent": "Consecration",
+              "points": 1,
+              "talentId": 148
+            },
+            {
+              "start": 52,
+              "end": 54,
+              "tree": "Holy",
+              "talent": "Healing Light",
+              "points": 3,
+              "talentId": 147
+            },
+            {
+              "start": 55,
+              "end": 58,
+              "tree": "Retribution",
+              "talent": "Improved Blessing of Might",
+              "points": 4,
+              "talentId": 172
+            },
+            {
+              "start": 59,
+              "end": 60,
+              "tree": "Holy",
+              "talent": "Improved Lay on Hands",
+              "points": 2,
+              "talentId": 149
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Holy": 16,
+            "Protection": 0,
+            "Retribution": 35
+          },
+          "sources": [
+            {
+              "title": "Icy Veins – Paladin Classic leveling guide",
+              "url": "https://www.icy-veins.com/wow-classic/retribution-paladin-leveling-talent-build-from-1-to-60"
+            },
+            {
+              "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+              "url": "https://www.icy-veins.com/wow-classic/class-guides"
+            },
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "priest",
+      "name": "Priest",
+      "trees": [
+        "Discipline",
+        "Holy",
+        "Shadow"
+      ],
+      "spec": "Shadow",
+      "description": "Önce wand ve mana yönetimi, 40. seviyede Shadowform'a geçiş.",
+      "tip": "Wand edin; Spirit Tap için bitirici vuruşları kendin yapmaya çalış.",
+      "endgameNote": "60'ta raid iyileştiricisi olmak istiyorsan Holy/Discipline dağılımını ayrıca incele.",
+      "sources": [
+        {
+          "title": "Icy Veins – Priest Classic leveling guide",
+          "url": "https://www.icy-veins.com/wow-classic/shadow-priest-leveling-talent-build-from-1-to-60"
+        },
+        {
+          "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+          "url": "https://www.icy-veins.com/wow-classic/class-guides"
+        }
+      ],
+      "profile": {
+        "overview": "Priest iki güçlü iyileştirme ağacına ve Shadow hasarına sahiptir; koruma, destek ve DPS seçenekleri sunar.",
+        "soloDifficulty": "Orta",
+        "solo": "İlk seviyelerde wand hasarı ve Spirit Tap kaynak yönetimini kolaylaştırır; 40. seviyede Shadowform için reset yapılır.",
+        "group": "Dungeonlarda çok yönlü bir Healer’dır; Shadow leveling yaparken de iyileştirebilirsin, fakat mana için mola gerekebilir.",
+        "recommendation": "Shadowform solo hasarını ve mana verimini artırır; bu yüzden örnek dağılım 40. seviyede sıfırlanıp Shadow’a geçer.",
+        "endgame": "Raidlerde Holy ve Discipline Healer olarak öne çıkar; Shadow çoğunlukla Warlock hasarını güçlendiren Shadow Weaving için getirilir.",
+        "advantage": "Tam bir iyileştirme araç setiyle grupta esnek ve güvenilir destek verir.",
+        "tradeoff": "Shadow raid hasarı debuff sınırı ve mana sürdürülebilirliği nedeniyle sınırlı kalabilir."
+      },
+      "recommendedSpecId": "shadow",
+      "specializations": [
+        {
+          "id": "discipline",
+          "name": "Discipline",
+          "kind": "rule-based",
+          "focus": "grup",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, grup odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Discipline, 20 puan Holy ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Discipline",
+              "talent": "Unbreakable Will",
+              "talentId": 187,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Discipline",
+              "talent": "Wand Specialization",
+              "talentId": 188,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 24,
+              "tree": "Discipline",
+              "talent": "Silent Resolve",
+              "talentId": 189,
+              "points": 5
+            },
+            {
+              "start": 25,
+              "end": 26,
+              "tree": "Discipline",
+              "talent": "Improved Power Word: Fortitude",
+              "talentId": 190,
+              "points": 2
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "tree": "Discipline",
+              "talent": "Improved Power Word: Shield",
+              "talentId": 191,
+              "points": 3
+            },
+            {
+              "start": 30,
+              "end": 31,
+              "tree": "Discipline",
+              "talent": "Martyrdom",
+              "talentId": 192,
+              "points": 2
+            },
+            {
+              "start": 32,
+              "end": 32,
+              "tree": "Discipline",
+              "talent": "Inner Focus",
+              "talentId": 193,
+              "points": 1
+            },
+            {
+              "start": 33,
+              "end": 35,
+              "tree": "Discipline",
+              "talent": "Meditation",
+              "talentId": 194,
+              "points": 3
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "tree": "Discipline",
+              "talent": "Improved Inner Fire",
+              "talentId": 195,
+              "points": 3
+            },
+            {
+              "start": 39,
+              "end": 40,
+              "tree": "Discipline",
+              "talent": "Mental Agility",
+              "talentId": 196,
+              "points": 2
+            },
+            {
+              "start": 41,
+              "end": 42,
+              "tree": "Holy",
+              "talent": "Healing Focus",
+              "talentId": 202,
+              "points": 2
+            },
+            {
+              "start": 43,
+              "end": 45,
+              "tree": "Holy",
+              "talent": "Improved Renew",
+              "talentId": 203,
+              "points": 3
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Holy",
+              "talent": "Holy Specialization",
+              "talentId": 204,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 55,
+              "tree": "Holy",
+              "talent": "Spell Warding",
+              "talentId": 205,
+              "points": 5
+            },
+            {
+              "start": 56,
+              "end": 60,
+              "tree": "Holy",
+              "talent": "Divine Fury",
+              "talentId": 206,
+              "points": 5
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Discipline": 31,
+            "Holy": 20,
+            "Shadow": 0
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "holy",
+          "name": "Holy",
+          "kind": "rule-based",
+          "focus": "grup",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, grup odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Holy, 20 puan Discipline ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 11,
+              "tree": "Holy",
+              "talent": "Healing Focus",
+              "talentId": 202,
+              "points": 2
+            },
+            {
+              "start": 12,
+              "end": 14,
+              "tree": "Holy",
+              "talent": "Improved Renew",
+              "talentId": 203,
+              "points": 3
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Holy",
+              "talent": "Holy Specialization",
+              "talentId": 204,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 24,
+              "tree": "Holy",
+              "talent": "Spell Warding",
+              "talentId": 205,
+              "points": 5
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Holy",
+              "talent": "Divine Fury",
+              "talentId": 206,
+              "points": 5
+            },
+            {
+              "start": 30,
+              "end": 30,
+              "tree": "Holy",
+              "talent": "Holy Nova",
+              "talentId": 207,
+              "points": 1
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "tree": "Holy",
+              "talent": "Blessed Recovery",
+              "talentId": 208,
+              "points": 3
+            },
+            {
+              "start": 34,
+              "end": 36,
+              "tree": "Holy",
+              "talent": "Inspiration",
+              "talentId": 209,
+              "points": 3
+            },
+            {
+              "start": 37,
+              "end": 38,
+              "tree": "Holy",
+              "talent": "Holy Reach",
+              "talentId": 210,
+              "points": 2
+            },
+            {
+              "start": 39,
+              "end": 40,
+              "tree": "Holy",
+              "talent": "Improved Healing",
+              "talentId": 211,
+              "points": 2
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Discipline",
+              "talent": "Unbreakable Will",
+              "talentId": 187,
+              "points": 5
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Discipline",
+              "talent": "Wand Specialization",
+              "talentId": 188,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 55,
+              "tree": "Discipline",
+              "talent": "Silent Resolve",
+              "talentId": 189,
+              "points": 5
+            },
+            {
+              "start": 56,
+              "end": 57,
+              "tree": "Discipline",
+              "talent": "Improved Power Word: Fortitude",
+              "talentId": 190,
+              "points": 2
+            },
+            {
+              "start": 58,
+              "end": 60,
+              "tree": "Discipline",
+              "talent": "Improved Power Word: Shield",
+              "talentId": 191,
+              "points": 3
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Discipline": 20,
+            "Holy": 31,
+            "Shadow": 0
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "shadow",
+          "name": "Shadow",
+          "kind": "source-based",
+          "focus": "solo",
+          "label": "Kaynaklandırılmış leveling rotası",
+          "note": "Bu leveling dağılımı, sınıf rehberlerindeki seviye önerileri temel alınarak düzenlendi. Talent rank, kademe ve ön koşulları Classic Era ağacıyla eşleştirildi; Raid, dungeon ve PvP için oyun sonu dağılımı farklı olabilir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Discipline",
+              "talent": "Wand Specialization",
+              "points": 5,
+              "talentId": 188
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Shadow",
+              "talent": "Spirit Tap",
+              "points": 5,
+              "talentId": 218
+            },
+            {
+              "start": 20,
+              "end": 22,
+              "tree": "Discipline",
+              "talent": "Improved Power Word: Shield",
+              "points": 3,
+              "talentId": 191
+            },
+            {
+              "start": 23,
+              "end": 24,
+              "tree": "Discipline",
+              "talent": "Improved Power Word: Fortitude",
+              "points": 2,
+              "talentId": 190
+            },
+            {
+              "start": 25,
+              "end": 25,
+              "tree": "Discipline",
+              "talent": "Inner Focus",
+              "points": 1,
+              "talentId": 193
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "tree": "Discipline",
+              "talent": "Meditation",
+              "points": 3,
+              "talentId": 194
+            },
+            {
+              "start": 29,
+              "end": 29,
+              "tree": "Discipline",
+              "talent": "Unbreakable Will",
+              "points": 1,
+              "talentId": 187
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "tree": "Discipline",
+              "talent": "Improved Inner Fire",
+              "points": 3,
+              "talentId": 195
+            },
+            {
+              "start": 33,
+              "end": 34,
+              "tree": "Discipline",
+              "talent": "Mental Agility",
+              "points": 2,
+              "talentId": 196
+            },
+            {
+              "start": 35,
+              "end": 35,
+              "tree": "Discipline",
+              "talent": "Divine Spirit",
+              "points": 1,
+              "talentId": 199
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "tree": "Discipline",
+              "talent": "Mental Agility",
+              "points": 3,
+              "talentId": 196
+            },
+            {
+              "start": 39,
+              "end": 39,
+              "tree": "Discipline",
+              "talent": "Mental Strength",
+              "points": 1,
+              "talentId": 198
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Discipline",
+              "talent": "Wand Specialization",
+              "points": 5,
+              "talentId": 188
+            },
+            {
+              "start": 46,
+              "end": 46,
+              "tree": "Shadow",
+              "talent": "Shadow Weaving",
+              "points": 1,
+              "talentId": 228
+            },
+            {
+              "start": 47,
+              "end": 48,
+              "tree": "Shadow",
+              "talent": "Improved Shadow Word: Pain",
+              "points": 2,
+              "talentId": 221
+            },
+            {
+              "start": 49,
+              "end": 51,
+              "tree": "Discipline",
+              "talent": "Improved Power Word: Shield",
+              "points": 3,
+              "talentId": 191
+            },
+            {
+              "start": 52,
+              "end": 53,
+              "tree": "Discipline",
+              "talent": "Improved Power Word: Fortitude",
+              "points": 2,
+              "talentId": 190
+            },
+            {
+              "start": 54,
+              "end": 54,
+              "tree": "Discipline",
+              "talent": "Inner Focus",
+              "points": 1,
+              "talentId": 193
+            },
+            {
+              "start": 55,
+              "end": 57,
+              "tree": "Discipline",
+              "talent": "Meditation",
+              "points": 3,
+              "talentId": 194
+            },
+            {
+              "start": 58,
+              "end": 59,
+              "tree": "Shadow",
+              "talent": "Improved Psychic Scream",
+              "points": 2,
+              "talentId": 223
+            },
+            {
+              "start": 60,
+              "end": 60,
+              "tree": "Shadow",
+              "talent": "Silence",
+              "points": 1,
+              "talentId": 229
+            }
+          ],
+          "reset": {
+            "level": 40,
+            "note": "40. seviyede talent eğitmeninde ücret karşılığında sıfırlama önerilir. Önceki puanlar kaldırılır ve Shadow ağacına 31 puan yeniden dağıtılır.",
+            "allocation": [
+              {
+                "tree": "Shadow",
+                "talent": "Spirit Tap",
+                "points": 5,
+                "talentId": 218
+              },
+              {
+                "tree": "Shadow",
+                "talent": "Blackout",
+                "points": 5,
+                "talentId": 219
+              },
+              {
+                "tree": "Shadow",
+                "talent": "Shadow Focus",
+                "points": 2,
+                "talentId": 222
+              },
+              {
+                "tree": "Shadow",
+                "talent": "Mind Flay",
+                "points": 1,
+                "talentId": 225
+              },
+              {
+                "tree": "Shadow",
+                "talent": "Improved Mind Blast",
+                "points": 4,
+                "talentId": 224
+              },
+              {
+                "tree": "Shadow",
+                "talent": "Shadow Reach",
+                "points": 3,
+                "talentId": 227
+              },
+              {
+                "tree": "Shadow",
+                "talent": "Vampiric Embrace",
+                "points": 1,
+                "talentId": 230
+              },
+              {
+                "tree": "Shadow",
+                "talent": "Shadow Weaving",
+                "points": 4,
+                "talentId": 228
+              },
+              {
+                "tree": "Shadow",
+                "talent": "Darkness",
+                "points": 5,
+                "talentId": 232
+              },
+              {
+                "tree": "Shadow",
+                "talent": "Shadowform",
+                "points": 1,
+                "talentId": 233
+              }
+            ]
+          },
+          "finalPoints": {
+            "Discipline": 14,
+            "Holy": 0,
+            "Shadow": 37
+          },
+          "sources": [
+            {
+              "title": "Icy Veins – Priest Classic leveling guide",
+              "url": "https://www.icy-veins.com/wow-classic/shadow-priest-leveling-talent-build-from-1-to-60"
+            },
+            {
+              "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+              "url": "https://www.icy-veins.com/wow-classic/class-guides"
+            },
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "trees": [
+        "Assassination",
+        "Combat",
+        "Subtlety"
+      ],
+      "spec": "Combat",
+      "description": "Kılıç odaklı doğrudan yakın dövüş hasarı ve rahat görev tamamlama.",
+      "tip": "Uygun silahları takip et; Stealth ile gereksiz dövüşlerden kaçın.",
+      "endgameNote": "Raid için silah türüne ve ekipmana bağlı Combat dağılımları farklı olabilir.",
+      "sources": [
+        {
+          "title": "Icy Veins – Rogue Classic leveling guide",
+          "url": "https://www.icy-veins.com/wow-classic/sword-rogue-leveling-talent-build-from-1-to-60"
+        },
+        {
+          "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+          "url": "https://www.icy-veins.com/wow-classic/class-guides"
+        }
+      ],
+      "profile": {
+        "overview": "Rogue Stealth, Energy ve Combo Point kullanarak yakın dövüş DPS yapar; Classic Era’da Tank veya Healer rolü yoktur.",
+        "soloDifficulty": "Orta",
+        "solo": "Stealth ile istemediğin çatışmalardan kaçınabilirsin; ancak sınırlı öz iyileştirme ve silah bağımlılığı solo ilerleyişi zorlaştırır.",
+        "group": "Tek hedefe yüksek hasar verir; Blade Flurry kısa süreli çoklu hedef katkısı sağlar, Vanish ise tehditten sıyrılmana yardım eder.",
+        "recommendation": "Combat, silah saldırılarını ve istikrarlı melee hasarını öne çıkarır; kılıç yükseltmeleri rota verimini doğrudan etkiler.",
+        "endgame": "Combat raid DPS’de öne çıkar; kılıç veya hançer seçimi eldeki silahlara ve build’e bağlıdır.",
+        "advantage": "Stealth hedef seçme ve tehlikeli karşılaşmalardan sıyrılma özgürlüğü verir.",
+        "tradeoff": "Kendi kendini iyileştirme ve hasar azaltma seçenekleri sınırlı olduğundan hata payı düşüktür."
+      },
+      "recommendedSpecId": "combat",
+      "specializations": [
+        {
+          "id": "assassination",
+          "name": "Assassination",
+          "kind": "rule-based",
+          "focus": "solo",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, solo odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Assassination, 20 puan Combat ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 12,
+              "tree": "Assassination",
+              "talent": "Improved Eviscerate",
+              "talentId": 234,
+              "points": 3
+            },
+            {
+              "start": 13,
+              "end": 14,
+              "tree": "Assassination",
+              "talent": "Remorseless Attacks",
+              "talentId": 235,
+              "points": 2
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Assassination",
+              "talent": "Malice",
+              "talentId": 236,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 22,
+              "tree": "Assassination",
+              "talent": "Ruthlessness",
+              "talentId": 237,
+              "points": 3
+            },
+            {
+              "start": 23,
+              "end": 24,
+              "tree": "Assassination",
+              "talent": "Murder",
+              "talentId": 238,
+              "points": 2
+            },
+            {
+              "start": 25,
+              "end": 27,
+              "tree": "Assassination",
+              "talent": "Improved Slice and Dice",
+              "talentId": 239,
+              "points": 3
+            },
+            {
+              "start": 28,
+              "end": 28,
+              "tree": "Assassination",
+              "talent": "Relentless Strikes",
+              "talentId": 240,
+              "points": 1
+            },
+            {
+              "start": 29,
+              "end": 30,
+              "tree": "Assassination",
+              "talent": "Improved Expose Armor",
+              "talentId": 241,
+              "points": 2
+            },
+            {
+              "start": 31,
+              "end": 35,
+              "tree": "Assassination",
+              "talent": "Lethality",
+              "talentId": 242,
+              "points": 5
+            },
+            {
+              "start": 36,
+              "end": 40,
+              "tree": "Assassination",
+              "talent": "Vile Poisons",
+              "talentId": 243,
+              "points": 5
+            },
+            {
+              "start": 41,
+              "end": 43,
+              "tree": "Combat",
+              "talent": "Improved Gouge",
+              "talentId": 249,
+              "points": 3
+            },
+            {
+              "start": 44,
+              "end": 45,
+              "tree": "Combat",
+              "talent": "Improved Sinister Strike",
+              "talentId": 250,
+              "points": 2
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Combat",
+              "talent": "Lightning Reflexes",
+              "talentId": 251,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 53,
+              "tree": "Combat",
+              "talent": "Improved Backstab",
+              "talentId": 252,
+              "points": 3
+            },
+            {
+              "start": 54,
+              "end": 58,
+              "tree": "Combat",
+              "talent": "Deflection",
+              "talentId": 253,
+              "points": 5
+            },
+            {
+              "start": 59,
+              "end": 60,
+              "tree": "Combat",
+              "talent": "Precision",
+              "talentId": 254,
+              "points": 2
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Assassination": 31,
+            "Combat": 20,
+            "Subtlety": 0
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "combat",
+          "name": "Combat",
+          "kind": "source-based",
+          "focus": "solo",
+          "label": "Kaynaklandırılmış leveling rotası",
+          "note": "Bu leveling dağılımı, sınıf rehberlerindeki seviye önerileri temel alınarak düzenlendi. Talent rank, kademe ve ön koşulları Classic Era ağacıyla eşleştirildi; Raid, dungeon ve PvP için oyun sonu dağılımı farklı olabilir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 11,
+              "tree": "Combat",
+              "talent": "Improved Sinister Strike",
+              "points": 2,
+              "talentId": 250
+            },
+            {
+              "start": 12,
+              "end": 14,
+              "tree": "Combat",
+              "talent": "Improved Gouge",
+              "points": 3,
+              "talentId": 249
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Combat",
+              "talent": "Deflection",
+              "points": 5,
+              "talentId": 253
+            },
+            {
+              "start": 20,
+              "end": 20,
+              "tree": "Combat",
+              "talent": "Riposte",
+              "points": 1,
+              "talentId": 256
+            },
+            {
+              "start": 21,
+              "end": 22,
+              "tree": "Combat",
+              "talent": "Endurance",
+              "points": 2,
+              "talentId": 255
+            },
+            {
+              "start": 23,
+              "end": 24,
+              "tree": "Combat",
+              "talent": "Improved Sprint",
+              "points": 2,
+              "talentId": 257
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Combat",
+              "talent": "Precision",
+              "points": 5,
+              "talentId": 254
+            },
+            {
+              "start": 30,
+              "end": 30,
+              "tree": "Combat",
+              "talent": "Blade Flurry",
+              "points": 1,
+              "talentId": 262
+            },
+            {
+              "start": 31,
+              "end": 35,
+              "tree": "Combat",
+              "talent": "Dual Wield Specialization",
+              "points": 5,
+              "talentId": 260
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "tree": "Combat",
+              "talent": "Aggression",
+              "points": 3,
+              "talentId": 266
+            },
+            {
+              "start": 39,
+              "end": 40,
+              "tree": "Combat",
+              "talent": "Weapon Expertise",
+              "points": 2,
+              "talentId": 265
+            },
+            {
+              "start": 41,
+              "end": 41,
+              "tree": "Combat",
+              "talent": "Adrenaline Rush",
+              "points": 1,
+              "talentId": 267
+            },
+            {
+              "start": 42,
+              "end": 46,
+              "tree": "Assassination",
+              "talent": "Malice",
+              "points": 5,
+              "talentId": 236
+            },
+            {
+              "start": 47,
+              "end": 49,
+              "tree": "Assassination",
+              "talent": "Improved Slice and Dice",
+              "points": 3,
+              "talentId": 239
+            },
+            {
+              "start": 50,
+              "end": 51,
+              "tree": "Assassination",
+              "talent": "Murder",
+              "points": 2,
+              "talentId": 238
+            },
+            {
+              "start": 52,
+              "end": 52,
+              "tree": "Assassination",
+              "talent": "Relentless Strikes",
+              "points": 1,
+              "talentId": 240
+            },
+            {
+              "start": 53,
+              "end": 57,
+              "tree": "Assassination",
+              "talent": "Lethality",
+              "points": 5,
+              "talentId": 242
+            },
+            {
+              "start": 58,
+              "end": 60,
+              "tree": "Assassination",
+              "talent": "Ruthlessness",
+              "points": 3,
+              "talentId": 237
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Assassination": 19,
+            "Combat": 32,
+            "Subtlety": 0
+          },
+          "sources": [
+            {
+              "title": "Icy Veins – Rogue Classic leveling guide",
+              "url": "https://www.icy-veins.com/wow-classic/sword-rogue-leveling-talent-build-from-1-to-60"
+            },
+            {
+              "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+              "url": "https://www.icy-veins.com/wow-classic/class-guides"
+            },
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "subtlety",
+          "name": "Subtlety",
+          "kind": "rule-based",
+          "focus": "PvP",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, PvP odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Subtlety, 20 puan Assassination ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Subtlety",
+              "talent": "Master of Deception",
+              "talentId": 268,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Subtlety",
+              "talent": "Opportunity",
+              "talentId": 269,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "tree": "Subtlety",
+              "talent": "Sleight of Hand",
+              "talentId": 270,
+              "points": 2
+            },
+            {
+              "start": 22,
+              "end": 23,
+              "tree": "Subtlety",
+              "talent": "Elusiveness",
+              "talentId": 271,
+              "points": 2
+            },
+            {
+              "start": 24,
+              "end": 28,
+              "tree": "Subtlety",
+              "talent": "Camouflage",
+              "talentId": 272,
+              "points": 5
+            },
+            {
+              "start": 29,
+              "end": 31,
+              "tree": "Subtlety",
+              "talent": "Initiative",
+              "talentId": 273,
+              "points": 3
+            },
+            {
+              "start": 32,
+              "end": 32,
+              "tree": "Subtlety",
+              "talent": "Ghostly Strike",
+              "talentId": 274,
+              "points": 1
+            },
+            {
+              "start": 33,
+              "end": 35,
+              "tree": "Subtlety",
+              "talent": "Improved Ambush",
+              "talentId": 275,
+              "points": 3
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "tree": "Subtlety",
+              "talent": "Setup",
+              "talentId": 276,
+              "points": 3
+            },
+            {
+              "start": 39,
+              "end": 40,
+              "tree": "Subtlety",
+              "talent": "Improved Sap",
+              "talentId": 277,
+              "points": 2
+            },
+            {
+              "start": 41,
+              "end": 43,
+              "tree": "Assassination",
+              "talent": "Improved Eviscerate",
+              "talentId": 234,
+              "points": 3
+            },
+            {
+              "start": 44,
+              "end": 45,
+              "tree": "Assassination",
+              "talent": "Remorseless Attacks",
+              "talentId": 235,
+              "points": 2
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Assassination",
+              "talent": "Malice",
+              "talentId": 236,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 53,
+              "tree": "Assassination",
+              "talent": "Ruthlessness",
+              "talentId": 237,
+              "points": 3
+            },
+            {
+              "start": 54,
+              "end": 55,
+              "tree": "Assassination",
+              "talent": "Murder",
+              "talentId": 238,
+              "points": 2
+            },
+            {
+              "start": 56,
+              "end": 58,
+              "tree": "Assassination",
+              "talent": "Improved Slice and Dice",
+              "talentId": 239,
+              "points": 3
+            },
+            {
+              "start": 59,
+              "end": 59,
+              "tree": "Assassination",
+              "talent": "Relentless Strikes",
+              "talentId": 240,
+              "points": 1
+            },
+            {
+              "start": 60,
+              "end": 60,
+              "tree": "Assassination",
+              "talent": "Improved Expose Armor",
+              "talentId": 241,
+              "points": 1
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Assassination": 20,
+            "Combat": 0,
+            "Subtlety": 31
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shaman",
+      "name": "Shaman",
+      "trees": [
+        "Elemental",
+        "Enhancement",
+        "Restoration"
+      ],
+      "spec": "Enhancement",
+      "description": "Yakın dövüş, silah büyüleri ve totem desteğiyle ilerleme.",
+      "tip": "Silahını, mana kullanımını ve sınıf görevlerini takip et.",
+      "endgameNote": "Endgame grup desteği, Restoration iyileştirmesi veya diğer hasar seçenekleri için farklı build gerekebilir.",
+      "sources": [
+        {
+          "title": "Icy Veins – Shaman Classic leveling guide",
+          "url": "https://www.icy-veins.com/wow-classic/enhancement-shaman-leveling-guide-1-60"
+        },
+        {
+          "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+          "url": "https://www.icy-veins.com/wow-classic/class-guides"
+        }
+      ],
+      "profile": {
+        "overview": "Horde’a özel Shaman; totemlerle grubu destekler, Elemental ve Enhancement ile hasar verir, Restoration ile iyileştirir.",
+        "soloDifficulty": "Orta",
+        "solo": "Enhancement erken seviyelerde melee gücü ve silah büyüleriyle verimli ilerler; mana harcamasını ve iyileştirme ihtiyacını dengelemen gerekir.",
+        "group": "Totemleri, iyileştirmesi ve uzaktan kesmesi grupta güçlü destek sağlar; Enhancement da gerektiğinde off-heal yapabilir.",
+        "recommendation": "Enhancement erken seviyelerde güçlü melee yetenekleri ve Rockbiter Weapon gibi silah güçlendirmelerinden yararlanır; solo hız odaklı başka rotalarda 40 sonrası Elemental’a geçiş de görülür.",
+        "endgame": "Restoration raidlerde totem ve Chain Heal desteğiyle öne çıkar; Elemental PvP’de güçlü ani hasar verir, Enhancement bazı raidlerde Nightfall katkısı sunabilir.",
+        "advantage": "Totemler, iyileştirme ve hasar seçenekleri Shaman’ı grup için yararlı kılar.",
+        "tradeoff": "Totem ve büyü kullanımı mana ister; saf DPS sınıflarına kıyasla hasar rolü daha duruma bağlıdır."
+      },
+      "recommendedSpecId": "enhancement",
+      "specializations": [
+        {
+          "id": "elemental",
+          "name": "Elemental",
+          "kind": "rule-based",
+          "focus": "solo",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, solo odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Elemental, 20 puan Restoration ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Elemental",
+              "talent": "Convection",
+              "talentId": 285,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Elemental",
+              "talent": "Concussion",
+              "talentId": 286,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "tree": "Elemental",
+              "talent": "Earth's Grasp",
+              "talentId": 287,
+              "points": 2
+            },
+            {
+              "start": 22,
+              "end": 24,
+              "tree": "Elemental",
+              "talent": "Elemental Warding",
+              "talentId": 288,
+              "points": 3
+            },
+            {
+              "start": 25,
+              "end": 27,
+              "tree": "Elemental",
+              "talent": "Call of Flame",
+              "talentId": 289,
+              "points": 3
+            },
+            {
+              "start": 28,
+              "end": 28,
+              "tree": "Elemental",
+              "talent": "Elemental Focus",
+              "talentId": 290,
+              "points": 1
+            },
+            {
+              "start": 29,
+              "end": 33,
+              "tree": "Elemental",
+              "talent": "Reverberation",
+              "talentId": 291,
+              "points": 5
+            },
+            {
+              "start": 34,
+              "end": 38,
+              "tree": "Elemental",
+              "talent": "Call of Thunder",
+              "talentId": 292,
+              "points": 5
+            },
+            {
+              "start": 39,
+              "end": 40,
+              "tree": "Elemental",
+              "talent": "Improved Fire Totems",
+              "talentId": 293,
+              "points": 2
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Restoration",
+              "talent": "Improved Healing Wave",
+              "talentId": 316,
+              "points": 5
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Restoration",
+              "talent": "Tidal Focus",
+              "talentId": 317,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 52,
+              "tree": "Restoration",
+              "talent": "Improved Reincarnation",
+              "talentId": 318,
+              "points": 2
+            },
+            {
+              "start": 53,
+              "end": 55,
+              "tree": "Restoration",
+              "talent": "Ancestral Healing",
+              "talentId": 319,
+              "points": 3
+            },
+            {
+              "start": 56,
+              "end": 60,
+              "tree": "Restoration",
+              "talent": "Totemic Focus",
+              "talentId": 320,
+              "points": 5
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Elemental": 31,
+            "Enhancement": 0,
+            "Restoration": 20
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "enhancement",
+          "name": "Enhancement",
+          "kind": "source-based",
+          "focus": "solo",
+          "label": "Kaynaklandırılmış leveling rotası",
+          "note": "Bu leveling dağılımı, sınıf rehberlerindeki seviye önerileri temel alınarak düzenlendi. Talent rank, kademe ve ön koşulları Classic Era ağacıyla eşleştirildi; Raid, dungeon ve PvP için oyun sonu dağılımı farklı olabilir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Enhancement",
+              "talent": "Shield Specialization",
+              "points": 5,
+              "talentId": 301
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Enhancement",
+              "talent": "Thundering Strikes",
+              "points": 5,
+              "talentId": 303
+            },
+            {
+              "start": 20,
+              "end": 20,
+              "tree": "Enhancement",
+              "talent": "Two-Handed Axes and Maces",
+              "points": 1,
+              "talentId": 307
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "tree": "Enhancement",
+              "talent": "Improved Lightning Shield",
+              "points": 3,
+              "talentId": 305
+            },
+            {
+              "start": 24,
+              "end": 24,
+              "tree": "Enhancement",
+              "talent": "Anticipation",
+              "points": 1,
+              "talentId": 308
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Enhancement",
+              "talent": "Flurry",
+              "points": 5,
+              "talentId": 309
+            },
+            {
+              "start": 30,
+              "end": 30,
+              "tree": "Enhancement",
+              "talent": "Parry",
+              "points": 1,
+              "talentId": 313
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "tree": "Enhancement",
+              "talent": "Elemental Weapons",
+              "points": 3,
+              "talentId": 312
+            },
+            {
+              "start": 34,
+              "end": 34,
+              "tree": "Enhancement",
+              "talent": "Anticipation",
+              "points": 1,
+              "talentId": 308
+            },
+            {
+              "start": 35,
+              "end": 39,
+              "tree": "Enhancement",
+              "talent": "Weapon Mastery",
+              "points": 5,
+              "talentId": 314
+            },
+            {
+              "start": 40,
+              "end": 40,
+              "tree": "Enhancement",
+              "talent": "Stormstrike",
+              "points": 1,
+              "talentId": 315
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Restoration",
+              "talent": "Improved Healing Wave",
+              "points": 5,
+              "talentId": 316
+            },
+            {
+              "start": 46,
+              "end": 47,
+              "tree": "Restoration",
+              "talent": "Improved Reincarnation",
+              "points": 2,
+              "talentId": 318
+            },
+            {
+              "start": 48,
+              "end": 50,
+              "tree": "Restoration",
+              "talent": "Totemic Focus",
+              "points": 3,
+              "talentId": 320
+            },
+            {
+              "start": 51,
+              "end": 53,
+              "tree": "Restoration",
+              "talent": "Nature's Guidance",
+              "points": 3,
+              "talentId": 321
+            },
+            {
+              "start": 54,
+              "end": 55,
+              "tree": "Enhancement",
+              "talent": "Enhancing Totems",
+              "points": 2,
+              "talentId": 306
+            },
+            {
+              "start": 56,
+              "end": 58,
+              "tree": "Enhancement",
+              "talent": "Anticipation",
+              "points": 3,
+              "talentId": 308
+            },
+            {
+              "start": 59,
+              "end": 60,
+              "tree": "Enhancement",
+              "talent": "Improved Weapon Totems",
+              "points": 2,
+              "talentId": 311
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Elemental": 0,
+            "Enhancement": 38,
+            "Restoration": 13
+          },
+          "sources": [
+            {
+              "title": "Icy Veins – Shaman Classic leveling guide",
+              "url": "https://www.icy-veins.com/wow-classic/enhancement-shaman-leveling-guide-1-60"
+            },
+            {
+              "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+              "url": "https://www.icy-veins.com/wow-classic/class-guides"
+            },
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "restoration",
+          "name": "Restoration",
+          "kind": "rule-based",
+          "focus": "grup",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, grup odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Restoration, 20 puan Elemental ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Restoration",
+              "talent": "Improved Healing Wave",
+              "talentId": 316,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Restoration",
+              "talent": "Tidal Focus",
+              "talentId": 317,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "tree": "Restoration",
+              "talent": "Improved Reincarnation",
+              "talentId": 318,
+              "points": 2
+            },
+            {
+              "start": 22,
+              "end": 24,
+              "tree": "Restoration",
+              "talent": "Ancestral Healing",
+              "talentId": 319,
+              "points": 3
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Restoration",
+              "talent": "Totemic Focus",
+              "talentId": 320,
+              "points": 5
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "tree": "Restoration",
+              "talent": "Nature's Guidance",
+              "talentId": 321,
+              "points": 3
+            },
+            {
+              "start": 33,
+              "end": 37,
+              "tree": "Restoration",
+              "talent": "Healing Focus",
+              "talentId": 322,
+              "points": 5
+            },
+            {
+              "start": 38,
+              "end": 38,
+              "tree": "Restoration",
+              "talent": "Totemic Mastery",
+              "talentId": 323,
+              "points": 1
+            },
+            {
+              "start": 39,
+              "end": 40,
+              "tree": "Restoration",
+              "talent": "Healing Grace",
+              "talentId": 324,
+              "points": 2
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Elemental",
+              "talent": "Convection",
+              "talentId": 285,
+              "points": 5
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Elemental",
+              "talent": "Concussion",
+              "talentId": 286,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 52,
+              "tree": "Elemental",
+              "talent": "Earth's Grasp",
+              "talentId": 287,
+              "points": 2
+            },
+            {
+              "start": 53,
+              "end": 55,
+              "tree": "Elemental",
+              "talent": "Elemental Warding",
+              "talentId": 288,
+              "points": 3
+            },
+            {
+              "start": 56,
+              "end": 58,
+              "tree": "Elemental",
+              "talent": "Call of Flame",
+              "talentId": 289,
+              "points": 3
+            },
+            {
+              "start": 59,
+              "end": 59,
+              "tree": "Elemental",
+              "talent": "Elemental Focus",
+              "talentId": 290,
+              "points": 1
+            },
+            {
+              "start": 60,
+              "end": 60,
+              "tree": "Elemental",
+              "talent": "Reverberation",
+              "talentId": 291,
+              "points": 1
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Elemental": 20,
+            "Enhancement": 0,
+            "Restoration": 31
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warlock",
+      "name": "Warlock",
+      "trees": [
+        "Affliction",
+        "Demonology",
+        "Destruction"
+      ],
+      "spec": "Affliction",
+      "description": "Süreli hasar ve demon desteğini birleştiren solo görev rotası.",
+      "tip": "Demon görevlerini tamamla; Life Tap ile mana ve sağlık dengesini izle.",
+      "endgameNote": "Raid hasarı için seçilen talent'lar, ekipman ve grubun debuff tercihleri değişebilir.",
+      "sources": [
+        {
+          "title": "Icy Veins – Warlock Classic leveling guide",
+          "url": "https://www.icy-veins.com/wow-classic/affliction-warlock-leveling-talent-build-from-1-to-60"
+        },
+        {
+          "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+          "url": "https://www.icy-veins.com/wow-classic/class-guides"
+        }
+      ],
+      "profile": {
+        "overview": "Warlock demon pet’leri, curses ve zaman içinde hasar veren büyülerle savaşır; Life Tap ile canını manaya dönüştürür.",
+        "soloDifficulty": "Kolay",
+        "solo": "Pet’in tanklaması ve DoT büyüleri güvenli, düşük beklemeli leveling sağlar; Life Tap kullanırken can ve mana dengesini koru.",
+        "group": "Destek veren bir eşle çok iyi duo olur; yüksek sürekli hasarının yanında summon, Soulstone ve curses ile gruba katkı verir.",
+        "recommendation": "Affliction, güçlü DoT hasarını ve Life Tap kaynak yenilemesini birleştirerek leveling sırasında kesintiyi azaltır.",
+        "endgame": "Warlock raidlerde güçlü DPS ve curse desteği sunar; DoT kullanımını raid debuff sınırı ve build tercihi belirler.",
+        "advantage": "Pet, Fear ve kaynak dönüştürme araçları solo çatışmalarda hata payını artırır.",
+        "tradeoff": "Life Tap can harcar; raidlerde tüm DoT’ları kullanmak her zaman mümkün olmayabilir."
+      },
+      "recommendedSpecId": "affliction",
+      "specializations": [
+        {
+          "id": "affliction",
+          "name": "Affliction",
+          "kind": "source-based",
+          "focus": "solo",
+          "label": "Kaynaklandırılmış leveling rotası",
+          "note": "Bu leveling dağılımı, sınıf rehberlerindeki seviye önerileri temel alınarak düzenlendi. Talent rank, kademe ve ön koşulları Classic Era ağacıyla eşleştirildi; Raid, dungeon ve PvP için oyun sonu dağılımı farklı olabilir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Affliction",
+              "talent": "Improved Corruption",
+              "points": 5,
+              "talentId": 332
+            },
+            {
+              "start": 15,
+              "end": 16,
+              "tree": "Affliction",
+              "talent": "Improved Life Tap",
+              "points": 2,
+              "talentId": 335
+            },
+            {
+              "start": 17,
+              "end": 18,
+              "tree": "Affliction",
+              "talent": "Suppression",
+              "points": 2,
+              "talentId": 331
+            },
+            {
+              "start": 19,
+              "end": 20,
+              "tree": "Demonology",
+              "talent": "Improved Healthstone",
+              "points": 2,
+              "talentId": 348
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "tree": "Demonology",
+              "talent": "Demonic Embrace",
+              "points": 3,
+              "talentId": 350
+            },
+            {
+              "start": 24,
+              "end": 26,
+              "tree": "Demonology",
+              "talent": "Improved Voidwalker",
+              "points": 3,
+              "talentId": 352
+            },
+            {
+              "start": 27,
+              "end": 28,
+              "tree": "Affliction",
+              "talent": "Improved Drain Soul",
+              "points": 2,
+              "talentId": 334
+            },
+            {
+              "start": 29,
+              "end": 29,
+              "tree": "Affliction",
+              "talent": "Amplify Curse",
+              "points": 1,
+              "talentId": 339
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "tree": "Affliction",
+              "talent": "Suppression",
+              "points": 3,
+              "talentId": 331
+            },
+            {
+              "start": 33,
+              "end": 34,
+              "tree": "Affliction",
+              "talent": "Grim Reach",
+              "points": 2,
+              "talentId": 340
+            },
+            {
+              "start": 35,
+              "end": 36,
+              "tree": "Affliction",
+              "talent": "Nightfall",
+              "points": 2,
+              "talentId": 341
+            },
+            {
+              "start": 37,
+              "end": 37,
+              "tree": "Affliction",
+              "talent": "Improved Curse of Agony",
+              "points": 1,
+              "talentId": 337
+            },
+            {
+              "start": 38,
+              "end": 38,
+              "tree": "Affliction",
+              "talent": "Siphon Life",
+              "points": 1,
+              "talentId": 343
+            },
+            {
+              "start": 39,
+              "end": 39,
+              "tree": "Affliction",
+              "talent": "Curse of Exhaustion",
+              "points": 1,
+              "talentId": 344
+            },
+            {
+              "start": 40,
+              "end": 41,
+              "tree": "Affliction",
+              "talent": "Improved Curse of Agony",
+              "points": 2,
+              "talentId": 337
+            },
+            {
+              "start": 42,
+              "end": 42,
+              "tree": "Affliction",
+              "talent": "Improved Curse of Exhaustion",
+              "points": 1,
+              "talentId": 345
+            },
+            {
+              "start": 43,
+              "end": 47,
+              "tree": "Affliction",
+              "talent": "Shadow Mastery",
+              "points": 5,
+              "talentId": 346
+            },
+            {
+              "start": 48,
+              "end": 49,
+              "tree": "Demonology",
+              "talent": "Fel Intellect",
+              "points": 2,
+              "talentId": 353
+            },
+            {
+              "start": 50,
+              "end": 50,
+              "tree": "Demonology",
+              "talent": "Fel Domination",
+              "points": 1,
+              "talentId": 355
+            },
+            {
+              "start": 51,
+              "end": 54,
+              "tree": "Demonology",
+              "talent": "Fel Stamina",
+              "points": 4,
+              "talentId": 356
+            },
+            {
+              "start": 55,
+              "end": 56,
+              "tree": "Demonology",
+              "talent": "Master Summoner",
+              "points": 2,
+              "talentId": 357
+            },
+            {
+              "start": 57,
+              "end": 60,
+              "tree": "Demonology",
+              "talent": "Unholy Power",
+              "points": 4,
+              "talentId": 358
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Affliction": 30,
+            "Demonology": 21,
+            "Destruction": 0
+          },
+          "sources": [
+            {
+              "title": "Icy Veins – Warlock Classic leveling guide",
+              "url": "https://www.icy-veins.com/wow-classic/affliction-warlock-leveling-talent-build-from-1-to-60"
+            },
+            {
+              "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+              "url": "https://www.icy-veins.com/wow-classic/class-guides"
+            },
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "demonology",
+          "name": "Demonology",
+          "kind": "rule-based",
+          "focus": "solo",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, solo odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Demonology, 20 puan Affliction ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 11,
+              "tree": "Demonology",
+              "talent": "Improved Healthstone",
+              "talentId": 348,
+              "points": 2
+            },
+            {
+              "start": 12,
+              "end": 14,
+              "tree": "Demonology",
+              "talent": "Improved Imp",
+              "talentId": 349,
+              "points": 3
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Demonology",
+              "talent": "Demonic Embrace",
+              "talentId": 350,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "tree": "Demonology",
+              "talent": "Improved Health Funnel",
+              "talentId": 351,
+              "points": 2
+            },
+            {
+              "start": 22,
+              "end": 24,
+              "tree": "Demonology",
+              "talent": "Improved Voidwalker",
+              "talentId": 352,
+              "points": 3
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Demonology",
+              "talent": "Fel Intellect",
+              "talentId": 353,
+              "points": 5
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "tree": "Demonology",
+              "talent": "Improved Sayaad",
+              "talentId": 354,
+              "points": 3
+            },
+            {
+              "start": 33,
+              "end": 33,
+              "tree": "Demonology",
+              "talent": "Fel Domination",
+              "talentId": 355,
+              "points": 1
+            },
+            {
+              "start": 34,
+              "end": 38,
+              "tree": "Demonology",
+              "talent": "Fel Stamina",
+              "talentId": 356,
+              "points": 5
+            },
+            {
+              "start": 39,
+              "end": 40,
+              "tree": "Demonology",
+              "talent": "Master Summoner",
+              "talentId": 357,
+              "points": 2
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Affliction",
+              "talent": "Suppression",
+              "talentId": 331,
+              "points": 5
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Affliction",
+              "talent": "Improved Corruption",
+              "talentId": 332,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 53,
+              "tree": "Affliction",
+              "talent": "Improved Curse of Weakness",
+              "talentId": 333,
+              "points": 3
+            },
+            {
+              "start": 54,
+              "end": 55,
+              "tree": "Affliction",
+              "talent": "Improved Drain Soul",
+              "talentId": 334,
+              "points": 2
+            },
+            {
+              "start": 56,
+              "end": 57,
+              "tree": "Affliction",
+              "talent": "Improved Life Tap",
+              "talentId": 335,
+              "points": 2
+            },
+            {
+              "start": 58,
+              "end": 60,
+              "tree": "Affliction",
+              "talent": "Improved Drain Life",
+              "talentId": 336,
+              "points": 3
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Affliction": 20,
+            "Demonology": 31,
+            "Destruction": 0
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "destruction",
+          "name": "Destruction",
+          "kind": "rule-based",
+          "focus": "PvP",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, PvP odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Destruction, 20 puan Demonology ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Destruction",
+              "talent": "Improved Shadow Bolt",
+              "talentId": 365,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Destruction",
+              "talent": "Cataclysm",
+              "talentId": 366,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 24,
+              "tree": "Destruction",
+              "talent": "Bane",
+              "talentId": 367,
+              "points": 5
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Destruction",
+              "talent": "Aftermath",
+              "talentId": 368,
+              "points": 5
+            },
+            {
+              "start": 30,
+              "end": 31,
+              "tree": "Destruction",
+              "talent": "Improved Firebolt",
+              "talentId": 369,
+              "points": 2
+            },
+            {
+              "start": 32,
+              "end": 33,
+              "tree": "Destruction",
+              "talent": "Improved Lash of Pain",
+              "talentId": 370,
+              "points": 2
+            },
+            {
+              "start": 34,
+              "end": 38,
+              "tree": "Destruction",
+              "talent": "Devastation",
+              "talentId": 371,
+              "points": 5
+            },
+            {
+              "start": 39,
+              "end": 39,
+              "tree": "Destruction",
+              "talent": "Shadowburn",
+              "talentId": 372,
+              "points": 1
+            },
+            {
+              "start": 40,
+              "end": 40,
+              "tree": "Destruction",
+              "talent": "Intensity",
+              "talentId": 373,
+              "points": 1
+            },
+            {
+              "start": 41,
+              "end": 42,
+              "tree": "Demonology",
+              "talent": "Improved Healthstone",
+              "talentId": 348,
+              "points": 2
+            },
+            {
+              "start": 43,
+              "end": 45,
+              "tree": "Demonology",
+              "talent": "Improved Imp",
+              "talentId": 349,
+              "points": 3
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Demonology",
+              "talent": "Demonic Embrace",
+              "talentId": 350,
+              "points": 5
+            },
+            {
+              "start": 51,
+              "end": 52,
+              "tree": "Demonology",
+              "talent": "Improved Health Funnel",
+              "talentId": 351,
+              "points": 2
+            },
+            {
+              "start": 53,
+              "end": 55,
+              "tree": "Demonology",
+              "talent": "Improved Voidwalker",
+              "talentId": 352,
+              "points": 3
+            },
+            {
+              "start": 56,
+              "end": 60,
+              "tree": "Demonology",
+              "talent": "Fel Intellect",
+              "talentId": 353,
+              "points": 5
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Affliction": 0,
+            "Demonology": 20,
+            "Destruction": 31
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warrior",
+      "name": "Warrior",
+      "trees": [
+        "Arms",
+        "Fury",
+        "Protection"
+      ],
+      "spec": "Arms",
+      "description": "İki elli silahla ilerleyen, kontrollü dövüş ve silah kalitesine odaklanan yakın dövüş rotası.",
+      "tip": "Silahını güncel tut; birden fazla düşmana karşı dikkatli ol.",
+      "endgameNote": "Raid DPS ve tanklık için ekipman ve talent dağılımı ayrı değerlendirilir.",
+      "sources": [
+        {
+          "title": "Icy Veins – Warrior Classic leveling guide",
+          "url": "https://www.icy-veins.com/wow-classic/arms-warrior-leveling-guide-1-60"
+        },
+        {
+          "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+          "url": "https://www.icy-veins.com/wow-classic/class-guides"
+        }
+      ],
+      "profile": {
+        "overview": "Warrior yakın dövüşte Rage kullanır; Arms ve Fury hasara, Protection Tank rolüne odaklanır.",
+        "soloDifficulty": "Zor",
+        "solo": "Solo leveling yavaş ve riskli olabilir; güncel bir silah ve sağlam ekipman büyük fark yaratır.",
+        "group": "Healer desteği Warrior’un çatışmada kalıp hasarını sürdürmesini sağlar; gruplarda Tank veya melee DPS olarak sık yer bulur.",
+        "recommendation": "Arms, iki elli silahlarla tutarlı hasar verir ve Sweeping Strikes ile birden fazla hedefe karşı güçlenir.",
+        "endgame": "Protection ana Tanklıkta; Fury ve Arms melee DPS rollerinde öne çıkar, özellikle iyi ekipmanla.",
+        "advantage": "Tank ve DPS arasında rol değiştirebilir; ekipman geliştikçe hasarı da belirgin artar.",
+        "tradeoff": "Solo iyileştirmesi sınırlıdır ve performansı silah kalitesine çok bağlıdır."
+      },
+      "recommendedSpecId": "arms",
+      "specializations": [
+        {
+          "id": "arms",
+          "name": "Arms",
+          "kind": "source-based",
+          "focus": "solo",
+          "label": "Kaynaklandırılmış leveling rotası",
+          "note": "Bu leveling dağılımı, sınıf rehberlerindeki seviye önerileri temel alınarak düzenlendi. Talent rank, kademe ve ön koşulları Classic Era ağacıyla eşleştirildi; Raid, dungeon ve PvP için oyun sonu dağılımı farklı olabilir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 12,
+              "tree": "Arms",
+              "talent": "Improved Rend",
+              "points": 3,
+              "talentId": 383
+            },
+            {
+              "start": 13,
+              "end": 14,
+              "tree": "Arms",
+              "talent": "Deflection",
+              "points": 2,
+              "talentId": 382
+            },
+            {
+              "start": 15,
+              "end": 16,
+              "tree": "Arms",
+              "talent": "Improved Charge",
+              "points": 2,
+              "talentId": 384
+            },
+            {
+              "start": 17,
+              "end": 19,
+              "tree": "Arms",
+              "talent": "Tactical Mastery",
+              "points": 3,
+              "talentId": 385
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "tree": "Arms",
+              "talent": "Improved Overpower",
+              "points": 2,
+              "talentId": 387
+            },
+            {
+              "start": 22,
+              "end": 24,
+              "tree": "Arms",
+              "talent": "Deep Wounds",
+              "points": 3,
+              "talentId": 389
+            },
+            {
+              "start": 25,
+              "end": 26,
+              "tree": "Arms",
+              "talent": "Tactical Mastery",
+              "points": 2,
+              "talentId": 385
+            },
+            {
+              "start": 27,
+              "end": 27,
+              "tree": "Arms",
+              "talent": "Anger Management",
+              "points": 1,
+              "talentId": 388
+            },
+            {
+              "start": 28,
+              "end": 29,
+              "tree": "Arms",
+              "talent": "Two-Handed Weapon Specialization",
+              "points": 2,
+              "talentId": 390
+            },
+            {
+              "start": 30,
+              "end": 30,
+              "tree": "Arms",
+              "talent": "Sweeping Strikes",
+              "points": 1,
+              "talentId": 393
+            },
+            {
+              "start": 31,
+              "end": 35,
+              "tree": "Arms",
+              "talent": "Axe Specialization",
+              "points": 5,
+              "talentId": 392
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "tree": "Arms",
+              "talent": "Improved Hamstring",
+              "points": 3,
+              "talentId": 397
+            },
+            {
+              "start": 39,
+              "end": 39,
+              "tree": "Arms",
+              "talent": "Two-Handed Weapon Specialization",
+              "points": 1,
+              "talentId": 390
+            },
+            {
+              "start": 40,
+              "end": 40,
+              "tree": "Arms",
+              "talent": "Mortal Strike",
+              "points": 1,
+              "talentId": 398
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "tree": "Fury",
+              "talent": "Cruelty",
+              "points": 5,
+              "talentId": 400
+            },
+            {
+              "start": 46,
+              "end": 50,
+              "tree": "Fury",
+              "talent": "Booming Voice",
+              "points": 5,
+              "talentId": 399
+            },
+            {
+              "start": 51,
+              "end": 51,
+              "tree": "Fury",
+              "talent": "Piercing Howl",
+              "points": 1,
+              "talentId": 404
+            },
+            {
+              "start": 52,
+              "end": 54,
+              "tree": "Fury",
+              "talent": "Blood Craze",
+              "points": 3,
+              "talentId": 405
+            },
+            {
+              "start": 55,
+              "end": 55,
+              "tree": "Fury",
+              "talent": "Improved Battle Shout",
+              "points": 1,
+              "talentId": 406
+            },
+            {
+              "start": 56,
+              "end": 60,
+              "tree": "Fury",
+              "talent": "Enrage",
+              "points": 5,
+              "talentId": 409
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Arms": 31,
+            "Fury": 20,
+            "Protection": 0
+          },
+          "sources": [
+            {
+              "title": "Icy Veins – Warrior Classic leveling guide",
+              "url": "https://www.icy-veins.com/wow-classic/arms-warrior-leveling-guide-1-60"
+            },
+            {
+              "title": "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi",
+              "url": "https://www.icy-veins.com/wow-classic/class-guides"
+            },
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "fury",
+          "name": "Fury",
+          "kind": "rule-based",
+          "focus": "grup",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, grup odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Fury, 20 puan Arms ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Fury",
+              "talent": "Booming Voice",
+              "talentId": 399,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Fury",
+              "talent": "Cruelty",
+              "talentId": 400,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 24,
+              "tree": "Fury",
+              "talent": "Improved Demoralizing Shout",
+              "talentId": 401,
+              "points": 5
+            },
+            {
+              "start": 25,
+              "end": 29,
+              "tree": "Fury",
+              "talent": "Unbridled Wrath",
+              "talentId": 402,
+              "points": 5
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "tree": "Fury",
+              "talent": "Improved Cleave",
+              "talentId": 403,
+              "points": 3
+            },
+            {
+              "start": 33,
+              "end": 33,
+              "tree": "Fury",
+              "talent": "Piercing Howl",
+              "talentId": 404,
+              "points": 1
+            },
+            {
+              "start": 34,
+              "end": 36,
+              "tree": "Fury",
+              "talent": "Blood Craze",
+              "talentId": 405,
+              "points": 3
+            },
+            {
+              "start": 37,
+              "end": 40,
+              "tree": "Fury",
+              "talent": "Improved Battle Shout",
+              "talentId": 406,
+              "points": 4
+            },
+            {
+              "start": 41,
+              "end": 43,
+              "tree": "Arms",
+              "talent": "Improved Heroic Strike",
+              "talentId": 381,
+              "points": 3
+            },
+            {
+              "start": 44,
+              "end": 48,
+              "tree": "Arms",
+              "talent": "Deflection",
+              "talentId": 382,
+              "points": 5
+            },
+            {
+              "start": 49,
+              "end": 51,
+              "tree": "Arms",
+              "talent": "Improved Rend",
+              "talentId": 383,
+              "points": 3
+            },
+            {
+              "start": 52,
+              "end": 53,
+              "tree": "Arms",
+              "talent": "Improved Charge",
+              "talentId": 384,
+              "points": 2
+            },
+            {
+              "start": 54,
+              "end": 58,
+              "tree": "Arms",
+              "talent": "Tactical Mastery",
+              "talentId": 385,
+              "points": 5
+            },
+            {
+              "start": 59,
+              "end": 60,
+              "tree": "Arms",
+              "talent": "Improved Thunder Clap",
+              "talentId": 386,
+              "points": 2
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Arms": 20,
+            "Fury": 31,
+            "Protection": 0
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        },
+        {
+          "id": "protection",
+          "name": "Protection",
+          "kind": "rule-based",
+          "focus": "grup",
+          "label": "Kural temelli alternatif örnek",
+          "note": "Bu, grup odağı için hazırlanmış kural temelli örnek build'dir. 31 Talent puanı Protection, 20 puan Arms ağacına ayrılır; sıralama Classic Era'daki gerçek rank, kademe ve tam rank ön koşullarına göre ilerler. Kişisel tercihe göre değiştirilebilir ve Raid, dungeon ya da PvP oyun sonu build'i değildir.",
+          "groups": [
+            {
+              "start": 10,
+              "end": 14,
+              "tree": "Protection",
+              "talent": "Shield Specialization",
+              "talentId": 416,
+              "points": 5
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "tree": "Protection",
+              "talent": "Anticipation",
+              "talentId": 417,
+              "points": 5
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "tree": "Protection",
+              "talent": "Improved Bloodrage",
+              "talentId": 418,
+              "points": 2
+            },
+            {
+              "start": 22,
+              "end": 26,
+              "tree": "Protection",
+              "talent": "Toughness",
+              "talentId": 419,
+              "points": 5
+            },
+            {
+              "start": 27,
+              "end": 31,
+              "tree": "Protection",
+              "talent": "Iron Will",
+              "talentId": 420,
+              "points": 5
+            },
+            {
+              "start": 32,
+              "end": 32,
+              "tree": "Protection",
+              "talent": "Last Stand",
+              "talentId": 421,
+              "points": 1
+            },
+            {
+              "start": 33,
+              "end": 35,
+              "tree": "Protection",
+              "talent": "Improved Shield Block",
+              "talentId": 422,
+              "points": 3
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "tree": "Protection",
+              "talent": "Improved Revenge",
+              "talentId": 423,
+              "points": 3
+            },
+            {
+              "start": 39,
+              "end": 40,
+              "tree": "Protection",
+              "talent": "Defiance",
+              "talentId": 424,
+              "points": 2
+            },
+            {
+              "start": 41,
+              "end": 43,
+              "tree": "Arms",
+              "talent": "Improved Heroic Strike",
+              "talentId": 381,
+              "points": 3
+            },
+            {
+              "start": 44,
+              "end": 48,
+              "tree": "Arms",
+              "talent": "Deflection",
+              "talentId": 382,
+              "points": 5
+            },
+            {
+              "start": 49,
+              "end": 51,
+              "tree": "Arms",
+              "talent": "Improved Rend",
+              "talentId": 383,
+              "points": 3
+            },
+            {
+              "start": 52,
+              "end": 53,
+              "tree": "Arms",
+              "talent": "Improved Charge",
+              "talentId": 384,
+              "points": 2
+            },
+            {
+              "start": 54,
+              "end": 58,
+              "tree": "Arms",
+              "talent": "Tactical Mastery",
+              "talentId": 385,
+              "points": 5
+            },
+            {
+              "start": 59,
+              "end": 60,
+              "tree": "Arms",
+              "talent": "Improved Thunder Clap",
+              "talentId": 386,
+              "points": 2
+            }
+          ],
+          "reset": null,
+          "finalPoints": {
+            "Arms": 20,
+            "Fury": 0,
+            "Protection": 31
+          },
+          "sources": [
+            {
+              "title": "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları",
+              "url": "https://www.zockify.com/classic/talents/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "talentData": "data/talent-trees.json"
+}

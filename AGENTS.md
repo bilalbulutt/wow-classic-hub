@@ -6,7 +6,7 @@ Bu belge, `.course/CEN303 Web Mobil Programlama – Final Projesi.pdf` içindeki
 
 - Proje bireysel bir CEN303 final projesidir.
 - WoW Classic Hub, World of Warcraft Classic Era için Türkçe bir başlangıç rehberi sitesidir.
-- Beş sayfa bulunmalıdır: `index.html` (Ana Sayfa), `getting-started.html` (Başlangıç Rehberi), `characters.html` (Karakterler), `addons.html` (Addonlar), `dashboard.html` (Macera Paneli).
+- PDF kapsamındaki beş sayfa şunlardır: `index.html` (Ana Sayfa), `getting-started.html` (Başlangıç Rehberi), `characters.html` (Karakterler), `addons.html` (Addonlar), `dashboard.html` (Macera Paneli). Projeye ayrıca `leveling.html` (Leveling Rehberi) eklenmiştir.
 - Görünen kullanıcı arayüzü Türkçe; dosya, sınıf, değişken ve fonksiyon adları İngilizce olmalıdır.
 - Arayüz modern, fantastik ve özgün olmalıdır. Ana renkler: `#161C1A`, `#27332C`, `#B8955B`, `#E9DFC9`, `#854D3B`.
 - Blizzard logosu, görselleri veya oyun arayüzü kopyalanmamalıdır. Bu proje için doğrulanmamış oyun bilgisi yazılmamalıdır.
@@ -16,7 +16,7 @@ Bu belge, `.course/CEN303 Web Mobil Programlama – Final Projesi.pdf` içindeki
 
 ### HTML
 
-- En az üç ayrı sayfa ve bütün sayfalarda ortak gezinme menüsü bulunmalıdır. Proje bu asgari sınırı beş sayfayla karşılar.
+- En az üç ayrı sayfa ve bütün sayfalarda ortak gezinme menüsü bulunmalıdır. Projede PDF kapsamındaki beş sayfaya ek olarak `leveling.html` yer alır.
 - Anlamsal HTML kullanılmalıdır: `header`, `nav`, `main`, `section`, `article`, `footer`.
 - Her sayfada mobil cihazlar için `meta viewport` bulunmalıdır.
 - En az bir formda HTML doğrulama nitelikleri bulunmalıdır. Gereksinim örnekleri `required`, `type="email"` ve `minlength` nitelikleridir.
@@ -45,6 +45,20 @@ Bu belge, `.course/CEN303 Web Mobil Programlama – Final Projesi.pdf` içindeki
 - Form gönderiminde JavaScript doğrulaması yapılmalı ve varsayılan gönderim `preventDefault()` ile yönetilmelidir. Hata mesajı ilgili alanın yanında görünmeli, başarılı gönderimde kullanıcıya geri bildirim verilmelidir.
 - Kullanıcı girdisi DOM'a güvenli biçimde, örneğin `textContent` ile eklenmelidir; kullanıcı girdisi için `innerHTML` kullanılmamalıdır.
 - API anahtarı gerektiren servis seçilirse anahtar herkese açık depoya eklenmemelidir; tercihen anahtarsız servis veya yerel JSON verisi kullanılmalıdır.
+
+## Leveling rehberi ek gereksinimleri
+
+- `leveling.html`, `data/leveling.json` ve `data/characters.json` verisini `fetch` ve `async/await` ile yükler; yükleniyor, hata ve yeniden deneme durumlarını gösterir.
+- Sınıf seçildiğinde önce o sınıfa özel genel değerlendirme paneli açılır; ardından üç uzmanlık seçeneği sunulur. Uzmanlık seçilmeden Talent sıralaması gösterilmez.
+- Dokuz sınıfın solo leveling deneyimi ve zorluk seviyesi, grup deneyimi, önerilen leveling uzmanlığı, oyun sonu uzmanlıkları, avantajı ve dezavantajı ayrı ve sınıfa özgü kısa metinlerle anlatılır. Her alan en fazla iki cümledir.
+- `characters.json` içindeki 27 uzmanlığın rol ve açıklamaları gösterilir. Dokuz önerilen leveling rotası Icy Veins Classic rehberlerine dayanır; diğer 18 uzmanlık, `talent-trees.json` içindeki Classic Era rank, kademe ve ön koşul verileriyle üretilen, açıkça kural temelli örnek olarak etiketlenen alternatif rotalardır.
+- Talent ağacı yerleşimi, talent adları, maksimum rank ve ön koşullar Classic Era kaynağıyla doğrulanır. Alternatif örnekler oyun sonu build'i olarak sunulmaz ve kaynağı olmayan seviye sırası doğrulanmış gibi etiketlenmez.
+- Seviye sistemi 1–60 aralığındadır. 1–9 arasında Talent puanı yoktur; 10. seviyeden itibaren her seviyede bir puan verilir ve 60. seviyede toplam 51 puana ulaşılır.
+- Priest'in 40. seviye Talent reseti eski dağılımı kaldırır ve JSON'daki yeni dağılımı gösterir; eski ve yeni puanlar bir arada sayılmaz.
+- Seviye, sınıf ve uzmanlık seçimleri URL hash'inde tutulur; tarayıcının geri/ileri gezinmesi desteklenir. Talent görünümü yatırılan rank'ı önerilen nihai rank'tan ayırır.
+- Leveling Talent dağılımı ile Raid, dungeon ve PvP için kullanılan oyun sonu build'lerinin farklı olabileceği açıkça belirtilir.
+- Görünen metin doğal ve kısa Türkçe olmalı; oyuncuların kullandığı `Leveling`, `DPS`, `Tank`, `Healer`, `Raid` ve `Talent` terimleri ile uzmanlık/yetenek adları korunmalıdır.
+- Sayfalar arası içerik gözden geçirilirken slogan, tekrarlanan başlık, anlamsız açıklama ve yapay çeviri hissi veren metinler sadeleştirilir.
 
 ## Kod yönetimi ve klasör düzeni
 

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Classic Era karakterin için 1–60 seviye arası örnek talent rotasını takip et.">
+    <title>Leveling Rehberi | WoW Classic Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="WoW Classic Hub ana sayfa">
+          <span class="brand-mark" aria-hidden="true">✧</span>
+          <span class="brand-name">WoW Classic Hub<small>yolculuk defteri</small></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Menüyü aç veya kapat" aria-controls="primary-navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary-navigation" aria-label="Ana gezinme">
+          <a href="index.html">Ana Sayfa</a>
+          <a href="getting-started.html">Başlangıç Rehberi</a>
+          <a href="characters.html">Karakterler</a>
+          <a href="leveling.html" aria-current="page">Leveling</a>
+          <a href="addons.html">Addonlar</a>
+          <a href="dashboard.html">Macera Paneli</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="leveling-hero" aria-labelledby="page-title">
+        <img src="img/leveling/hero.webp" alt="Classic Era yolculuğunu simgeleyen, gün doğumunda uzanan fantastik bir patika">
+        <div class="leveling-hero-copy">
+          <p class="eyebrow">Classic Era · Seviye 1–60</p>
+          <h1 id="page-title">Classic Era seviye rehberi</h1>
+          <p>Dokuz sınıfın solo leveling, grup rolleri ve örnek Talent dağılımlarını karşılaştır.</p>
+          <a class="button-link" href="#class-picker">Sınıfını seç <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <div class="page-shell leveling-shell" id="leveling-guide">
+        <p class="leveling-status" id="leveling-loading" role="status" aria-live="polite">Leveling rotaları yükleniyor…</p>
+        <div class="leveling-error" id="leveling-error" role="alert" hidden>
+          <p id="leveling-error-message">Leveling bilgileri yüklenemedi. Sayfayı yerel bir sunucudan açıp yeniden deneyin.</p>
+          <button class="leveling-button" id="retry-leveling" type="button">Yeniden dene</button>
+        </div>
+
+        <div class="leveling-content" id="leveling-content" hidden>
+          <section class="leveling-class-section" id="class-picker" aria-labelledby="class-picker-heading">
+            <div class="leveling-section-heading">
+              <div>
+                <h2 id="class-picker-heading">Sınıfını seç</h2>
+              </div>
+              <p>Önce sınıf değerlendirmesini gör, ardından üç uzmanlıktan birini seç.</p>
+            </div>
+            <div class="leveling-class-grid" id="leveling-class-grid" aria-label="Leveling sınıfları"></div>
+          </section>
+
+          <section class="class-assessment" id="class-assessment" aria-labelledby="class-review-name" hidden>
+            <div class="class-assessment-visual">
+              <div class="class-assessment-portrait" id="class-assessment-portrait" role="img" aria-label="Seçilen sınıf için temsili özgün portre"></div>
+              <div class="class-role-list" id="class-role-list" aria-label="Sınıfın üstlenebildiği roller"></div>
+            </div>
+            <div class="class-assessment-copy">
+              <h2 id="class-review-name"></h2>
+              <div class="class-review-grid">
+                <article class="class-review-item class-review-overview">
+                  <h3>Sınıf hakkında</h3>
+                  <p id="class-overview"></p>
+                </article>
+                <article class="class-review-item">
+                  <h3>Solo leveling</h3>
+                  <span class="difficulty-badge" id="solo-difficulty"></span>
+                  <p id="class-solo"></p>
+                </article>
+                <article class="class-review-item">
+                  <h3>Grup deneyimi</h3>
+                  <p id="class-group"></p>
+                </article>
+                <article class="class-review-item">
+                  <h3>Önerilen uzmanlık</h3>
+                  <p id="class-recommendation"></p>
+                </article>
+                <article class="class-review-item">
+                  <h3>Oyun sonu</h3>
+                  <p id="class-endgame"></p>
+                </article>
+                <article class="class-review-item class-review-tradeoff">
+                  <h3>Avantaj ve dezavantaj</h3>
+                  <p><strong>Avantaj:</strong> <span id="class-advantage"></span></p>
+                  <p><strong>Dezavantaj:</strong> <span id="class-tradeoff"></span></p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="specialization-picker" id="specialization-picker" aria-labelledby="specialization-picker-heading" hidden>
+            <div class="leveling-section-heading compact-heading">
+              <div>
+                <h2 id="specialization-picker-heading">Uzmanlığını seç</h2>
+              </div>
+              <p>Roller ve açıklamalar seçtiğin sınıfa göre değişir.</p>
+            </div>
+            <div class="specialization-card-grid" id="specialization-card-grid"></div>
+          </section>
+
+          <section class="selected-specialization" id="selected-specialization" aria-labelledby="selected-specialization-name" hidden>
+            <div class="selected-specialization-portrait">
+              <div class="leveling-spec-portrait" id="leveling-spec-portrait" role="img" aria-label="Seçilen uzmanlık için temsili özgün portre"></div>
+            </div>
+            <div class="selected-specialization-copy">
+              <p class="eyebrow">Talent uzmanlığı</p>
+              <h2 id="selected-specialization-name"></h2>
+              <div class="selected-spec-role-list" id="selected-spec-role-list"></div>
+              <p id="selected-specialization-description"></p>
+              <aside class="alternative-route-note" id="alternative-route-note" hidden></aside>
+            </div>
+          </section>
+
+          <section class="class-sources" id="class-sources" aria-labelledby="class-sources-heading" hidden>
+            <h2 id="class-sources-heading">Kaynaklar</h2>
+            <p class="source-note" id="leveling-note"></p>
+            <ul id="leveling-source-list"></ul>
+          </section>
+
+          <div id="leveling-route-content" hidden>
+            <section class="leveling-journey" aria-labelledby="journey-heading">
+              <div class="leveling-section-heading compact-heading">
+                <h2 id="journey-heading">Leveling aşamaları</h2>
+                <p id="journey-status" aria-live="polite"></p>
+              </div>
+              <div class="journey-track" id="journey-track">
+                <button class="journey-stop" type="button" data-level="1" data-chapter="0" aria-label="Başlangıç köyleri: 1 ile 20. seviye">
+                  <span class="journey-scene scene-village" role="img" aria-label="Başlangıç köyü manzarası"></span>
+                  <span class="journey-copy"><span class="journey-range">01—20</span><strong>Başlangıç</strong><small>Köyler</small></span>
+                </button>
+                <button class="journey-stop" type="button" data-level="21" data-chapter="1" aria-label="Geniş vadiler: 21 ile 40. seviye">
+                  <span class="journey-scene scene-valley" role="img" aria-label="Geniş vadi manzarası"></span>
+                  <span class="journey-copy"><span class="journey-range">21—40</span><strong>İlerleyiş</strong><small>Geniş vadiler</small></span>
+                </button>
+                <button class="journey-stop" type="button" data-level="41" data-chapter="2" aria-label="Dağlık bölgeler: 41 ile 59. seviye">
+                  <span class="journey-scene scene-mountain" role="img" aria-label="Dağlık bölge manzarası"></span>
+                  <span class="journey-copy"><span class="journey-range">41—59</span><strong>Son hazırlık</strong><small>Dağlık bölgeler</small></span>
+                </button>
+                <button class="journey-stop" type="button" data-level="60" data-chapter="3" aria-label="Leveling rotasının son durağı: 60. seviye">
+                  <span class="journey-scene scene-endgame" role="img" aria-label="Endgame macerasını simgeleyen dağ manzarası"></span>
+                  <span class="journey-copy"><span class="journey-range">60</span><strong>Oyun sonu</strong><small>Raid ve diğer içerikler</small></span>
+                </button>
+              </div>
+            </section>
+
+            <section class="level-control" aria-labelledby="level-control-heading">
+              <div class="level-control-title">
+                <h2 id="level-control-heading">Seviye gelişimi</h2>
+                <output class="level-readout" id="level-readout" for="level-slider">Seviye 1</output>
+              </div>
+              <div class="level-control-row">
+                <button class="level-step-button" id="level-decrease" type="button" aria-label="Bir seviye azalt">−</button>
+                <label class="visually-hidden" for="level-slider">Seviye seçimi</label>
+                <input id="level-slider" type="range" min="1" max="60" step="1" value="1" aria-describedby="talent-count">
+                <button class="level-step-button" id="level-increase" type="button" aria-label="Bir seviye artır">+</button>
+              </div>
+              <div class="level-progress-track" role="progressbar" id="level-progress" aria-label="Leveling ilerlemesi" aria-valuemin="1" aria-valuemax="60" aria-valuenow="1">
+                <span id="level-progress-fill"></span>
+              </div>
+              <div class="level-control-meta">
+                <span id="talent-count" aria-live="polite">Talent puanı: 0 / 51</span>
+                <div class="quick-levels" aria-label="Hızlı seviye seçimi">
+                  <button type="button" data-level="10">10</button>
+                  <button type="button" data-level="20">20</button>
+                  <button type="button" data-level="30">30</button>
+                  <button type="button" data-level="40">40</button>
+                  <button type="button" data-level="50">50</button>
+                  <button type="button" data-level="60">60</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="talent-route" aria-labelledby="talent-route-heading">
+              <div class="leveling-section-heading talent-heading">
+                <h2 id="talent-route-heading">Talent dağılımı</h2>
+                <p id="active-recommendation" class="active-recommendation" role="status" aria-live="polite"></p>
+                <button class="leveling-button final-build-button" id="show-final-build" type="button">60. seviye dağılımı</button>
+              </div>
+              <div class="talent-summary" id="talent-summary" aria-label="Talent puanlarının ağaçlara dağılımı"></div>
+              <div class="talent-map" id="talent-map"></div>
+              <aside class="talent-inspector" id="talent-inspector" aria-live="polite" hidden></aside>
+              <aside class="reset-callout" id="priest-reset-callout" hidden></aside>
+              <p class="talent-legend"><span class="legend-dot invested"></span> Yatırıldı <span class="legend-dot active"></span> Bu seviyede önerilir <span class="legend-dot future"></span> İleride önerilir <span class="legend-dot locked"></span> Kilitli talent <span class="legend-dot reset"></span> Sıfırlanacak eski puan</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-copy">WoW Classic Hub · Türkçe yolculuk defteri</p>
+        <nav class="footer-links" aria-label="Alt gezinme">
+          <a href="index.html">Ana Sayfa</a>
+          <a href="getting-started.html">Başlangıç</a>
+          <a href="characters.html">Karakterler</a>
+          <a href="leveling.html" aria-current="page">Leveling</a>
+          <a href="addons.html">Addonlar</a>
+          <a href="dashboard.html">Macera Paneli</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
