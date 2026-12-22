@@ -524,6 +524,240 @@ h1 span {
   background: linear-gradient(135deg, rgb(39 51 44 / 60%), transparent 70%);
 }
 
+.guide-hero {
+  min-height: 20rem;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.guide-hero::before {
+  right: -2vw;
+  width: min(28vw, 22rem);
+  border-color: rgb(184 149 91 / 13%);
+  box-shadow: 0 0 0 1.6rem rgb(184 149 91 / 2%), 0 0 0 3.2rem rgb(184 149 91 / 1%);
+  opacity: 0.32;
+}
+
+.guide-hero::after {
+  right: 8vw;
+  width: min(14vw, 11rem);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  opacity: 0.25;
+}
+
+.guide-hero .page-title {
+  font-size: clamp(2.25rem, 5.25vw, 4.5rem);
+}
+
+.guide-lede {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.guide-aside {
+  position: sticky;
+  top: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.guide-nav-title {
+  margin: 0 0 0.8rem;
+  color: var(--brass);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.guide-nav ol {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-nav a {
+  display: grid;
+  grid-template-columns: 1.8rem minmax(0, 1fr);
+  gap: 0.55rem;
+  padding: 0.62rem 0.45rem;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.guide-nav a span:first-child {
+  color: var(--brass);
+  font-family: var(--serif);
+  font-size: 0.74rem;
+}
+
+.guide-nav a:hover,
+.guide-nav a:focus-visible {
+  border-color: var(--brass);
+  color: var(--parchment);
+  background: rgb(39 51 44 / 55%);
+}
+
+.guide-content {
+  min-width: 0;
+}
+
+.guide-step {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding-block: clamp(1.2rem, 2.2vw, 2rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1.5rem;
+}
+
+.guide-step:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-step-number {
+  padding-top: 0.15rem;
+  color: var(--brass);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+.guide-step-body h2,
+.guide-sources h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  letter-spacing: -0.025em;
+}
+
+.guide-step-body > p,
+.guide-sources li {
+  max-width: 48rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.guide-step-body > p:last-child {
+  margin-bottom: 0;
+}
+
+.install-steps {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding-left: 1.4rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.install-steps li {
+  padding-left: 0.25rem;
+}
+
+.install-steps li::marker {
+  color: var(--brass);
+  font-family: var(--serif);
+}
+
+.guide-inline-link {
+  color: var(--parchment);
+  text-decoration: underline;
+  text-decoration-color: var(--brass);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.guide-inline-link:hover,
+.guide-inline-link:focus-visible {
+  color: var(--brass);
+}
+
+.guide-inline-link span {
+  margin-left: 0.2rem;
+  color: var(--brass);
+  text-decoration: none;
+}
+
+.guide-note,
+.guide-tip {
+  padding: 1rem 1.2rem;
+  border-left: 2px solid var(--brass);
+  background: var(--surface);
+}
+
+.guide-note p,
+.guide-tip {
+  margin: 0;
+  color: var(--parchment);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.guide-step-body > .guide-tip {
+  color: var(--parchment);
+}
+
+.realm-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 1.25rem 0;
+}
+
+.realm-item {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgb(39 51 44 / 66%), rgb(22 28 26 / 55%));
+}
+
+.realm-item dt {
+  margin-bottom: 0.35rem;
+  color: var(--brass);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+
+.realm-item dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.65;
+}
+
+.guide-sources {
+  padding: clamp(1.6rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  background: linear-gradient(125deg, rgb(39 51 44 / 75%), rgb(22 28 26 / 65%));
+  scroll-margin-top: 1.5rem;
+}
+
+.guide-sources ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.guide-sources li {
+  padding-left: 0.25rem;
+}
+
+.guide-sources li::marker {
+  color: var(--brass);
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   background: rgb(14 18 17 / 55%);
@@ -581,6 +815,11 @@ h1 span {
   .writing-card:last-child {
     grid-column: 1 / -1;
   }
+
+  .guide-layout {
+    grid-template-columns: minmax(11rem, 13rem) minmax(0, 1fr);
+    gap: 2rem;
+  }
 }
 
 @media (max-width: 680px) {
@@ -636,6 +875,20 @@ h1 span {
     opacity: 0.55;
   }
 
+  .guide-hero::before {
+    right: -18vw;
+    width: 55vw;
+    box-shadow: 0 0 0 1rem rgb(184 149 91 / 2%), 0 0 0 2rem rgb(184 149 91 / 1%);
+    opacity: 0.22;
+  }
+
+  .guide-hero::after {
+    right: 4vw;
+    width: 24vw;
+    font-size: 2.5rem;
+    opacity: 0.18;
+  }
+
   .home-hero::before {
     background:
       linear-gradient(90deg, rgb(22 28 26 / 96%) 0%, rgb(22 28 26 / 88%) 58%, rgb(22 28 26 / 61%) 100%),
@@ -673,6 +926,38 @@ h1 span {
 
   .writing-card {
     min-height: 12rem;
+  }
+
+  .guide-hero {
+    min-height: 18rem;
+    padding-block: 3rem;
+  }
+
+  .guide-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-bottom: 4rem;
+  }
+
+  .guide-aside {
+    position: static;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .guide-nav ol {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-step {
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-block: 1.7rem;
+  }
+
+  .realm-list {
+    grid-template-columns: 1fr;
   }
 
   .feature-panel-action {
