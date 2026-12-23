@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="WoW Classic Hub macera paneli sayfası.">
+    <meta name="description" content="Classic Era’da ilk kampından raid hazırlığına kadar görevlerini takip et. Karakterini ve favori addonlarını bu tarayıcıda sakla.">
     <title>Macera Paneli | WoW Classic Hub</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
@@ -30,34 +30,159 @@
       </div>
     </header>
 
-    <main id="main-content">
-      <div class="page-shell">
-        <section class="page-hero" aria-labelledby="page-title">
-          <div class="hero-copy">
-            <h1 class="page-title" id="page-title">Macera Paneli</h1>
-            <p class="page-lede">Başlangıç adımlarını takip et, kendi görevlerini ekle ve ilerlemeni bu cihazda sakla.</p>
+    <main id="main-content" class="journal-page">
+      <div class="page-shell" id="adventure-dashboard">
+        <header class="journal-heading">
+          <div>
+            <h1>Macera paneli</h1>
+            <p>Seviyeni seç, harita sana uygun durağı açsın. Oyunda yaptıklarını sen işaretle.</p>
           </div>
+          <div class="journal-total">
+            <div class="journal-dial" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="29"></circle>
+                <circle id="journey-ring" cx="32" cy="32" r="29" pathLength="100"></circle>
+              </svg>
+              <strong id="journey-percent">%0</strong>
+            </div>
+            <div><span class="journal-caption">Tüm duraklar</span>
+              <p id="dashboard-summary" role="status"></p>
+            </div>
+          </div>
+        </header>
+
+        <div class="journal-companion">
+          <button type="button" id="profile-shortcut" aria-haspopup="dialog" title="Karakterini ve seviyeni değiştir">Karakter seç</button>
+          <span>Haritada dilediğin durağı inceleyebilirsin.</span>
+        </div>
+        <section class="journal-next" aria-labelledby="next-label">
+          <div role="status">
+            <span class="journal-caption" id="next-label"></span>
+            <h2 id="next-goal"></h2>
+            <p id="next-tip"></p>
+          </div>
+          <button type="button" id="resume-goal" class="journal-primary" hidden></button>
+          <a id="goal-guide" hidden></a>
         </section>
-        <section class="adventure-dashboard" id="adventure-dashboard" aria-labelledby="dashboard-section-title">
-          <div class="dashboard-heading">
+        <div class="journal-layout">
+          <nav class="journey-map" aria-label="Macera durakları">
+            <img src="img/dashboard/valley.webp" alt="Bir nehrin ayırdığı vadide kamp, köy, zindan kapısı ve dağ kalesi" width="1536" height="1024" fetchpriority="high">
+            <svg viewBox="0 0 1000 666" preserveAspectRatio="none" class="journey-road" aria-hidden="true">
+              <path d="M248 441 C330 397 126 349 178 279 Q199 254 249 205"></path>
+              <path d="M249 205 C343 213 262 332 432 303 Q485 291 535 300 C616 316 562 426 729 444"></path>
+              <path d="M729 444 C773 382 649 366 703 314 S620 253 708 197 Q740 183 772 150"></path>
+              <circle id="journey-light" r="8" opacity="0" fill="#fff8bb"></circle>
+            </svg>
+            <svg class="map-compass" viewBox="-40 -40 80 80" aria-hidden="true">
+              <circle r="27"></circle><circle r="31" stroke-dasharray="1 5.49"></circle>
+              <path d="M-18 -18 L0 -7 18 -18 7 0 18 18 0 7 -18 18 -7 0Z"></path>
+              <g id="compass-needle">
+                <path d="M0 -39 L6 -6 34 0 6 6 0 39 -6 6 -34 0 -6 -6Z" fill="#16211d"></path>
+                <path d="M0 0V-39L6 -6 0 0H34L6 6 0 0V39L-6 6 0 0H-34L-6 -6Z" fill="currentColor"></path>
+              </g>
+              <circle r="4" fill="#16211d"></circle>
+            </svg>
+            <button type="button" class="journal-pin" aria-controls="chapter-book"><span>1</span><b data-range="1–9">Kamp</b></button>
+            <button type="button" class="journal-pin" aria-controls="chapter-book"><span>2</span><b data-range="10–19">Köy</b></button>
+            <button type="button" class="journal-pin" aria-controls="chapter-book"><span>3</span><b data-range="20–59">Zindan</b></button>
+            <button type="button" class="journal-pin" aria-controls="chapter-book"><span>4</span><b data-range="60">Kale</b></button>
+          </nav>
+
+          <section id="chapter-book" class="chapter-book" aria-labelledby="chapter-title">
+            <header class="chapter-art">
+              <span class="journal-caption" id="chapter-index"></span>
+              <h2 id="chapter-title" aria-live="polite"></h2>
+              <p id="chapter-progress"></p>
+            </header>
+            <div class="chapter-tasks">
+              <p id="chapter-hint"></p>
+              <ul id="dashboard-task-list" aria-labelledby="chapter-title"></ul>
+              <p id="dashboard-empty" hidden>Bu durak boş. İlk hedefini ekle.</p>
+              <div id="journal-removal" role="status" hidden>Görev silindi. <button id="undo-task" type="button">Geri al</button></div>
+              <form id="dashboard-task-form" novalidate>
+                <label class="visually-hidden" for="dashboard-task-input">Bu durağa görev ekle</label>
+                <div class="journal-entry">
+                  <input id="dashboard-task-input" name="task" type="text" required minlength="3" maxlength="100" autocomplete="off" aria-describedby="dashboard-task-error" placeholder="Yeni hedefin ne?">
+                  <button type="submit" class="journal-primary"><span aria-hidden="true">＋</span> Ekle</button>
+                </div>
+                <p id="dashboard-task-error" role="alert" hidden></p>
+              </form>
+            </div>
+            <footer class="chapter-nav">
+              <button type="button" id="previous-chapter" aria-label="Önceki durak">←</button>
+              <span id="chapter-message" role="status"></span>
+              <button type="button" id="next-chapter"><span></span> →</button>
+            </footer>
+          </section>
+        </div>
+
+        <section class="journal-tools" aria-label="Kişisel kısayollar">
+          <article class="journal-tool" id="hero-card">
+            <span id="journal-portrait" class="tool-picture" aria-hidden="true"></span>
             <div>
-              <h2 id="dashboard-section-title">Yapılacaklar</h2>
-              <p id="dashboard-summary" role="status" aria-live="polite"></p>
+              <h2 id="journal-hero">Karakterim</h2>
+              <p id="hero-hint">Uzmanlığını ve seviyeni seç, sıradaki Talent önerini gör.</p>
+              <div id="hero-controls" hidden>
+                <div class="hero-track">
+                  <button type="button" id="hero-down" aria-label="Seviyeyi düşür">−</button>
+                  <input type="range" min="1" max="60" id="hero-range" aria-label="Karakter seviyesi">
+                  <button type="button" id="hero-up" aria-label="Seviyeyi artır">+</button>
+                </div>
+                <p id="hero-plan" role="status"></p>
+              </div>
+              <a id="hero-link" href="leveling.html" hidden>Talent ağacını aç</a>
             </div>
-            <button class="dashboard-reset-button" id="reset-dashboard" type="button">Başlangıç listesine dön</button>
-          </div>
-          <form class="dashboard-task-form" id="dashboard-task-form">
-            <label for="dashboard-task-input">Yeni görev</label>
-            <div class="dashboard-task-entry">
-              <input id="dashboard-task-input" name="task" type="text" required minlength="3" maxlength="100" autocomplete="off" aria-describedby="dashboard-task-error" placeholder="Örnek: Başlangıç görevlerini tamamla">
-              <button class="button-link" type="submit">Görev ekle</button>
-            </div>
-            <p class="dashboard-form-error" id="dashboard-task-error" role="alert" hidden></p>
-          </form>
-          <ul class="dashboard-task-list" id="dashboard-task-list" aria-label="Kişisel görev listesi"></ul>
-          <p class="dashboard-empty" id="dashboard-empty" role="status" hidden>Listen boş. Yukarıdan yeni bir görev ekleyebilirsin.</p>
-          <p class="dashboard-save-status" id="dashboard-save-status" role="status" aria-live="polite"></p>
+            <button type="button" id="edit-hero" aria-haspopup="dialog">Karakter seç</button>
+          </article>
+          <article class="journal-tool">
+            <span id="journal-addon-art" class="tool-picture addon-item-art" aria-hidden="true"></span>
+            <div><h2>Addon listem</h2><p id="journal-addons"></p></div>
+            <a id="journal-addon-link" href="addons.html#addon-selection">Keşfet</a>
+          </article>
         </section>
+        <div class="journal-bottom">
+          <p id="dashboard-save-status" role="status">Bu liste bu tarayıcıda saklanır. Oyunla otomatik eşleşmez.</p>
+          <button type="button" id="reset-dashboard" aria-haspopup="dialog">Görevleri sıfırla</button>
+        </div>
+        <noscript>Macera panelini kullanmak için JavaScript’i aç.</noscript>
+
+        <dialog class="journal-dialog" id="reset-dialog" aria-labelledby="reset-heading">
+          <h2 id="reset-heading">Görevleri sıfırla?</h2>
+          <p>Yalnızca açık listedeki görevler ve işaretler sıfırlanır. Karakterlerin ve addon listen korunur.</p>
+          <form method="dialog" class="journal-actions">
+            <button autofocus value="cancel">Vazgeç</button>
+            <button class="journal-primary" value="reset">Sıfırla</button>
+          </form>
+        </dialog>
+        <dialog class="journal-dialog" id="hero-dialog" aria-labelledby="hero-heading">
+          <h2 id="hero-heading">Karakterim</h2>
+          <div id="profile-picker" hidden>
+            <label for="profile-list">Kayıtlı karakterler</label>
+            <select id="profile-list"></select>
+          </div>
+          <div class="hero-sample">
+            <span id="hero-preview" aria-hidden="true"></span>
+            <div><strong id="hero-name"></strong><p id="hero-role"></p><p id="hero-example"></p></div>
+          </div>
+          <form id="hero-form">
+            <label for="profile-name">Karakter adı (isteğe bağlı)</label>
+            <input type="text" id="profile-name" maxlength="22" autocomplete="off" placeholder="Örn. Tenrou">
+            <p>Her ad, sınıf ve uzmanlık için ayrı bir liste tutulur.</p>
+            <div class="profile-pair"><div>
+            <label for="hero-class">Sınıf</label>
+            <select id="hero-class" required></select>
+            </div><div>
+            <label for="hero-spec">Uzmanlık</label>
+            <select id="hero-spec" required></select>
+            </div></div>
+            <label for="hero-level">Seviye (1–60)</label>
+            <input type="number" id="hero-level" required min="1" max="60" step="1" value="1" inputmode="numeric">
+            <div class="journal-actions">
+              <button type="button" id="cancel-hero">Vazgeç</button>
+              <button type="submit" class="journal-primary">Kaydet</button>
+            </div>
+          </form>
+        </dialog>
       </div>
     </main>
 

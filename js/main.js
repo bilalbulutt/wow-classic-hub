@@ -856,11 +856,8 @@ function initializeCharacterExplorer() {
   loadCharacterData();
 }
 
-function initializeLevelingGuide() {
-  const guide = document.querySelector("#leveling-guide");
-  if (!guide) return;
-
-  const portraitPositions = {
+function getClassPositions() {
+  return {
     warrior: { column: 0, row: 0, atlas: 0, color: "#c38f62" },
     paladin: { column: 1, row: 0, atlas: 0, color: "#d5b86e" },
     hunter: { column: 2, row: 0, atlas: 0, color: "#83a86b" },
@@ -871,17 +868,14 @@ function initializeLevelingGuide() {
     warlock: { column: 1, row: 2, atlas: 0, color: "#a67cab" },
     druid: { column: 2, row: 2, atlas: 0, color: "#b8844f" }
   };
-  const specPositions = {
-    warrior: { arms: { atlas: 1, column: 0, row: 0 }, fury: { atlas: 1, column: 1, row: 0 }, protection: { atlas: 1, column: 2, row: 0 } },
-    paladin: { holy: { atlas: 1, column: 0, row: 1 }, protection: { atlas: 1, column: 1, row: 1 }, retribution: { atlas: 1, column: 2, row: 1 } },
-    hunter: { "beast-mastery": { atlas: 1, column: 0, row: 2 }, marksmanship: { atlas: 1, column: 1, row: 2 }, survival: { atlas: 1, column: 2, row: 2 } },
-    rogue: { assassination: { atlas: 2, column: 0, row: 0 }, combat: { atlas: 2, column: 1, row: 0 }, subtlety: { atlas: 2, column: 2, row: 0 } },
-    priest: { discipline: { atlas: 2, column: 0, row: 1 }, holy: { atlas: 2, column: 1, row: 1 }, shadow: { atlas: 2, column: 2, row: 1 } },
-    shaman: { elemental: { atlas: 2, column: 0, row: 2 }, enhancement: { atlas: 2, column: 1, row: 2 }, restoration: { atlas: 2, column: 2, row: 2 } },
-    mage: { arcane: { atlas: 3, column: 0, row: 0 }, fire: { atlas: 3, column: 1, row: 0 }, frost: { atlas: 3, column: 2, row: 0 } },
-    warlock: { affliction: { atlas: 3, column: 0, row: 1 }, demonology: { atlas: 3, column: 1, row: 1 }, destruction: { atlas: 3, column: 2, row: 1 } },
-    druid: { balance: { atlas: 3, column: 0, row: 2 }, "feral-combat": { atlas: 3, column: 1, row: 2 }, restoration: { atlas: 3, column: 2, row: 2 } }
-  };
+}
+
+function initializeLevelingGuide() {
+  const guide = document.querySelector("#leveling-guide");
+  if (!guide) return;
+
+  const portraitPositions = getClassPositions();
+  const specPositions = getSpecPositions();
   const talentIconFor = (talent, treeName) => {
     const meaning = `${talent.name} ${talent.descriptionsTr.join(" ")}`.toLowerCase();
     const iconRules = [
@@ -1670,139 +1664,720 @@ function initializeLevelingGuide() {
   loadLevelingData();
 }
 
+function getSpecPositions() {
+  return {
+    warrior: { arms: { atlas: 1, column: 0, row: 0 }, fury: { atlas: 1, column: 1, row: 0 }, protection: { atlas: 1, column: 2, row: 0 } },
+    paladin: { holy: { atlas: 1, column: 0, row: 1 }, protection: { atlas: 1, column: 1, row: 1 }, retribution: { atlas: 1, column: 2, row: 1 } },
+    hunter: { "beast-mastery": { atlas: 1, column: 0, row: 2 }, marksmanship: { atlas: 1, column: 1, row: 2 }, survival: { atlas: 1, column: 2, row: 2 } },
+    rogue: { assassination: { atlas: 2, column: 0, row: 0 }, combat: { atlas: 2, column: 1, row: 0 }, subtlety: { atlas: 2, column: 2, row: 0 } },
+    priest: { discipline: { atlas: 2, column: 0, row: 1 }, holy: { atlas: 2, column: 1, row: 1 }, shadow: { atlas: 2, column: 2, row: 1 } },
+    shaman: { elemental: { atlas: 2, column: 0, row: 2 }, enhancement: { atlas: 2, column: 1, row: 2 }, restoration: { atlas: 2, column: 2, row: 2 } },
+    mage: { arcane: { atlas: 3, column: 0, row: 0 }, fire: { atlas: 3, column: 1, row: 0 }, frost: { atlas: 3, column: 2, row: 0 } },
+    warlock: { affliction: { atlas: 3, column: 0, row: 1 }, demonology: { atlas: 3, column: 1, row: 1 }, destruction: { atlas: 3, column: 2, row: 1 } },
+    druid: { balance: { atlas: 3, column: 0, row: 2 }, "feral-combat": { atlas: 3, column: 1, row: 2 }, restoration: { atlas: 3, column: 2, row: 2 } }
+  };
+}
+
 function initializeAdventureDashboard() {
   const dashboard = document.querySelector("#adventure-dashboard");
   if (!dashboard) return;
-
-  const elements = {
-    form: document.querySelector("#dashboard-task-form"),
-    input: document.querySelector("#dashboard-task-input"),
-    error: document.querySelector("#dashboard-task-error"),
-    list: document.querySelector("#dashboard-task-list"),
-    empty: document.querySelector("#dashboard-empty"),
-    summary: document.querySelector("#dashboard-summary"),
-    status: document.querySelector("#dashboard-save-status"),
-    reset: document.querySelector("#reset-dashboard")
-  };
-  const storageKey = "wowClassicHubAdventureTasks";
-  const starterTasks = [
-    { id: "choose-character", text: "Sınıfını ve karakterini seç", done: false },
-    { id: "learn-basics", text: "Başlangıç görevleriyle temel kontrolleri öğren", done: false },
-    { id: "review-leveling", text: "Leveling rehberinde önerilen talent dağılımına göz at", done: false }
+  const byId = id => document.getElementById(id);
+  const list = byId("dashboard-task-list");
+  const input = byId("dashboard-task-input");
+  const error = byId("dashboard-task-error");
+  const status = byId("dashboard-save-status");
+  const pins = [...dashboard.querySelectorAll(".journal-pin")];
+  const roads = dashboard.querySelectorAll(".journey-road path");
+  const chapters = [
+    { title: "İlk adımlar", hint: "Arkadaşlarınla oynayacaksanız aynı sunucuyu ve tarafı seçin.", example: "Örn. Bir loncaya katıl", angle: 222 },
+    { title: "Seviye atlama", hint: "Görevleri teslim etmek için kasabaya döndüğünde çantanda yer aç.", example: "Örn. Yeni bir çanta al", angle: 316 },
+    { title: "İlk zindanın", hint: "Zindana girmeden önce grupta kimin tanklık ve şifacılık yapacağını konuşun.", example: "Örn. Grup kur", angle: 128 },
+    { title: "Raid hazırlığı", hint: "İlk denemeden önce kimin nerede duracağını netleştirin.", example: "Örn. İksir al", angle: 47 }
   ];
-  let tasks = starterTasks.map((task) => ({ ...task }));
-  let nextTaskId = Date.now();
+  const goals = [
+    ["realm", 0, "Sunucunu seç", "getting-started.html#choose-realm"],
+    ["choose-character", 0, "Irkını ve sınıfını seç", "characters.html#character-explorer"],
+    ["learn-basics", 0, "İlk görevini tamamla", "getting-started.html#first-play"],
+    ["review-leveling", 1, "İlk Talent puanını ver", "leveling.html"],
+    ["interface", 1, "İşine yarayan addonları listene ekle", "addons.html#addon-selection"],
+    ["landmark", 1, "Yeni bir uçuş noktası keşfet"],
+    ["role", 2, "Gruptaki rolünü belirle", "characters.html#character-explorer"],
+    ["boss", 2, "Boss uyarılarını ayarla", "addons.html?stage=dungeon#addon-selection"],
+    ["dungeon", 2, "Grubunla ilk zindanı bitir"],
+    ["group", 3, "Raid saatini ve görevini öğren"],
+    ["check", 3, "Ekibinin kullandığı addonları kontrol et", "addons.html?stage=raid#addon-selection"],
+    ["gear", 3, "Ekipmanını tamir et ve iksirlerini hazırla"]
+  ];
+  const starterTasks = () => goals.map(([id, chapter, text]) => ({ id, chapter, text, done: false }));
+  const key = "wowClassicHub.journal.v3";
+  const validTask = task => task && typeof task.id === "string" && typeof task.text === "string" && typeof task.done === "boolean";
+  const validIndex = n => Number.isInteger(n) && n >= 0 && n < chapters.length;
+  const validTasks = items => Array.isArray(items) && items.every(task => validTask(task) && validIndex(task.chapter));
+  const portraits = getSpecPositions();
+  const validHero = h => h && Number.isInteger(h.level) && h.level >= 1 && h.level <= 60
+    && Object.hasOwn(portraits, h.class) && Object.hasOwn(portraits[h.class], h.spec);
+  const ranges = ["1–9", "10–19", "20–59", "60"];
+  const stopFor = n => n < 10 ? 0 : n < 20 ? 1 : n < 60 ? 2 : 3;
+  const stopName = i => pins[i].querySelector("b").textContent;
+  let tasks = starterTasks();
+  let current = 0;
+  let hero = null;
+  let removed = null;
+  let storageBlocked = false;
+  const drafts = chapters.map(() => "");
+  const undo = byId("undo-task");
+  const profiles = [];
+  let active = -1;
+  const selectedProfile = () => profiles[active];
+  const recommended = () => hero ? stopFor(hero.level) : current;
 
-  try {
-    const storedTasks = JSON.parse(window.localStorage.getItem(storageKey));
-    if (Array.isArray(storedTasks) && storedTasks.every((task) => task && typeof task.id === "string" && typeof task.text === "string" && typeof task.done === "boolean")) {
-      tasks = storedTasks;
-    }
-  } catch (error) {
-    elements.status.textContent = "Kaydedilmiş liste okunamadı; başlangıç listesi gösteriliyor.";
-    console.warn("Macera listesi okunamadı:", error);
+  // Her profilin görevleri ve seviye başına Talent işaretleri ayrı saklanır.
+  function makeProfile(character, name, items) {
+    const insertBefore = (before, id, text) => {
+      const index = items.findIndex(task => task.id === before);
+      items.splice(index < 0 ? items.length : index, 0, { id, chapter: 2, text, done: false });
+    };
+    items.unshift({ id: "next-talent", chapter: 2, text: "Sıradaki Talent puanını planla", done: false });
+    insertBefore("boss", "role-addon", "Rolüne uygun addonları incele");
+    insertBefore("dungeon", "supplies", "Çantanı hazırla");
+    return { hero: character, name, tasks: items, reviewed: [] };
   }
 
-  const saveTasks = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    const record = saved ? null : JSON.parse(localStorage.getItem("wowClassicHub.journal.v2"));
+    if (saved) {
+      if (!Array.isArray(saved.profiles) || !saved.profiles.every(p => validHero(p.hero) &&
+          typeof p.name === "string" && validTasks(p.tasks) && Array.isArray(p.reviewed)) ||
+          !Number.isInteger(saved.active) || saved.active < -1 || saved.active >= saved.profiles.length ||
+          (saved.active === -1 && !validTasks(saved.tasks))) throw new Error();
+      profiles.push(...saved.profiles);
+      active = saved.active;
+      hero = selectedProfile()?.hero || null;
+      tasks = selectedProfile()?.tasks || saved.tasks;
+      current = hero ? recommended() : validIndex(saved.current) ? saved.current : 0;
+    } else if (record) {
+      if (!validTasks(record.tasks) || (record.hero && !validHero(record.hero))) throw new Error();
+      tasks = record.tasks;
+      if (validIndex(record.current)) current = record.current;
+      if (record.hero) {
+        hero = record.hero;
+        profiles.push(makeProfile(hero, "", tasks));
+        active = 0;
+        current = recommended();
+      }
+    } else {
+      // Eski üç görevdeki işaretleri ve kişisel notları koru.
+      const old = JSON.parse(localStorage.getItem("wowClassicHubAdventureTasks"));
+      if (Array.isArray(old) && old.every(validTask)) {
+        for (const task of old) {
+          const preset = tasks.find(item => item.id === task.id);
+          if (preset) preset.done = task.done;
+          else tasks.push({ ...task, chapter: 0 });
+        }
+        tasks = tasks.filter(task => !["choose-character", "learn-basics", "review-leveling"].includes(task.id)
+          || old.some(item => item.id === task.id));
+      }
+    }
+  } catch {
+    storageBlocked = true;
+    status.textContent = "Eski kayıt okunamadı. Değişiklikler şimdilik bu sekmede kalacak.";
+  }
+
+  function save(message) {
     try {
-      window.localStorage.setItem(storageKey, JSON.stringify(tasks));
-      elements.status.textContent = "Listen bu cihazda kaydedildi.";
-    } catch (error) {
-      elements.status.textContent = "Tarayıcı bu cihazda listeyi kaydedemedi.";
-      console.warn("Macera listesi kaydedilemedi:", error);
+      if (storageBlocked) throw new Error();
+      if (hero) selectedProfile().tasks = tasks;
+      localStorage.setItem(key, JSON.stringify({ active, profiles, current, tasks: hero ? undefined : tasks }));
+      status.textContent = message || "İlerlemen bu tarayıcıda saklanır. Oyunla otomatik eşleşmez.";
+    } catch {
+      status.textContent = "Kaydedilemedi. Değişiklikler bu sekmede geçerli.";
+    }
+    byId("journal-removal").hidden = !removed || removed.task.chapter !== current;
+  }
+
+  // Haritada başka bir durağı incelemek, sıradaki hedefi değiştirmez.
+  const guidance = {
+    realm: ["Diğer oyuncularla açık dünyada savaşmak istiyor musun? Sunucu seçerken bunu düşün.", "Sunucuları karşılaştır"],
+    "choose-character": ["Yakından mı, uzaktan mı savaşmak istersin? Sınıfların rollerine göz at.", "Sınıfları tanı"],
+    "learn-basics": ["Başının üstünde sarı ünlem olan bir karakterle konuş.", "İlk görevine bak"],
+    "review-leveling": ["10. seviyede ilk puanını alırsın. Seçtiğin uzmanlık için önerilen yeteneğe bak.", "Talent ağacını aç"],
+    interface: ["Görev yerlerini bulmakta zorlanıyorsan Questie ile başla.", "Addonları keşfet"],
+    landmark: ["Yeni bir kasabaya geldiğinde uçuş görevlisiyle konuş."],
+    role: ["Gruba katılırken tank, şifacı veya DPS rollerinden hangisini üstleneceğini söyle.", "Rolleri incele"],
+    boss: ["İlk boss dövüşünden önce sesli uyarılarını dene.", "Zindan addonları"],
+    dungeon: ["İlk kez giriyorsan gruba söyle. Yolu bilen biri önden gitsin."],
+    group: ["Loncana buluşma yerini ve senden ne beklediklerini sor."],
+    check: ["Raid liderinin önerdiği eklentileri kendi listenle karşılaştır.", "Raid addonları"],
+    gear: ["Yola çıkmadan önce tamirciye uğra ve çantanda boş yer bırak."]
+  };
+  const resume = byId("resume-goal");
+  const guide = byId("goal-guide");
+  let upcoming;
+  const rolePlans = {
+    healer: {
+      addon: "Şifa ve arındırma ayarlarını kontrol et", supplies: "Su ve mana iksirlerini hazırla",
+      gear: "Şifa ekipmanını kontrol et", raid: "Hangi grubu iyileştireceğini öğren",
+      tip: "Grup çerçevelerini kolayca görebileceğin bir yere taşı. Temizleyebildiğin etkiler için Decursive’i incele."
+    },
+    tank: {
+      addon: "Tehdit takibini ayarla", supplies: "Zırhını tamir et ve can iksiri al",
+      gear: "Tank ekipmanını kontrol et", raid: "Hangi düşmanı tutacağını öğren",
+      tip: "ThreatClassic2 ile düşmanın kimi hedef alabileceğini takip et. Yeni gruba geçmeden önce şifacının manasına bak."
+    },
+    dps: {
+      addon: "Hasar ve tehdit takibini ayarla", supplies: "Ekipmanını tamir et ve bandaj al",
+      gear: "Hasar ekipmanını kontrol et", raid: "Öncelikli hedefini öğren",
+      tip: "Details! ile hasarını incele. Tehdit seviyen tanka yaklaşıyorsa saldırılarını yavaşlat."
+    },
+    hybrid: {
+      addon: "Tank ve DPS için tehdit takibini ayarla", supplies: "Ayı ve Kedi formu için ekipmanını hazırla",
+      gear: "İki rol için de ekipmanını kontrol et", raid: "Tank mı DPS mi olacağını netleştir",
+      tip: "Ayı formunda tank, Kedi formunda DPS oynayabilirsin. Grubun hangi role ihtiyaç duyduğunu sor."
     }
   };
+  function characterInfo() {
+    const cls = classes.find(c => c.id === hero?.class);
+    const spec = cls?.specializations.find(s => s.id === hero.spec);
+    if (!spec) return null;
+    const plan = rolePlans[spec.roles.length > 1 ? "hybrid" : spec.roles[0]];
+    return { cls, spec, plan };
+  }
 
-  const renderTasks = () => {
-    elements.list.replaceChildren();
-    elements.empty.hidden = tasks.length > 0;
-    const completed = tasks.filter((task) => task.done).length;
-    elements.summary.textContent = tasks.length ? `${completed} / ${tasks.length} görev tamamlandı.` : "Henüz görev yok.";
+  const reviewLevel = () => Math.min(60, Math.max(21, hero.level + 1));
+  function details(task) {
+    const [tip, action] = guidance[task.id] || [];
+    const info = characterInfo();
+    const base = { text: task.text, tip, action, href: goals.find(([id]) => task.id === id)?.[3] };
+    if (!info) return base;
+    const { cls, spec, plan } = info;
+    const talent = nextPoint(hero.class, hero.spec, hero.level);
+    const addonRoute = "addons.html?stage=dungeon#addon-selection";
+    const targetLevel = reviewLevel();
+    const personal = {
+      "choose-character": { text: cls.name + " için ırkını seç", tip: "Karakterler sayfasında hangi ırkların " + cls.name + " oynayabildiğine bak." },
+      "review-leveling": { text: spec.name + " Talent dağılımını incele", tip: talent, href: byId("hero-link").href },
+      "next-talent": {
+        text: targetLevel + ". seviye için Talent önerisine bak",
+        tip: nextPoint(hero.class, hero.spec, targetLevel - 1), action: "Öneriyi aç",
+        href: "leveling.html#" + new URLSearchParams({ ...hero, level: targetLevel })
+      },
+      role: { text: rolesFor(spec) + " rolünü grubuna bildir", tip: spec.description },
+      "role-addon": { text: plan.addon, tip: plan.tip, href: addonRoute, action: "Zindan addonları" },
+      supplies: { text: plan.supplies, tip: "Zindana girmeden çantanda ganimet için yer bırak." },
+      dungeon: { text: "Grubunla bir zindanı tamamla", tip: hero.level >= 50 ? "İlk raid’in için gereken ekipmanları şimdiden araştır." : base.tip },
+      group: { text: plan.raid, tip: "Raid saatini ve " + spec.name + " olarak görevini liderinle netleştir." },
+      gear: { text: plan.gear, tip: "Yola çıkmadan önce tamirini yap ve iksirlerini al." }
+    };
+    return { ...base, ...personal[task.id] };
+  }
 
-    tasks.forEach((task) => {
-      const item = document.createElement("li");
-      item.className = "dashboard-task-item";
-      item.classList.toggle("is-complete", task.done);
-      item.dataset.taskId = task.id;
-      const label = document.createElement("label");
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.checked = task.done;
-      checkbox.id = `dashboard-task-${task.id}`;
-      checkbox.setAttribute("aria-label", `${task.text} görevi tamamlandı`);
-      label.htmlFor = checkbox.id;
-      const taskText = document.createElement("span");
-      taskText.textContent = task.text;
-      label.append(checkbox, taskText);
-      const deleteButton = document.createElement("button");
-      deleteButton.type = "button";
-      deleteButton.className = "dashboard-task-delete";
-      deleteButton.dataset.deleteTask = task.id;
-      deleteButton.setAttribute("aria-label", `${task.text} görevini sil`);
-      deleteButton.textContent = "×";
-      item.append(label, deleteButton);
-      elements.list.append(item);
+  function suggestGoal() {
+    const home = recommended();
+    const target = hero ? home : chapters.findIndex((_, i) => tasks.some(t => t.chapter === i && !t.done));
+    upcoming = tasks.find(t => t.chapter === target && !t.done);
+    const here = target === current;
+    const info = characterInfo();
+    const place = stopName(home);
+    const onTrack = current === home;
+    const jump = byId("profile-shortcut");
+    jump.textContent = hero
+      ? [selectedProfile().name, info?.cls.name, info?.spec.name, "Seviye " + hero.level, place].filter(Boolean).join(" · ")
+      : "Karakter seç";
+    const hints = chapters.map(c => c.hint);
+    if (info) {
+      hints[1] = info.spec.name + " için Talent ağacını karakter kartından açabilirsin.";
+      hints[2] = hero.level >= 50 && hero.level < 60
+        ? "Raid’e hazırlanırken " + rolesFor(info.spec) + " ekipmanını hangi zindandan alabileceğine bak."
+        : info.cls.name + " · " + info.spec.name + " ile gruptaki rolün " + rolesFor(info.spec) + ".";
+      hints[3] = info.plan.raid + ". Raid saatini teyit et.";
+    }
+    byId("chapter-title").textContent = current === 2 && hero?.level >= 50 ? "Zindan hazırlığı" : chapters[current].title;
+    byId("chapter-hint").textContent = hints[current];
+    byId("chapter-index").textContent = stopName(current) + " · " + ranges[current] + ". seviye" + (hero && !onTrack ? " · Ön izleme" : "");
+    const allDone = tasks.length && tasks.every(t => t.done);
+    const label = byId("next-label");
+    const title = byId("next-goal");
+    const tip = byId("next-tip");
+    guide.hidden = true;
+    resume.hidden = true;
+    if (upcoming) {
+      const item = details(upcoming);
+      label.textContent = "Sıradaki hedefin · " + stopName(target);
+      title.textContent = item.text;
+      tip.textContent = item.tip || "Tamamladığında bu hedefi listende işaretle.";
+      if (here && item.href) {
+        guide.textContent = item.action + " ↗";
+        guide.href = item.href;
+        guide.hidden = false;
+      } else {
+        resume.hidden = false;
+        resume.textContent = here ? "Hedefi göster ↓" : ["Kampa dön", "Köye git", "Zindana git", "Kaleye git"][target];
+      }
+    } else {
+      const empty = !tasks.some(t => t.chapter === home);
+      label.textContent = hero ? "Seviyene uygun durak · " + place : "Yolculuğun";
+      title.textContent = allDone ? "Tüm hedeflerini tamamladın!" : empty ? "Kendi hedefini ekle" : place + " hedeflerini tamamladın!";
+      tip.textContent = hero && home < 3 ? [ "10. seviyede Köy", "20. seviyede Zindan", "60. seviyede Kale" ][home] +
+        " önerilecek. Dilersen şimdiden haritadan incele." : "Yeni bir hedef ekleyebilir veya diğer duraklara göz atabilirsin.";
+      if (!onTrack) {
+        resume.hidden = false;
+        resume.textContent = "Durağıma dön";
+      }
+    }
+    const index = tasks.filter(t => t.chapter === current).indexOf(upcoming);
+    [...list.children].forEach((row, i) => row.classList.toggle("is-upcoming", i === index));
+  }
+  resume.addEventListener("click", () => {
+    if (!upcoming) { showChapter(recommended()); input.focus(); return; }
+    if (current !== upcoming.chapter) showChapter(upcoming.chapter);
+    list.querySelector(".is-upcoming input")?.focus();
+  });
+
+  function updateProgress() {
+    suggestGoal();
+    const done = tasks.filter(task => task.done).length;
+    const percent = tasks.length ? Math.floor(100 * done / tasks.length) : 0;
+    byId("journey-percent").textContent = "%" + percent;
+    byId("journey-ring").style.strokeDashoffset = 100 - percent;
+    byId("dashboard-summary").textContent = tasks.length ? done + " / " + tasks.length + " görev tamamlandı" : "Henüz görev yok";
+    byId("compass-needle").style.transform = "rotate(" + chapters[current].angle + "deg)";
+    pins.forEach((pin, index) => {
+      const group = tasks.filter(task => task.chapter === index);
+      const count = group.filter(task => task.done).length;
+      const complete = group.length > 0 && count === group.length;
+      pin.setAttribute("aria-pressed", index === current);
+      if (hero && recommended() === index) pin.setAttribute("aria-current", "step");
+      else pin.removeAttribute("aria-current");
+      pin.setAttribute("aria-label", stopName(index) + " · Seviye " + ranges[index] + " · " + count + "/" + group.length + " görev");
+      pin.classList.toggle("is-finished", complete);
+      pin.querySelector("span").textContent = complete ? "✓" : index + 1;
+      roads[index]?.classList.toggle("is-travelled", complete);
+      if (index !== current) return;
+      byId("chapter-progress").textContent = complete ? "✓ Durak tamamlandı" : count + " / " + group.length + " görev";
+      byId("dashboard-empty").hidden = group.length > 0;
+      byId("chapter-message").textContent = percent === 100 ? "Tüm görevler tamam!" : complete ? "Durak tamamlandı!" : "";
+      byId("chapter-book").classList.toggle("is-finished", complete);
     });
-  };
+    const atEnd = current === chapters.length - 1;
+    byId("previous-chapter").disabled = current === 0;
+    byId("next-chapter").querySelector("span").textContent = atEnd ? "Kampa dön" : "Sonraki durak";
+  }
 
-  elements.form.addEventListener("submit", (event) => {
+  function renderTasks() {
+    list.replaceChildren();
+    for (const task of tasks.filter(item => item.chapter === current)) {
+      const item = document.createElement("li");
+      const label = document.createElement("label");
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      if (hero && task.id === "next-talent") task.done = selectedProfile().reviewed.includes(reviewLevel());
+      box.checked = task.done;
+      const text = document.createElement("span");
+      const itemInfo = details(task);
+      text.textContent = itemInfo.text;
+      label.append(box, text);
+      item.append(label);
+      box.addEventListener("change", () => {
+        task.done = box.checked;
+        if (hero && task.id === "next-talent") {
+          const profile = selectedProfile();
+          const at = reviewLevel();
+          profile.reviewed = profile.reviewed.filter(n => n !== at);
+          if (task.done) profile.reviewed.push(at);
+        }
+        updateProgress();
+        save();
+      });
+      const route = itemInfo.href;
+      if (route) {
+        const link = document.createElement("a");
+        link.href = route;
+        link.className = "journal-link";
+        link.title = "Rehberi aç";
+        link.setAttribute("aria-label", itemInfo.text + " · Rehberi aç");
+        if (task.id === "review-leveling") link.id = "task-leveling";
+        item.append(link);
+      }
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", itemInfo.text + " görevini sil");
+      remove.title = "Görevi sil";
+      remove.addEventListener("click", () => {
+        const index = tasks.indexOf(task);
+        removed = { task, index };
+        tasks.splice(index, 1);
+        renderTasks();
+        save();
+        undo.focus();
+      });
+      item.append(remove);
+      list.append(item);
+    }
+    updateProgress();
+  }
+
+  // Haritadaki ışık, seçilen iki durak arasındaki eğrileri sırayla izler.
+  let travelFrame;
+  function travel(from, to) {
+    const light = byId("journey-light");
+    cancelAnimationFrame(travelFrame);
+    light.setAttribute("opacity", 0);
+    if (from === to) return;
+    const path = [...roads].slice(Math.min(from, to), Math.max(from, to));
+    if (from > to) path.reverse();
+    const lengths = path.map(segment => segment.getTotalLength());
+    const start = performance.now();
+    function draw(time) {
+      const step = Math.max(0, (time - start) / (path.length === 1 ? 580 : 350));
+      if (step >= path.length) {
+        light.setAttribute("opacity", 0);
+        return;
+      }
+      const i = Math.floor(step);
+      const fraction = from > to ? 1 - (step - i) : step - i;
+      const point = path[i].getPointAtLength(fraction * lengths[i]);
+      light.setAttribute("cx", point.x);
+      light.setAttribute("cy", point.y);
+      light.setAttribute("opacity", 1);
+      travelFrame = requestAnimationFrame(draw);
+    }
+    travelFrame = requestAnimationFrame(draw);
+  }
+
+  function showChapter(index, animate = true) {
+    if (!validIndex(index)) return;
+    const previous = current;
+    drafts[current] = input.value;
+    current = index;
+    const chapter = chapters[index];
+    byId("chapter-book").style.setProperty("--scene", (index / 3 * 100) + "%");
+    input.placeholder = chapter.example;
+    input.value = drafts[current];
+    clearError();
+    renderTasks();
+    if (!animate) return;
+    save();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      travel(previous, current);
+      dashboard.querySelector(".chapter-art").animate?.([
+        { clipPath: "inset(0 90% 0 0)" }, { clipPath: "inset(0)" }
+      ], { duration: 390, easing: "ease-out" });
+      [...list.children].slice(0, 6).forEach((row, i) => row.animate?.([
+        { opacity: 0, transform: "translateX(15px)" }, { opacity: 1, transform: "none" }
+      ], { duration: 270, delay: 55 * Math.min(i, 4), fill: "backwards" }));
+    }
+  }
+
+  pins.forEach((pin, index) => pin.addEventListener("click", () => {
+    if (index !== current) showChapter(index);
+    if (matchMedia("(max-width: 1000px)").matches) {
+      byId("chapter-book").scrollIntoView({ block: "nearest" });
+    }
+  }));
+  byId("previous-chapter").addEventListener("click", () => showChapter(current - 1));
+  byId("next-chapter").addEventListener("click", () => showChapter((current + 1) % chapters.length));
+  undo.addEventListener("click", () => {
+    if (!removed) return;
+    const { task, index } = removed;
+    removed = null;
+    tasks.splice(index, 0, task);
+    showChapter(task.chapter);
+    save("Görev geri alındı.");
+    input.focus();
+  });
+
+  function clearError() {
+    error.hidden = true;
+    input.removeAttribute("aria-invalid");
+  }
+  input.addEventListener("input", clearError);
+  byId("dashboard-task-form").addEventListener("submit", event => {
     event.preventDefault();
-    const text = elements.input.value.trim();
-    if (text.length < 3) {
-      elements.error.textContent = "Görev en az 3 karakter olmalı.";
-      elements.error.hidden = false;
-      elements.input.setAttribute("aria-invalid", "true");
-      elements.input.focus();
+    const text = input.value.trim().replace(/\s+/g, " ");
+    const duplicate = tasks.some(task => task.chapter === current && details(task).text.toLocaleLowerCase("tr") === text.toLocaleLowerCase("tr"));
+    if (text.length < 3 || text.length > 100 || duplicate) {
+      error.textContent = duplicate ? "Bu görev zaten listede." : "Görevini 3–100 karakterle yaz.";
+      error.hidden = false;
+      input.setAttribute("aria-invalid", "true");
+      input.focus();
       return;
     }
-    elements.input.setCustomValidity("");
-    elements.input.removeAttribute("aria-invalid");
-    elements.error.hidden = true;
-    tasks.push({ id: String(nextTaskId++), text, done: false });
-    elements.form.reset();
+    tasks.push({ id: "custom-" + Date.now(), text, chapter: current, done: false });
+    input.value = "";
+    clearError();
     renderTasks();
-    saveTasks();
-    elements.input.focus();
+    save("Görev eklendi.");
+    input.focus();
   });
 
-  elements.input.addEventListener("input", () => {
-    elements.input.setCustomValidity("");
-    elements.input.removeAttribute("aria-invalid");
-    elements.error.hidden = true;
+  const resetDialog = byId("reset-dialog");
+  byId("reset-dashboard").addEventListener("click", () => {
+    resetDialog.returnValue = "";
+    resetDialog.showModal();
+  });
+  resetDialog.addEventListener("close", () => {
+    if (resetDialog.returnValue !== "reset") return;
+    tasks = starterTasks();
+    if (hero) {
+      profiles[active] = makeProfile(hero, selectedProfile().name, tasks);
+    }
+    removed = null;
+    input.value = "";
+    drafts.fill("");
+    storageBlocked = false;
+    showChapter(hero ? recommended() : 0);
+    save("Görevler sıfırlandı.");
   });
 
-  elements.list.addEventListener("change", (event) => {
-    if (event.target.type !== "checkbox") return;
-    const task = tasks.find((item) => item.id === event.target.closest(".dashboard-task-item")?.dataset.taskId);
-    if (!task) return;
-    task.done = event.target.checked;
-    renderTasks();
-    saveTasks();
+  function showAddons() {
+    const catalog = getAddonCatalog();
+    let saved;
+    try {
+      const ids = JSON.parse(localStorage.getItem(addonStorageKey) || "[]");
+      saved = catalog.filter(item => Array.isArray(ids) && ids.includes(item.id));
+    } catch {
+      byId("journal-addons").textContent = "Addon listen okunamadı.";
+      return;
+    }
+    byId("journal-addons").textContent = saved.length
+      ? saved.slice(0, 2).map(item => item.name).join(", ") + (saved.length > 2 ? " +" + (saved.length - 2) : "")
+      : "Beğendiğin addonları burada bul.";
+    const link = byId("journal-addon-link");
+    link.textContent = saved.length ? "Listem (" + saved.length + ")" : "Keşfet";
+    link.href = saved.length ? "addons.html?stage=saved#addon-selection" : "addons.html#addon-selection";
+    setAddonArt(byId("journal-addon-art"), saved[0]?.art ?? 2);
+  }
+  window.addEventListener("pageshow", showAddons);
+  window.addEventListener("storage", event => {
+    if (!event.key || event.key === addonStorageKey) showAddons();
   });
 
-  elements.list.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-delete-task]");
-    if (!button) return;
-    tasks = tasks.filter((task) => task.id !== button.dataset.deleteTask);
-    renderTasks();
-    saveTasks();
+  // Rehberdeki sınıf ve uzmanlık kimliklerini doğrudan kullan.
+  const heroDialog = byId("hero-dialog");
+  const classSelect = byId("hero-class");
+  const specSelect = byId("hero-spec");
+  const level = byId("hero-level");
+  const edit = byId("edit-hero");
+  let classes = [];
+
+  const slider = byId("hero-range");
+  let plans = [];
+  let planStatus = "Talent önerisi yükleniyor…";
+
+  function paintSpec(element, cls, specialization) {
+    const { atlas, row, column } = portraits[cls][specialization];
+    element.classList.add("has-spec");
+    element.style.backgroundImage = "url(img/characters/spec-portraits-" + atlas + ".webp)";
+    element.style.backgroundPosition = column * 50 + "% " + row * 50 + "%";
+  }
+  function nextPoint(cls, specialization, value) {
+    const route = plans.find(c => c.id === cls)?.specializations.find(s => s.id === specialization);
+    const next = Math.max(value + 1, 10);
+    if (value === 60) return "Seviye sınırına ulaştın. 51 puanın dağılımını incele.";
+    if (!route) return planStatus;
+    if (route.reset?.level === next) return next + ". seviyede rehber 31 puanı yeniden dağıtmayı öneriyor.";
+    const group = route.groups.find(g => g.start <= next && g.end >= next);
+    return group ? next + ". seviye önerisi · " + group.talent + " (" + group.tree + ")" : "Dağılımı Talent ağacından incele.";
+  }
+  const rolesFor = spec => spec.roles.map(role => ({ tank: "Tank", healer: "Healer", dps: "DPS" })[role]).join(" / ");
+  function previewHero() {
+    const cls = classes.find(c => c.id === classSelect.value);
+    const spec = cls?.specializations.find(s => s.id === specSelect.value);
+    if (!spec) return;
+    paintSpec(byId("hero-preview"), cls.id, spec.id);
+    byId("hero-name").textContent = cls.name + " · " + spec.name;
+    byId("hero-role").textContent = rolesFor(spec) + (level.validity.valid ? " · " + stopName(stopFor(level.valueAsNumber)) : "");
+    byId("hero-example").textContent = level.validity.valid ? nextPoint(cls.id, spec.id, level.valueAsNumber) : "1–60 arasında bir seviye gir.";
+  }
+  async function loadPlans() {
+    try {
+      const response = await fetch("data/leveling.json");
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (!Array.isArray(data.classes)) throw new Error();
+      plans = data.classes;
+    } catch {
+      planStatus = "Talent önerisi yüklenemedi.";
+    }
+    if (classes.length) showHero();
+    if (heroDialog.open) previewHero();
+  }
+  function changeLevel(value) {
+    if (!hero || value < 1 || value > 60) return;
+    hero.level = value;
+    syncHero();
+    save("Seviyen bu tarayıcıya kaydedildi.");
+  }
+  slider.addEventListener("input", () => changeLevel(slider.valueAsNumber));
+  byId("hero-down").addEventListener("click", () => changeLevel(hero.level - 1));
+  byId("hero-up").addEventListener("click", () => changeLevel(hero.level + 1));
+  level.addEventListener("input", previewHero);
+
+  function syncHero() {
+    const talentTask = tasks.find(t => t.id === "next-talent");
+    if (talentTask) talentTask.done = selectedProfile().reviewed.includes(reviewLevel());
+
+    showHero();
+    const stop = recommended();
+    if (current !== stop) showChapter(stop);
+    else renderTasks();
+  }
+
+  function showHero() {
+    const chosen = classes.find(entry => entry.id === hero?.class);
+    const spec = chosen?.specializations.find(entry => entry.id === hero.spec);
+    if (!spec || !Number.isInteger(hero.level) || hero.level < 1 || hero.level > 60) return;
+    byId("journal-hero").textContent = [selectedProfile().name, chosen.name, spec.name].filter(Boolean).join(" · ");
+    byId("hero-hint").textContent = "Seviye " + hero.level + " · " + rolesFor(spec) + " · " + Math.max(0, hero.level - 9) + " Talent puanı";
+    paintSpec(byId("journal-portrait"), chosen.id, spec.id);
+    byId("hero-controls").hidden = false;
+    slider.value = hero.level;
+    slider.style.setProperty("--filled", (hero.level - 1) / 59 * 100 + "%");
+    byId("hero-down").disabled = hero.level === 1;
+    byId("hero-up").disabled = hero.level === 60;
+    byId("hero-plan").textContent = nextPoint(chosen.id, spec.id, hero.level);
+    const link = byId("hero-link");
+    link.href = "leveling.html#" + new URLSearchParams(hero);
+    link.hidden = false;
+    if (byId("task-leveling")) byId("task-leveling").href = link.href;
+    edit.textContent = "Karakter değiştir";
+    suggestGoal();
+  }
+  const chooser = byId("profile-list");
+  const nickname = byId("profile-name");
+  const normalize = s => s.trim().toLocaleLowerCase("tr");
+  function findProfile() {
+    return profiles.findIndex(p => p.hero.class === classSelect.value && p.hero.spec === specSelect.value
+      && normalize(p.name) === normalize(nickname.value));
+  }
+  function updateSpecs() {
+    const chosen = classes.find(c => c.id === classSelect.value);
+    specSelect.replaceChildren(...chosen.specializations.map(item => new Option(item.name, item.id)));
+  }
+  function populateProfile(index) {
+    const profile = profiles[index];
+    nickname.setCustomValidity("");
+    classSelect.value = profile?.hero.class || classes[0].id;
+    updateSpecs();
+    if (profile) specSelect.value = profile.hero.spec;
+    nickname.value = profile?.name || "";
+    level.value = profile?.hero.level || 1;
+    previewHero();
+  }
+  function matchProfile() {
+    nickname.setCustomValidity("");
+    const index = findProfile();
+    chooser.value = String(index);
+    if (index >= 0) level.value = profiles[index].hero.level;
+    previewHero();
+  }
+  function populateChooser() {
+    const options = profiles.map((p, index) => {
+      const cls = classes.find(c => c.id === p.hero.class);
+      const spec = cls.specializations.find(s => s.id === p.hero.spec);
+      return new Option([p.name, cls.name, spec.name, "Sv. " + p.hero.level].filter(Boolean).join(" · "), index);
+    });
+    chooser.replaceChildren(...options, new Option("+ Yeni karakter", "-1"));
+    chooser.value = String(active);
+    byId("profile-picker").hidden = !profiles.length;
+    populateProfile(active);
+  }
+  chooser.addEventListener("change", () => {
+    populateProfile(Number(chooser.value));
+    if (chooser.value === "-1") nickname.focus();
+  });
+  nickname.addEventListener("input", () => nickname.setCustomValidity(""));
+  nickname.addEventListener("change", matchProfile);
+  async function loadHeroes() {
+    edit.disabled = true;
+    byId("profile-shortcut").disabled = true;
+    edit.textContent = "Yükleniyor…";
+    try {
+      const response = await fetch("data/characters.json");
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (!data.classes?.length || !data.classes.every(entry => getClassPositions()[entry.id] && entry.specializations?.length)) throw new Error();
+      classes = data.classes;
+      classSelect.replaceChildren(...classes.map(item => new Option(item.name, item.id)));
+      byId("hero-hint").textContent = "Uzmanlığını ve seviyeni seç, sıradaki Talent önerini gör.";
+      edit.textContent = "Karakter seç";
+      showHero();
+      renderTasks();
+    } catch {
+      classes = [];
+      byId("hero-hint").textContent = "Sınıflar yüklenemedi.";
+      edit.textContent = "Tekrar dene";
+    } finally {
+      edit.disabled = false;
+      byId("profile-shortcut").disabled = false;
+    }
+  }
+  edit.addEventListener("click", async () => {
+    if (!classes.length) await loadHeroes();
+    if (!classes.length) return;
+    populateChooser();
+    heroDialog.showModal();
+  });
+  byId("profile-shortcut").addEventListener("click", () => edit.click());
+  classSelect.addEventListener("change", () => { updateSpecs(); matchProfile(); });
+  specSelect.addEventListener("change", matchProfile);
+  byId("cancel-hero").addEventListener("click", () => heroDialog.close());
+  byId("hero-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const index = findProfile();
+    if (index >= 0 && chooser.value !== String(index)) {
+      nickname.setCustomValidity("Bu karakter kayıtlı. Listeden seç veya farklı bir ad gir.");
+      nickname.reportValidity();
+      return;
+    }
+    const character = { class: classSelect.value, level: level.valueAsNumber, spec: specSelect.value };
+    if (index !== active || index === -1) {
+      removed = null;
+      drafts.fill("");
+      input.value = "";
+      clearError();
+      byId("journal-removal").hidden = true;
+    }
+    if (index < 0) {
+      // İlk profile, henüz karakter seçilmeden girilen görevleri aktar.
+      const items = profiles.length ? starterTasks() : tasks;
+      profiles.push(makeProfile(character, nickname.value.trim(), items));
+      active = profiles.length - 1;
+    } else {
+      active = index;
+      selectedProfile().hero = character;
+    }
+    hero = selectedProfile().hero;
+    tasks = selectedProfile().tasks;
+    heroDialog.close();
+    syncHero();
+    save("Karakter seçimin kaydedildi. Görevleri tamamladıkça işaretle.");
   });
 
-  elements.reset.addEventListener("click", () => {
-    tasks = starterTasks.map((task) => ({ ...task }));
-    renderTasks();
-    saveTasks();
-  });
-
-  renderTasks();
+  showChapter(current, false);
+  loadHeroes();
+  loadPlans();
 }
 
-// Addon rehberi: art değeri, iki görseldeki çizimlerin soldan sağa sırasını belirtir.
-function initializeAddonGuide() {
-  const guide = document.querySelector(".addon-page");
-  if (!guide) return;
+// Panel ve rehber aynı addon listesini ve görsel koordinatlarını paylaşır.
+const addonStorageKey = "wow-classic-hub.addons.v1";
 
-  const addons = [
+function setAddonArt(node, art) {
+  node.classList.toggle("addon-extra-art", art >= 9);
+  if (art >= 9) {
+    const tile = art - 9;
+    node.style.setProperty("--icon-x", ["0.8%", "33.6%", "66.4%", "99.2%"][tile % 4]);
+    node.style.setProperty("--icon-y", ["1.2%", "50%", "98.8%"][Math.floor(tile / 4)]);
+    return;
+  }
+  node.style.setProperty("--icon-x", ["1%", "50%", "99%"][art % 3]);
+  node.style.setProperty("--icon-y", ["1%", "49%", "99%"][Math.floor(art / 3)]);
+}
+
+function getAddonCatalog() {
+  return [
     {
       id: "questie", name: "Questie", topic: "Görev takibi", art: 0, groups: ["picks", "map"], keywords: "quest görev",
       description: "Görevi nereden alacağını, hedefleri ve görevi kime teslim edeceğini haritada gösterir.",
@@ -1946,7 +2521,12 @@ function initializeAddonGuide() {
       example: "Sohbete /sf map yazıp haritadaki sayaçlara bak. Yenilenme süresini yolculuk süren ve raid saatinle karşılaştır."
     }
   ];
+}
 
+function initializeAddonGuide() {
+  const guide = document.querySelector(".addon-page");
+  if (!guide) return;
+  const addons = getAddonCatalog();
   const beginnerTips = {
     picks: "İlk görevlerin için Questie, daha net can barları için Plater, iki eşya arasında kaldığında Pawn işine yarar.",
     ui: "Bilgileri Titan Panel’de topla, yetenek çubuklarını Bartender4 ile düzenle. Düşmanları ayırt etmekte zorlanıyorsan Plater ile başla.",
@@ -1965,9 +2545,10 @@ function initializeAddonGuide() {
   const notice = guide.querySelector("#addon-notice");
   const buttons = guide.querySelectorAll("[data-stage]");
   const modal = guide.querySelector("#addon-example");
-  const key = "wow-classic-hub.addons.v1";
-  let stage = "start";
-  let lastStage = stage;
+  const key = addonStorageKey;
+  const requestedStage = new URLSearchParams(location.search).get("stage");
+  let stage = ["saved", "dungeon", "raid"].includes(requestedStage) ? requestedStage : "start";
+  let lastStage = stage === "saved" ? "start" : stage;
   let group = "picks";
   const tools = guide.querySelector("#addon-tools");
   const filters = tools.querySelectorAll("[data-group]");
@@ -1985,18 +2566,6 @@ function initializeAddonGuide() {
     node.className = className;
     if (text) node.textContent = text;
     return node;
-  }
-
-  function setArt(node, art) {
-    node.classList.toggle("addon-extra-art", art >= 9);
-    if (art >= 9) {
-      const tile = art - 9;
-      node.style.setProperty("--icon-x", ["0.8%", "33.6%", "66.4%", "99.2%"][tile % 4]);
-      node.style.setProperty("--icon-y", ["1.2%", "50%", "98.8%"][Math.floor(tile / 4)]);
-      return;
-    }
-    node.style.setProperty("--icon-x", ["1%", "50%", "99%"][art % 3]);
-    node.style.setProperty("--icon-y", ["1%", "49%", "99%"][Math.floor(art / 3)]);
   }
 
   function download(label, slug, name) {
@@ -2020,7 +2589,7 @@ function initializeAddonGuide() {
   }
 
   function showExample(item) {
-    setArt(modal.querySelector(".addon-item-art"), item.art);
+    setAddonArt(modal.querySelector(".addon-item-art"), item.art);
     modal.querySelector("#example-title").textContent = item.name;
     modal.querySelector("#example-question").textContent = item.question;
     modal.querySelector("#example-answer").textContent = item.example;
@@ -2059,7 +2628,7 @@ function initializeAddonGuide() {
     const header = element("div", "addon-card-head");
     const picture = element("div", "addon-item-art");
     picture.setAttribute("aria-hidden", "true");
-    setArt(picture, item.art);
+    setAddonArt(picture, item.art);
     const copy = element("div", "addon-name");
     copy.append(element("p", "addon-topic", item.topic), element("h3", "", item.name));
     const save = element("button", "addon-save");
