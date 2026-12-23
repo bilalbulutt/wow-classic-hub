@@ -5037,3 +5037,399 @@ body:has(#addon-example[open]) { overflow: hidden; }
   #hero-dialog .journal-actions { margin-top: 1rem; }
   #hero-dialog .profile-pair { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* The compass and display controls */
+.windrose { flex: none; transition: transform .65s cubic-bezier(.3,1.6,.45,1); }
+.brand:is(:hover,:focus-visible) .windrose { transform: rotate(50deg); }
+.header-inner { gap: 1rem; }
+.header-inner .site-nav { margin-left:auto; gap: clamp(.85rem,1.55vw,1.6rem); }
+.book-tools, .shelf-title, .atlas header, .atlas footer, .atlas-menu { display:flex; align-items:center; gap:.5rem; }
+.book-tools button, .atlas button, .find-path, .footer-signature button {
+  cursor:pointer;
+  border:0;
+  background:none;
+  font-size:.86rem;
+  font-weight:600;
+}
+.book-tools button:not([hidden]) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  min-width:40px;
+  min-height:40px;
+  padding:0 .7rem;
+  color:#ecc784;
+  border:1px solid #bc9b6359;
+  border-radius:2rem;
+  transition:background .22s,color .22s;
+}
+.book-tools svg {
+  width:18px; height:18px;
+  fill:none; stroke:currentColor;
+  stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
+}
+.light-switch .moon, .day .sun {display:none}
+.day .light-switch .moon {display:block}
+.book-tools button:hover, .atlas header button:hover { background:#c6a46930; }
+.footer-signature { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.2rem; }
+.footer-signature p { flex-basis:100%; }
+.footer-signature a,.footer-signature button { color:#edcb8c; font-size:.85rem; padding:.3rem 0; }
+.footer-signature :is(a,button):hover, .atlas footer :is(button,a):hover { text-decoration:underline; }
+.footer-links {font-size:.82rem}
+.shelf-title {justify-content:space-between; flex-wrap:wrap; margin-bottom:1.5rem}
+.shelf-title h2 {margin:0}
+.find-path {color:#edcb8c; padding:.6rem 0; border-bottom:1px solid currentColor;}
+.page-progress {
+  height:3px; position:fixed; top:0; left:0; right:0; z-index:20;
+  transform:scaleX(0); transform-origin:left; pointer-events:none;
+  background:linear-gradient(90deg,#8e6938,#e2ac54,#ffe4a1);
+}
+@media (min-width:881px) and (max-width:1140px) {
+  .header-inner {width:96%;gap:.75rem}
+  .book-tools button span,.brand-name small {display:none}
+  .header-inner .site-nav {gap:.85rem}
+  .site-nav a {font-size:.76rem;letter-spacing:0}
+  .brand {gap:.45rem}
+  .brand-name {font-size:1rem}
+}
+@media (max-width:880px) {
+  .nav-toggle {order:3;flex-shrink:0}
+  .book-tools {margin-left:auto}
+  .header-inner .site-nav {gap:0}
+}
+@media (max-width:540px) {
+  .book-tools button span {display:none}
+  .header-inner {gap:.4rem}
+  .book-tools {gap:.35rem}
+  .windrose {width:34px;height:34px}
+  .brand {gap:.42rem}
+  .brand-name {font-size:.98rem}
+  .brand-name small {font-size:.55rem}
+  .header-inner {width:calc(100% - 1.6rem)}
+  .book-tools button:not([hidden]) {padding:0; min-width:38px; min-height:38px}
+  .nav-toggle {width:38px}
+}
+@media(max-width:355px) {
+  .brand-name {font-size:.85rem}
+  .brand-name small {letter-spacing:.09em}
+}
+.day .nav-toggle {border-color:#77583288}
+.level-control, #class-detail {scroll-margin-top:1.5rem}
+/* A small illustrated field guide, shared across pages */
+body:has(dialog[open]) {overflow:hidden}
+.atlas {
+  --accent:#f3ce89;
+  width:min(42rem,94vw); max-width:none; padding:0;
+  max-height:92dvh; color:var(--parchment); background:var(--ink);
+  border:1px solid #b8955bb5; box-shadow:0 20px 90px #0009;
+  overscroll-behavior:contain;
+}
+.atlas[open] {display:flex; flex-direction:column; animation:unseal .32s ease-out}
+.atlas::backdrop {background:#050c0bd9; backdrop-filter:blur(6px)}
+.atlas header, .atlas footer {padding:.65rem 1.2rem; justify-content:space-between}
+.atlas h2 {font:normal clamp(1.25rem,4vw,1.75rem) var(--serif); margin:0 auto 0 0}
+.atlas button {color:var(--accent); min-height:40px}
+.atlas header button {border:1px solid var(--line); min-width:40px}
+.atlas-close {font-size:1.45rem!important; line-height:1}
+.atlas-banner {
+  background:linear-gradient(90deg,#05130fd4,transparent),url("../img/dashboard/valley.webp") 50% 42%/cover;
+  padding:1.9rem 1.4rem; border-block:1px solid var(--line);
+}
+.atlas-banner p {font:italic 1.5rem var(--serif); color:#fff1cf; margin:0; text-shadow:0 2px 4px #000}
+.atlas-menu {padding:.35rem 1.2rem 0; gap:1.25rem; border-bottom:1px solid var(--line)}
+.atlas-menu button {padding:.35rem 0; color:var(--muted); border-bottom:2px solid transparent}
+.atlas-menu [aria-pressed="true"] {border-color:currentColor; color:var(--accent)}
+.atlas input {padding:.65rem; margin:.8rem 1.2rem 0; background:var(--surface); color:inherit; font:1rem var(--sans); border:1px solid var(--line)}
+.atlas input::placeholder {color:var(--muted)}
+.atlas-output {overflow:auto; overscroll-behavior:contain; padding:0 1.2rem; min-height:7rem}
+.atlas-output:has(.term) {max-height:24rem}
+.atlas footer {border-top:1px solid var(--line); color:var(--accent); font-size:.88rem}
+.atlas footer button {padding:0}
+.destination {display:grid; grid-template-columns:4.3rem 1fr auto; align-items:center; gap:1rem; padding:1rem 0}
+.destination + .destination, .term + .term {border-top:1px solid var(--line)}
+.destination img {width:100%;aspect-ratio:1;object-fit:cover; border:1px solid #bc9b6377}
+.destination strong {font:normal 1.35rem var(--serif)}
+.destination span {font-size:1.35rem; color:var(--accent); transition:transform .23s}
+.destination:hover span {transform:translate(2px,-3px)}
+.destination:is(:hover,:focus-visible) {color:var(--accent)}
+.destination:focus-visible {outline-offset:-1px}
+.destination p, .term p {font-size:.89rem; line-height:1.5; margin:.25rem 0 0; color:var(--muted)}
+.term {padding:.8rem 0}
+.term strong {color:var(--accent); margin-right:.7rem}
+@media(max-width:540px) {
+  .atlas header, .atlas footer, .atlas-menu, .atlas-output {padding-inline:.85rem}
+  .destination {grid-template-columns:3rem 1fr; gap:.75rem}
+  .destination span {display:none}
+  .atlas-banner {padding:1.2rem .85rem}
+  .atlas-banner p {font-size:1.15rem}
+}
+@media(max-height:590px) {
+  .atlas-banner {display:none}
+  .atlas header,.atlas footer {padding-block:.2rem}
+}
+/* Choose a faction, a party role and a play style. */
+.launch-picker {min-height:44px; background:none;border:0;cursor:pointer;font-size:.92rem;padding:0}
+.launch-picker span {display:inline-block;font-size:1.2em;transition:transform .45s}
+.launch-picker:hover span {transform:rotate(90deg) scale(1.3)}
+.launch-picker:hover {color:#ffd889}
+.compass-pick {padding:1.2rem 0 .7rem; animation:unseal .32s ease-out}
+.compass-pick h3:focus {outline:none}
+.compass-pick h3 {font:normal 1.45rem var(--serif);margin:0 0 .8rem}
+.compass-pick p {color:var(--muted);font-size:.9rem; margin:.8rem 0;line-height:1.55}
+.compass-pick button:not(.pick-back) {
+  width:100%; display:grid; align-items:center; grid-template-columns:4rem 1fr auto;
+  gap:1rem; padding:.4rem .95rem .4rem .4rem;
+  margin-bottom:.5rem;border:1px solid var(--line);
+  text-align:left;font-size:1rem;transition:background .2s,border-color .2s;
+}
+.compass-pick button:not(.pick-back):is(:hover,:focus-visible) {background:#b992521f;border-color:var(--accent)}
+.compass-pick button img {display:block;width:100%;height:3.5rem;object-fit:cover;object-position:50% 28%}
+.compass-pick button span:first-of-type {color:var(--parchment)}
+.compass-pick .pick-back {padding:0 .9rem 0 0}
+.compass-result {display:grid;grid-template-columns:38% 1fr;align-items:center;gap:1.15rem;padding-bottom:1rem}
+.compass-result img {width:100%;border:1px solid #c7a66c;animation:unseal .6s ease-out}
+.compass-result small {color:var(--accent);letter-spacing:.06em}
+.compass-result strong {display:block;font:normal 1.5rem/1.2 var(--serif);margin-top:.4rem}
+.compass-result a {display:block;padding:.45rem 0;color:var(--accent);font-weight:600;font-size:.92rem}
+.compass-result a:hover,.pick-back:hover {text-decoration:underline}
+@media(max-width:540px) {
+  .atlas-menu {gap:.72rem;justify-content:space-between}
+  .atlas-menu button {font-size:.79rem}
+  .compass-result {grid-template-columns:1fr;gap:.5rem}
+  .compass-result img {max-height:9rem;object-fit:cover;object-position:center 24%}
+  .compass-pick button:not(.pick-back) {font-size:.89rem;gap:.6rem;grid-template-columns:3rem 1fr auto}
+  .compass-pick h3 {font-size:1.25rem}
+}
+@media(min-width:881px) and (max-width:1000px) {
+  .header-inner .site-nav {gap:.65rem}
+  .site-nav a {font-size:.72rem}
+}
+@media(max-width:880px) {
+  .site-nav.is-open {max-height:calc(100dvh - 5rem);overflow:auto}
+  .site-nav.is-open a {flex-shrink:0}
+}
+/* Letters */
+.dispatch {
+  margin-block:clamp(1.5rem,5vw,5rem);
+  display:grid; grid-template-columns:1fr 1.15fr;
+  border:1px solid var(--line); background:var(--surface);
+}
+.postcard {
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:clamp(1.4rem,4vw,3.5rem);
+  background:linear-gradient(0deg,#091813 3%,#0b1915c9 32%,transparent 80%),url("../img/guide/forest.webp") 63% center/cover;
+  color:#fff2d9;
+}
+.postcard .eyebrow {color:#f2ce87}
+.postcard h1 {font-size:clamp(2.65rem,5vw,5rem);margin:0}
+.postcard p:last-child {max-width:28rem;margin:1rem 0 0}
+.post-form {min-width:0;padding:clamp(1.1rem,3.5vw,3rem)}
+.post-form h2 {font-size:clamp(1.75rem,3vw,2.6rem); margin:0 0 1.2rem}
+.post-form label {display:flex; justify-content:space-between; font-weight:600; margin:.9rem 0 .3rem}
+.post-form :is(input,textarea,select) {
+  width:100%; resize:vertical; color:inherit; background:var(--ink);
+  font:1rem/1.5 var(--sans); border:1px solid #b8955b88; border-radius:0; padding:.65rem;
+}
+.post-form small {display:block; color:#ffc6b4}
+.post-form :is(input,textarea)::placeholder {color:var(--muted)}
+.post-form :is(p,#counter) {color:var(--muted); font-size:.9rem; font-weight:400}
+.post-form a {text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.post-form button {cursor:pointer}
+.direct-mail {display:block; margin-top:1rem; font-size:.9rem}
+#letter-status:not(:empty) {margin-top:1rem; padding:.7rem; border-left:2px solid var(--brass)}
+#letter-status a {display:block; font-weight:bold}
+@media(max-width:760px) {
+  .dispatch {grid-template-columns:1fr}
+  .postcard {padding-top:6rem;background-position:center,center 40%; text-shadow:0 1px 5px #000}
+}
+
+/* Parchment surfaces. Illustrated covers keep their deep green ink and bright type. */
+:root.day {
+  color-scheme:light;
+  --ink:#f8f3e6;
+  --forest:#ecdfc5;
+  --parchment:#1c342d;
+  --muted:#44544a;
+  --brass:#804a12;
+  --surface:#fffaf0;
+  --line:#72552747;
+}
+.day body {background:radial-gradient(ellipse at top,#faf6ec,transparent 70rem),#f2ead8}
+.day .site-header {background:#fffaf0f5}
+.day .site-footer {background:#e8ddc6}
+.day :is(.book-tools button,.footer-signature a,.footer-signature button,.find-path,.home-chapters .eyebrow,.post-form a) {color:var(--brass)}
+.day .atlas {--accent:var(--brass)}
+.day .post-form small {color:#9c3423}
+.day .page-progress {background:linear-gradient(90deg,#264635,#aa6824)}
+.day :is(.home-hero,.chapter-shelf,.home-journal,.guide-hero,.faction-choice,.faction-banner,
+  .race-choice,.leveling-hero,.level-control,.talent-map,.talent-sheet,.talent-summary,
+  .reset-callout,.addon-cover,.addon-stages,#addon-example,.journey-map,.chapter-art,.journal-dialog,.postcard) {
+  color-scheme:dark;
+  --ink:#161c1a; --forest:#27332c; --parchment:#fff3d7; --muted:#dbdacc;
+  --line:#e9dfc93d; --brass:#e5bd77; --surface:#27332c;
+  --gold:#e0b978; --paper:#f7eedb; --copy:#dde2d6;
+  --journal-gold:#efcb87; --journal-text:#dce1d5; --journal-line:#e0c18366;
+  color:var(--parchment);
+}
+.day :is(.realm-quiz,.realm-item,.guide-sources,.realm-quiz output,.guide-nav.has-jump #step-jump,
+  .class-detail,.leveling-advice,.specialization-focus[class],.class-assessment,.class-review-item,
+  .selected-specialization,.alternative-route-note,.class-sources,.specialization-choice-card,
+  .leveling-class-card,.addon-card,.addon-groups button,.addon-search,.addon-setup details,
+  .journal-tool,.chapter-book,.journal-entry input,.journal-next,#hero-card) {
+  color:var(--parchment); background:var(--surface); border-color:var(--line);
+}
+.day :is(.guide-nav-title,.guide-nav [aria-current],.guide-step:not(.reading) .guide-step-number,
+  .realm-quiz legend,.realm-quiz strong,.realm-types summary,.class-leveling-link,.source-link,
+  .class-sources h3,.class-review-item h3,.selected-specialization-copy .eyebrow) {color:var(--brass)}
+.day .guide-nav a:hover {background:#8e672618}
+.day .reading-track::after {background:var(--brass)}
+.day .realm-quiz output {background:#f0e7d0}
+.day .realm-quiz input {accent-color:#734622}
+.day .character-explorer {--muted:#44544a;--faction-accent:#795125}
+.day .character-explorer[data-faction="alliance"] {--faction-accent:#255379}
+.day .character-explorer[data-faction="horde"] {--faction-accent:#8e3921}
+.day :is(.character-intro>p:last-child,.character-status,.character-error,.filter-field>span,.result-count,
+ .explorer-heading>p,.illustration-note,.detail-section-heading>p,.specialization-focus-copy>.specialization-note,
+ .character-sources h2,.character-sources li,.leveling-section-heading>p,.leveling-class-card-copy small,
+ .class-review-item p,.specialization-card-copy>small,.selected-specialization-copy>p:not(.eyebrow),
+ .class-sources .source-note,.journey-copy small,.talent-legend,.page-lede,#addon-tip) {color:#435047}
+.day .race-tag:is([aria-pressed="true"],:hover) {color:#663b0c}
+.day .role-badge {--role-color:#774016}
+.day .role-healer {--role-color:#1d5b3d}
+.day .role-tank {--role-color:#245573}
+.day .leveling-class-card-copy strong {color:var(--parchment)}
+.day .leveling-class-card:is(.is-selected,:hover),.day .specialization-choice-card:is(.is-selected,:hover) {
+  border-color:#865316; background:#f0e1c4;
+}
+.day .difficulty-badge,.day .leveling-button {background:#25342c;color:#fff4dc}
+.day .leveling-hero .button-link {color:#fff3d7}
+.day .addon-page {--gold:#78460a;--copy:#35463d;--paper:#172d25}
+.day .addon-groups button[aria-pressed="true"] {background:#744511;color:#fff}
+.day .addon-search input::placeholder {color:var(--muted)}
+.day :is(.addon-list-button,.addon-save) {background:#f6edd9;color:#744511;border-color:#a78b56}
+.day .addon-save[aria-pressed="true"],.day .addon-list-button[aria-pressed="true"] {color:#ffdc91; background:#26352d;--gold:#ffdc91}
+.day .addon-card:hover {border-color:#9d7233}
+.day .addon-card .addon-download:hover,.day .addon-card .addon-open:hover,.day .addon-setup a:hover {color:#442709}
+.day .journal-page {background:transparent;--journal-gold:#70400b;--journal-text:#394b41;--journal-line:#68481e47}
+.day .journal-page :is(.journal-heading,.journal-next,.journal-tool) :is(h1,h2) {color:var(--parchment)}
+.day .journal-dial {background:none}
+.day .journal-next {border-left-color:var(--brass);background:linear-gradient(105deg,#e9d6ae,#fffaf0)}
+.day .journal-next p,.day #chapter-hint,.day .journal-bottom,.day #chapter-message,
+.day #dashboard-task-list :is(label,a,button),.day #hero-plan,.day .journal-entry input::placeholder {color:#38483d}
+.day #dashboard-task-list .is-upcoming span {color:#71440f}
+.day #dashboard-task-list input {background:#fffaf0;border-color:#735527}
+.day #dashboard-task-list input:checked {background:#e9be6c}
+.day #dashboard-task-list input:checked + span {color:#686052}
+.day #dashboard-task-error {color:#98260f}
+.day :is(#edit-hero,#profile-shortcut) {color:#ffe19e}
+.day .journal-page :is(.journal-tool,.journal-bottom,.journal-next,.chapter-nav) :is(a,button):hover {color:#864608}
+.day .journal-page :is(#edit-hero,.hero-track button):hover {color:#fff2d3}
+.day .journal-page .journal-pin:not([aria-pressed=true]) {color:#ffedc7}
+
+.day .addon-card .addon-open {color:#62401b}
+.day .level-control,.day .talent-tree-column {background-color:#16231e}
+.day .tree-total {background:#23352d}
+.day .tree-total[aria-pressed="true"] {background:#3b3922}
+.day .leveling-section-heading .active-recommendation {background:#ede1c7;color:#303c31}
+.day .class-assessment-visual .role-badge {--role-color:#f4d99c}
+.day .class-assessment-visual .role-healer {--role-color:#caecc6}
+.day .class-assessment-visual .role-tank {--role-color:#c2def5}
+.day .talent-tree-title,.day .tree-total strong {
+  color:color-mix(in srgb,var(--class-accent,#e5bd77) 68%,white);
+}
+.day .tree-total[aria-pressed="true"] strong {color:#ffe09c}
+:is(.destination,.find-path,.hero-actions,.footer-signature) span {font-variant-emoji:text}
+@media(min-width:681px) {
+  .scene-controls button[data-scene] {
+    display:flex; align-items:center; gap:.55rem;
+    padding:.42rem .85rem; font-weight:600;
+  }
+  .scene-controls button[data-scene]::before {
+    content:""; width:2.15rem; height:2.15rem; border:1px solid #c2b19280;
+    background:center/cover; border-radius:50%; opacity:.78;
+    transition:opacity .25s, transform .25s;
+  }
+  .scene-controls button[data-scene="0"]::before {background-image:url("../img/home/harbor.webp"); background-position:86% center}
+  .scene-controls button[data-scene="1"]::before {background-image:url("../img/characters/alliance-landscape.webp")}
+  .scene-controls button[data-scene="2"]::before {background-image:url("../img/characters/horde-landscape.webp")}
+  .scene-controls button[data-scene]:is(:hover,[aria-pressed=true])::before {
+    transform:scale(1.06); opacity:1; border-color:#efce85;
+  }
+}
+
+/* Short transitions and ambient movement. Nothing waits for an intro. */
+@keyframes unseal {
+  from { opacity:0; transform:translateY(12px) scale(.985); }
+  to { opacity:1; transform:none; }
+}
+@keyframes sailIn {from {opacity:0; transform:translateX(-16px)} to {opacity:1;transform:none}}
+@keyframes orient {from {transform:rotate(-135deg) scale(.65)} to {transform:rotate(0) scale(1)}}
+@keyframes scatter {
+  0%,100% {opacity:0; transform:translate(0,30px)}
+  42% {opacity:.9} 85% {opacity:.25;transform:translate(5vw,-60px)}
+}
+@keyframes crossSky {from {transform:translate(-8vw,15px);opacity:0} 14%,75% {opacity:.78} to {transform:translate(32vw,-28px);opacity:0}}
+@keyframes beat {to {transform:rotate(24deg) scaleY(.58)}}
+@keyframes pointNorth {from {transform:rotate(-110deg)} to {transform:rotate(0)}}
+@keyframes glint {from {left:-50%} to {left:130%}}
+@keyframes dawn {from {filter:brightness(.78)} to {filter:brightness(1)}}
+.sea-air, .drift {position:absolute; inset:0; overflow:hidden; pointer-events:none}
+.sea-air {z-index:1}
+.drift {left:35%; top:12%; bottom:9%}
+.drift i {
+  position:absolute; width:3px; height:3px; border-radius:50%;
+  background:#fff4bd; box-shadow:0 0 6px 1px #ffbf40; opacity:0;
+  animation:scatter 8s ease-in-out infinite;
+}
+.home-hero:has([data-scene="2"][aria-pressed="true"]) .drift i {background:#ffc15a;box-shadow:0 0 9px 2px #ff6026}
+.home-hero:has([data-scene="1"][aria-pressed="true"]) .drift i {background:#edffff;box-shadow:0 0 7px 1px #97dfff}
+.flock {position:absolute;top:16%;left:46%;animation:crossSky 22s linear infinite; animation-delay:-7s}
+.flock i {position:absolute;color:#33291e}
+.flock i:nth-child(2) {top:12px; left:-26px;scale:.76}
+.flock i:nth-child(3) {top:-10px;left:-20px;scale:.8}
+.flock i:nth-child(4) {top:18px;left:-44px;scale:.55}
+.flock i::before,.flock i::after {
+  content:""; position:absolute; width:10px; height:5px; border-radius:50%;
+  border-top:2px solid; transform-origin:right; right:0; transform:rotate(-20deg);
+  animation:beat 1.15s ease-in-out infinite alternate;
+}
+.flock i::after {right:auto;left:0;scale:-1 1; translate:-100%}
+.flock i:nth-child(even)::before,.flock i:nth-child(even)::after {animation-delay:-.63s}
+.scene-controls .pause-air {width:42px; padding-inline:.3rem; border-right:1px solid #cba46266; color:#f4ce88; font-weight:700}
+.scene-controls button[hidden] {display:none}
+.windrose {animation:orient .85s cubic-bezier(.2,1.3,.4,1)}
+.home-hero .hero-copy > * {animation:sailIn .68s ease-out backwards}
+.home-hero h1 {animation-delay:80ms}
+.home-hero .hero-note {animation-delay:165ms}
+.home-hero .hero-actions {animation-delay:235ms}
+.home-hero .current-scene {animation:dawn 1.4s ease-out}
+.home-hero .button-link, .post-form .button-link {position:relative;overflow:hidden}
+.home-hero .button-link::after, .post-form .button-link::after {
+  content:"";position:absolute;inset:-50% auto -50% -50%;width:25%;
+  transform:skew(-25deg);background:linear-gradient(90deg,transparent,#fff8,transparent);
+  pointer-events:none;
+}
+.button-link:is(:hover,:focus-visible)::after {animation:glint .8s ease-out}
+.map-compass {animation:pointNorth 1.1s ease-out}
+.arriving {animation:unseal .55s ease-out backwards}
+.chapter-shelf a:nth-child(2).arriving {animation-delay:70ms}
+.chapter-shelf a:nth-child(3).arriving {animation-delay:140ms}
+.chapter-shelf a:nth-child(4).arriving {animation-delay:210ms}
+.destination {animation:sailIn .32s ease-out backwards;animation-delay:calc(var(--order)*45ms)}
+.site-nav.is-open,.post-form {animation:unseal .31s ease-out}
+@media(max-width:680px) {
+  .drift {inset:0 0 56%}
+  .flock {left:29%;top:12%}
+  .scene-controls button {padding:.55rem .75rem}
+}
+@media(max-width:365px) {
+  .scene-controls button {padding:.55rem .55rem}
+}
+.still,.still *,.still *::before,.still *::after {
+  animation:none!important; transition:none!important; scroll-behavior:auto!important;
+}
+.still .sea-air {display:none}
+@media (prefers-reduced-motion:reduce) {
+  .sea-air {display:none}
+}

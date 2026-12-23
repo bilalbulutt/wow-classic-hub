@@ -25,12 +25,19 @@ function initializeMobileNavigation() {
     siteNav.classList.toggle("is-open", !isExpanded);
   });
 
+  document.addEventListener("click", event => {
+    if (!siteNav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+  });
+
   siteNav.addEventListener("click", (event) => {
     if (event.target.closest("a")) closeMenu();
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape" && siteNav.classList.contains("is-open")) {
+      closeMenu();
+      menuButton.focus();
+    }
   });
 }
 
@@ -78,7 +85,7 @@ const treeIcons = {
 
 function revealSelection(panel, offset = "translateY(12px)") {
   if (!panel || panel.hidden) return;
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (appearance.canMove()) {
     panel.animate?.([{ opacity: 0.35, transform: offset }, { opacity: 1, transform: "none" }],
       { duration: 340, easing: "ease-out" });
   }
@@ -663,6 +670,7 @@ function initializeCharacterExplorer() {
       elements.loading.hidden = true;
       elements.content.hidden = false;
       render();
+      if (state.specializationId) elements.classDetail.scrollIntoView({behavior:"instant"});
     } catch (error) {
       elements.loading.hidden = true;
       elements.error.hidden = false;
@@ -1151,15 +1159,15 @@ function initializeLevelingGuide() {
     const source = sourceDescription.toLowerCase();
     const effectSummaries = [
       [/mana|clearcasting/, "Mana kullanımını veya yenilenmesini"],
-      [/threat/, "Threat üretimini"],
+      [/threat/, "tehdit üretimini"],
       [/damage|hasar/, "hasarı"],
       [/healing|heal|iyileştirme/, "iyileştirme etkisini"],
       [/critical|crit/, "kritik vuruş olasılığını veya etkisini"],
       [/cooldown/, "yeteneklerin bekleme süresini"],
       [/casting|cast time|interrupt|silence/, "büyü kullanım hızını veya kesintiye uğrama olasılığını"],
       [/resist|resistance|armor|defense|dodge|parry|block|health/, "savunma değerlerini"],
-      [/pet/, "pet etkisini"],
-      [/attack|weapon|rage|combo|melee|ranged/, "saldırı etkisini"],
+      [/pet/, "evcil hayvanının gücünü"],
+      [/attack|weapon|rage|combo|melee|ranged/, "saldırı gücünü"],
       [/movement|speed|slow|stun|freeze|root/, "hareket ve kontrol etkilerini"],
       [/range|radius|yard/, "büyü menzilini"]
     ].filter(([pattern]) => pattern.test(source)).map(([, summary]) => summary);
@@ -1171,8 +1179,8 @@ function initializeLevelingGuide() {
 
   const talentTooltipText = (talent, rank, finalRank, active) => {
     const description = talentDescription(talent, rank);
-    const current = rank > 0 ? `Yatırılan rank ${rank}/${talent.maxRank}.` : `Henüz puan verilmedi (0/${talent.maxRank}).`;
-    const final = finalRank > 0 ? `60. seviye hedefi ${finalRank}/${talent.maxRank}.` : "60. seviye dağılımında bu talent kullanılmıyor.";
+    const current = rank > 0 ? `Verilen puan ${rank}/${talent.maxRank}.` : `Henüz puan verilmedi (0/${talent.maxRank}).`;
+    const final = finalRank > 0 ? `60. seviye hedefi ${finalRank}/${talent.maxRank}.` : "60. seviye dağılımında bu yeteneğe puan ayrılmıyor.";
     return `${talent.name}. ${description} ${current} ${final}${active ? " Bu seviyenin önerisi." : ""}`;
   };
 
@@ -1579,6 +1587,7 @@ function initializeLevelingGuide() {
       render();
       elements.loading.hidden = true;
       elements.content.hidden = false;
+      if (state.specializationKey) document.querySelector(".level-control").scrollIntoView({behavior:"instant"});
     } catch (error) {
       elements.loading.hidden = true;
       elements.content.hidden = true;
@@ -2056,7 +2065,7 @@ function initializeAdventureDashboard() {
     renderTasks();
     if (!animate) return;
     save();
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (appearance.canMove()) {
       travel(previous, current);
       dashboard.querySelector(".chapter-art").animate?.([
         { clipPath: "inset(0 90% 0 0)" }, { clipPath: "inset(0)" }
@@ -2650,7 +2659,7 @@ function initializeAddonGuide() {
       notice.textContent = "Tarayıcı kayıt izni vermedi. Listen bu sayfa açıkken kullanılabilir.";
     }
     updateSaveButton(button, item);
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (appearance.canMove()) {
       count.animate?.([{transform: "scale(1.5)"}, {transform: "scale(1)"}], {duration: 260});
     }
     if (stage === "saved") {
@@ -2762,7 +2771,7 @@ function initializeHome() {
     const button = event.target.closest("[data-scene]");
     if (!button || button.getAttribute("aria-pressed") === "true") return;
     const index = Number(button.dataset.scene);
-    controls.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", String(button === item)));
+    controls.querySelectorAll("[data-scene]").forEach(item => item.setAttribute("aria-pressed", String(button === item)));
     hero.querySelectorAll(".hero-image").forEach((image, i) => image.classList.toggle("current-scene", i === index));
     const [firstLine, secondLine, description, text, url] = scenes[index];
     title.firstChild.textContent = firstLine;
@@ -2771,7 +2780,7 @@ function initializeHome() {
     action.href = url;
     action.textContent = text;
     copy.querySelector(".text-link").hidden = index !== 0;
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (appearance.canMove()) {
       copy.animate?.([{opacity: 0, transform: "translateX(-16px)"}, {opacity: 1, transform: "none"}], {duration: 420});
     }
   });

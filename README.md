@@ -42,12 +42,22 @@ Adres çıkmazsa Mac’in Wi-Fi ayarlarındaki IP adresini kullan. Telefonda `12
 
 | Sayfa | Neler yapılabilir? |
 | --- | --- |
-| [Ana sayfa](index.html) | Liman, Alliance ve Horde manzaraları arasında geçiş yap. Kayıtlı karakterinin ilerlemesini gör. |
+| [Ana sayfa](index.html) | Liman, Alliance ve Horde manzaraları arasında geçiş yap. Üç soruyla kendine uygun bir sınıf bul. Kayıtlı karakterinin ilerlemesini gör. |
 | [Başlangıç rehberi](getting-started.html) | Kurulumdan ilk göreve uzanan yedi adımı takip et. PvP ve rol yapma tercihlerine göre sunucu türü önerisi al. |
 | [Karakterler](characters.html) | Sekiz ırkı ve dokuz sınıfı keşfet. Uzmanlığını koruyarak aynı sınıfı oynayabilen ırklar arasında geçiş yap. |
 | [Leveling](leveling.html) | 1–60 arasında seviye seç. Yeteneklerin puanlarını, ön koşullarını ve nasıl geliştiğini incele. Telefonda üç ağaç arasında sekmelerle geçiş yap. |
 | [Addonlar](addons.html) | 21 eklentiyi arayıp filtrele. Kullanım örneklerine, indirme bağlantılarına ve kurulum adımlarına ulaş. Beğendiklerini listene ekle. |
 | [Macera paneli](dashboard.html) | Karakterine özel hedefler ekle. Seviye, haritadaki durağı ve önerileri belirler. Oyunda tamamladığın görevleri kendin işaretlersin. |
+| [İletişim](contact.html) | Eksik bilgi veya bağlantı bildir, addon öner. Alanları doldurunca önceden yazılmış bir e-posta açabilirsin. |
+
+### Rehber pusulası
+
+Üst menüdeki kitap simgesi her sayfadan **Pusula**’yı açar. **Rotalar** sekmesi beş rehbere, **Sınıfını bul** ise tarafına, rolüne ve oyun tarzına göre bir karaktere yönlendirir. Örneğin Horde → DPS → Hayvan dostumla uzaktan savaşmak yolunu izleyince Ork Hunter ve Beast Mastery önerilir. Sonuç ekranından karaktere veya 10. seviyedeki yeteneklere geçebilirsin. Bu seçim mevcut profilini değiştirmez.
+
+- **Oyun sözlüğü** 27 terim içerir. Klavyede `/` ile sözlüğü aç, “loot” veya “ganimet” yaz. **Esc** pencereyi kapatır.
+- **EN / TR** hızlı rehberin, sınıf önerilerinin ve sözlük açıklamalarının dilini değiştirir. Ayrıntılı sayfalar Türkçedir.
+- **Güneş ve ay** simgeleri açık ve koyu tema arasında geçiş yapar. Hareketleri pusuladan veya ana sayfadaki duraklatma düğmesinden kapatabilirsin. Cihazda hareket azaltma açıksa site bu tercihe uyar.
+- **İletişim** sayfası mesajı otomatik göndermez. Taslağı kontrol edip kendi e-posta uygulamanda gönderirsin. E-posta uygulaman yoksa sayfadaki adresi kopyalayabilirsin. Form bilgileri sitede saklanmaz.
 
 **Örnek akış** — Karakterler sayfasında Horde → Ork → Hunter → Survival seç. Aynı uzmanlığı Cüce olarak incele. Leveling rehberinde 25. seviyeyi seçip bir yeteneği aç. Macera panelinde profilini kaydet ve kendi hedefini ekle. Ana sayfaya döndüğünde ilerleme özetini görebilirsin.
 
@@ -65,15 +75,15 @@ Proje HTML, CSS ve tarayıcıda çalışan JavaScript ile hazırlandı. Aşağı
 
 | Özellik | Uygulama ve konum |
 | --- | --- |
-| Anlamsal HTML, ortak menü, mobil görünüm | [index.html](index.html) 5–34 ve sayfa sonu, [getting-started.html](getting-started.html) 35–164. Tüm sayfalarda viewport, ana içerik ve alt gezinme bulunur. |
-| Renk değişkenleri, Flexbox, Grid, klavye odağı | [css/style.css](css/style.css) 1, 53, 98 ve 115 |
-| Mobil menü ve ekran boyutları | [css/style.css](css/style.css) 826, 865, 4859 ve 4903. [js/main.js](js/main.js) 11 ile menü tıklama ve Escape tuşuyla yönetilir. |
-| Geçişler ve hareket azaltma | [css/style.css](css/style.css) 1000, 4798 ve 5024. [js/main.js](js/main.js) 2747 ile ana sayfa sahnesi değişir. |
-| DOM oluşturma ve olaylar | [js/main.js](js/main.js) 89, 1109, 1179, 2093 ve 2805. `createElement`, `classList` ve `addEventListener` ile tıklama, giriş, seçim ve form olayları işlenir. |
-| JSON okuma, yüklenme, hata ve tekrar deneme | [js/main.js](js/main.js) 650 ve 1554. `async/await` ile veri yüklenir ve HTTP yanıtı kontrol edilir. |
-| Arama, filtreler ve favoriler | [js/main.js](js/main.js) 2411, 2558, 2647 ve 2689. Eklenti listesi kategoriye ve Türkçe arama metnine göre süzülür. |
-| Form ve güvenli metin gösterimi | [dashboard.html](dashboard.html) 102–109 ve 157–195. [js/main.js](js/main.js) 2093 ve 2374. Gönderim `preventDefault()` ile yönetilir. Hedeflerde 3–100 karakter ve tekrar kontrolü yapılır. Metinler `textContent` ile gösterilir. |
-| Kalıcı kayıt | [js/main.js](js/main.js) 1677, 1787, 2397 ve 2788. Profil, görevler ve favoriler aynı tarayıcıda korunur. |
+| Anlamsal HTML ve ortak menü | [index.html](index.html) 5–47, 110. Yedi sayfada da viewport, ana gezinme, içeriğe atlama bağlantısı ve alt bilgi bulunur. |
+| CSS değişkenleri, Flexbox ve Grid | [css/style.css](css/style.css) 1, 97, 1568 ve 5213. Tek harici stil dosyası kullanılır. |
+| Mobil menü ve klavye | [css/style.css](css/style.css) 826, 865 ve 4903. [js/main.js](js/main.js) 11. Menü tıklama ve Escape ile yönetilir. |
+| Tema ve animasyonlar | [js/appearance.js](js/appearance.js), [css/style.css](css/style.css) 5248 ve 5366, [js/atlas.js](js/atlas.js) 324. Tema ve hareket tercihi sayfalar arasında korunur. |
+| DOM ve olaylar | [js/atlas.js](js/atlas.js) 89 ve 108, [js/main.js](js/main.js) 96 ve 2756. Seçimler dizilerden `createElement` ile üretilir. `classList` ve `addEventListener` ile görünüm, tıklama, giriş ve klavye olayları yönetilir. |
+| JSON, yükleme, hata ve yeniden deneme | [js/main.js](js/main.js) 657 ve 1562. `fetch` ve `async/await` ile veri yüklenir ve HTTP yanıtı kontrol edilir. |
+| Arama, filtre ve favoriler | [js/main.js](js/main.js) 2567 ve 2734, [js/atlas.js](js/atlas.js) 265. Addon kataloğu kategori ve metne, sözlük iki dildeki arama terimlerine göre süzülür. |
+| İletişim formu | [contact.html](contact.html) 55 ve [js/atlas.js](js/atlas.js) 281–321. `required`, `type="email"` ve `minlength` kullanılır. `preventDefault()` sonrası alan hataları veya taslak bağlantısı gösterilir. |
+| Hedefler ve kalıcı kayıt | [dashboard.html](dashboard.html) 116 ve 190, [js/main.js](js/main.js) 1796, 2102, 2383 ve 2656. Hedeflerde uzunluk ve tekrar kontrolü yapılır. Girdiler `textContent` ile gösterilir. |
 
 ## Veriler ve kaynaklar
 
@@ -83,17 +93,17 @@ Tarayıcının Fetch API’si üç yerel veri dosyasını okur. Harici bir API a
 - [leveling.json](data/leveling.json) sınıf değerlendirmelerini, puan sırasını ve kaynak bağlantılarını içerir. Dokuz rota Icy Veins rehberlerine dayanır. Diğer 18 rota, yetenek kurallarına göre hazırlanmış alternatif örneklerdir. Oyun sonu için ayrı bir dağılım gerekebilir.
 - [talent-trees.json](data/talent-trees.json) 432 yeteneğin konumunu, puan sınırını, ön koşullarını ve simge eşleşmesini içerir. Ağaç yapısı için [Zockify Classic Era](https://www.zockify.com/classic/talents/) kullanıldı. Bazı Türkçe açıklamalar yetenek etkisini özetler.
 
-`localStorage` içindeki `wowClassicHub.journal.v3` profilleri ve görevleri, `wow-classic-hub.addons.v1` eklenti listesini saklar. Site verilerini silmek bu kayıtları kaldırır. Farklı cihazlar, tarayıcılar ve site adresleri kayıtları paylaşmaz.
+`localStorage` içindeki `wowClassicHub.journal.v3` profilleri ve görevleri, `wow-classic-hub.addons.v1` eklenti listesini, `wowClassicHub.appearance` ise tema ve hareket tercihlerini saklar. Site verilerini silmek bu kayıtları kaldırır. Farklı cihazlar, tarayıcılar ve site adresleri kayıtları paylaşmaz.
 
 ## Proje katkıları ve yapay zekâ kullanımı
 
-**Kendi katkılarım** — WoW Classic Era deneyimimden yola çıkarak rehberin konusunu ve oyuncunun ilk görevden ilk raid’e kadar izleyeceği yolu belirledim. Başlangıç listesine Plater, Titan Panel ve Pawn gibi eklentilerin eklenmesini önerdim. Portreleri ve yetenek ağacının görünümünü inceleyip hangi görsellerin değişeceğini belirledim. Güncellemeleri yerel projeme uyguladım ve Safari’de denedim. Uzmanlık değiştirirken ikinci karakter oluştuğunu tespit edip düzeltmeyi kontrol ettim.
+**Kendi katkılarım** — WoW Classic Era deneyimimden yola çıkarak rehberin konusunu ve oyuncunun ilk görevden ilk raid’e kadar izleyeceği yolu belirledim. Başlangıç listesine Plater, Titan Panel ve Pawn gibi eklentilerin eklenmesini önerdim. Portreleri ve yetenek ağacının görünümünü inceleyip hangi görsellerin değişeceğini belirledim. Güncellemeleri yerel projeme uyguladım ve Safari’de denedim. Uzmanlık değiştirirken ikinci karakter oluştuğunu tespit edip düzeltmeyi kontrol ettim. Son incelemede temalar, animasyonlar, dil desteği, iletişim ve sekme simgesi için örnekler ve geri bildirim verdim.
 
-**Yapay zekâ desteği** — Araştırma, eklenti bilgilerinin ve Türkçe metinlerin hazırlanması, HTML, CSS ve JavaScript kodlarının geliştirilmesi, JSON verilerinin düzenlenmesi, hata düzeltmeleri, otomatik testler ve README için ChatGPT ve Codex kullandım. Portreler, manzaralar ve [yetenek simgeleri](img/talents/ATTRIBUTION.md) OpenAI görsel üretim araçlarıyla hazırlandı. Hazır site şablonu veya arayüz kütüphanesi kullanılmadı.
+**Yapay zekâ desteği** — Araştırma, eklenti bilgilerinin ve Türkçe metinlerin hazırlanması, HTML, CSS ve JavaScript kodlarının geliştirilmesi, JSON verilerinin düzenlenmesi, hata düzeltmeleri, otomatik testler ve README için ChatGPT ve Codex kullandım. Portreler, manzaralar ve [yetenek simgeleri](img/talents/ATTRIBUTION.md) OpenAI görsel üretim araçlarıyla hazırlandı. Pusula simgesinin SVG kodu, iki dilli hızlı rehber, sınıf önerileri, tema, hareketler ve iletişim formu da yapay zekâ desteğiyle hazırlandı. Hazır site şablonu veya arayüz kütüphanesi kullanılmadı.
 
 ## Testler
 
-Chromium’da 320–1440 piksel aralığındaki ekran düzenleri, 40 ırk ve sınıf eşleşmesi, 120 uzmanlık görünümü ve 1.620 seviye durumu kontrol edildi. Karakter düzenleme, silmeyi iptal etme, son karakteri silme ve sayfayı yenileyince kayıtların korunması da test edildi. Telefon görüntüleri tarayıcı emülasyonundan alındı.
+Chromium’da 320–1440 piksel aralığındaki ekran düzenleri, 40 ırk ve sınıf eşleşmesi, 120 uzmanlık görünümü ve 1.620 seviye durumu kontrol edildi. Karakter düzenleme, silmeyi iptal etme, son karakteri silme ve sayfayı yenileyince kayıtların korunması da test edildi. Yedi sayfa iki temada dokuz ekran genişliğinde kontrol edildi. Sınıf önerilerinin 18 olası sonucu ve bunların 36 bağlantısı, iki dilli arama, hareket tercihleri, form hataları ve taslak içeriği denendi. Test sırasında e-posta gönderilmedi. Telefon görüntüleri tarayıcı emülasyonundan alındı.
 
 ## Ekran görüntüleri
 
@@ -107,11 +117,14 @@ Görselleri tam boyutta incelemek için ilgili küçük resme tıkla.
 | Leveling | [<img src="docs/screenshots/leveling-desktop.jpg" width="520" alt="Leveling · masaüstü">](docs/screenshots/leveling-desktop.jpg) | [<img src="docs/screenshots/leveling-mobile.jpg" width="170" alt="Leveling · mobil">](docs/screenshots/leveling-mobile.jpg) |
 | Addonlar | [<img src="docs/screenshots/addons-desktop.jpg" width="520" alt="Addonlar · masaüstü">](docs/screenshots/addons-desktop.jpg) | [<img src="docs/screenshots/addons-mobile.jpg" width="170" alt="Addonlar · mobil">](docs/screenshots/addons-mobile.jpg) |
 | Macera paneli | [<img src="docs/screenshots/dashboard-desktop.jpg" width="520" alt="Macera paneli · masaüstü">](docs/screenshots/dashboard-desktop.jpg) | [<img src="docs/screenshots/dashboard-mobile.jpg" width="170" alt="Macera paneli · mobil">](docs/screenshots/dashboard-mobile.jpg) |
+| İletişim | [<img src="docs/screenshots/contact-desktop.jpg" width="520" alt="İletişim · desktop">](docs/screenshots/contact-desktop.jpg) | [<img src="docs/screenshots/contact-mobile.jpg" width="170" alt="İletişim · mobile">](docs/screenshots/contact-mobile.jpg) |
 
 ### Etkileşim örnekleri
 
 | Ayrıntı | Masaüstü | Telefon |
 | --- | --- | --- |
+| Sınıfını bul | [<img src="docs/screenshots/match-desktop.jpg" width="520" alt="Sınıfını bul · desktop">](docs/screenshots/match-desktop.jpg) | [<img src="docs/screenshots/match-mobile.jpg" width="170" alt="Sınıfını bul · mobile">](docs/screenshots/match-mobile.jpg) |
+| Oyun sözlüğü | [<img src="docs/screenshots/atlas-desktop.jpg" width="520" alt="Oyun sözlüğü · desktop">](docs/screenshots/atlas-desktop.jpg) | [<img src="docs/screenshots/atlas-mobile.jpg" width="170" alt="Oyun sözlüğü · mobile">](docs/screenshots/atlas-mobile.jpg) |
 | Ork Hunter | [<img src="docs/screenshots/hunter-desktop.jpg" width="520" alt="Ork Hunter · masaüstü">](docs/screenshots/hunter-desktop.jpg) | [<img src="docs/screenshots/hunter-mobile.jpg" width="170" alt="Ork Hunter · mobil">](docs/screenshots/hunter-mobile.jpg) |
 | Talent ağaçları | [<img src="docs/screenshots/talents-desktop.jpg" width="520" alt="Talent ağaçları · masaüstü">](docs/screenshots/talents-desktop.jpg) | [<img src="docs/screenshots/talents-mobile.jpg" width="170" alt="Talent ağaçları · mobil">](docs/screenshots/talents-mobile.jpg) |
 | Addon kataloğu | [<img src="docs/screenshots/catalog-desktop.jpg" width="520" alt="Addon kataloğu · masaüstü">](docs/screenshots/catalog-desktop.jpg) | [<img src="docs/screenshots/catalog-mobile.jpg" width="170" alt="Addon kataloğu · mobil">](docs/screenshots/catalog-mobile.jpg) |
