@@ -1,6 +1,6 @@
 # WoW Classic Hub
 
-**Canlı site** — [WoW Classic Hub](https://wow-classic-hub-tr.consideratearmadillo256.chatgpt.site)
+**Canlı site** — [WoW Classic Hub](https://bilalbulutt.github.io/wow-classic-hub/)
 
 **GitHub** — [bilalbulutt/wow-classic-hub](https://github.com/bilalbulutt/wow-classic-hub)
 
