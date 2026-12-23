@@ -154,6 +154,15 @@
             <button class="journal-primary" value="reset">Sıfırla</button>
           </form>
         </dialog>
+        <dialog class="journal-dialog" id="delete-dialog" aria-labelledby="delete-heading" aria-describedby="delete-name delete-note">
+          <h2 id="delete-heading">Karakter silinsin mi?</h2>
+          <strong id="delete-name"></strong>
+          <p id="delete-note">Bu karakter ve tüm görevleri kalıcı olarak silinecek. Diğer karakterler ve addon listen korunacak.</p>
+          <form method="dialog" class="journal-actions">
+            <button autofocus value="cancel">Vazgeç</button>
+            <button class="journal-primary" value="delete">Evet, sil</button>
+          </form>
+        </dialog>
         <dialog class="journal-dialog" id="hero-dialog" aria-labelledby="hero-heading">
           <h2 id="hero-heading">Karakterim</h2>
           <div id="profile-picker" hidden>
@@ -167,7 +176,7 @@
           <form id="hero-form">
             <label for="profile-name">Karakter adı (isteğe bağlı)</label>
             <input type="text" id="profile-name" maxlength="22" autocomplete="off" placeholder="Örn. Tenrou">
-            <p>Her ad, sınıf ve uzmanlık için ayrı bir liste tutulur.</p>
+            <p><span id="profile-help">Yeni karakterin için bir ad seçebilirsin.</span></p>
             <div class="profile-pair"><div>
             <label for="hero-class">Sınıf</label>
             <select id="hero-class" required></select>
@@ -178,8 +187,9 @@
             <label for="hero-level">Seviye (1–60)</label>
             <input type="number" id="hero-level" required min="1" max="60" step="1" value="1" inputmode="numeric">
             <div class="journal-actions">
+              <button type="button" id="delete-profile" hidden>Karakteri sil</button>
               <button type="button" id="cancel-hero">Vazgeç</button>
-              <button type="submit" class="journal-primary">Kaydet</button>
+              <button type="submit" id="save-profile" class="journal-primary">Kaydet</button>
             </div>
           </form>
         </dialog>

@@ -18,6 +18,7 @@
             {
               "id": 94,
               "name": "Arcane Subtlety",
+              "icon": "feather",
               "maxRank": 2,
               "row": 1,
               "column": 1,
@@ -30,6 +31,7 @@
             {
               "id": 95,
               "name": "Arcane Focus",
+              "icon": "eye",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -45,6 +47,7 @@
             {
               "id": 96,
               "name": "Improved Arcane Missiles",
+              "icon": "wand",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -60,6 +63,7 @@
             {
               "id": 97,
               "name": "Wand Specialization",
+              "icon": "wand",
               "maxRank": 2,
               "row": 2,
               "column": 1,
@@ -72,6 +76,7 @@
             {
               "id": 98,
               "name": "Magic Absorption",
+              "icon": "orb",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -87,6 +92,7 @@
             {
               "id": 99,
               "name": "Arcane Concentration",
+              "icon": "book",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -102,6 +108,7 @@
             {
               "id": 100,
               "name": "Magic Attunement",
+              "icon": "star",
               "maxRank": 2,
               "row": 3,
               "column": 1,
@@ -114,6 +121,7 @@
             {
               "id": 101,
               "name": "Improved Arcane Explosion",
+              "icon": "spark",
               "maxRank": 3,
               "row": 3,
               "column": 2,
@@ -127,6 +135,7 @@
             {
               "id": 102,
               "name": "Arcane Resilience",
+              "icon": "armor",
               "maxRank": 1,
               "row": 3,
               "column": 3,
@@ -138,6 +147,7 @@
             {
               "id": 103,
               "name": "Improved Mana Shield",
+              "icon": "mana",
               "maxRank": 2,
               "row": 4,
               "column": 1,
@@ -150,6 +160,7 @@
             {
               "id": 104,
               "name": "Improved Counterspell",
+              "icon": "chain",
               "maxRank": 2,
               "row": 4,
               "column": 2,
@@ -162,6 +173,7 @@
             {
               "id": 105,
               "name": "Arcane Meditation",
+              "icon": "moon",
               "maxRank": 3,
               "row": 4,
               "column": 4,
@@ -175,6 +187,7 @@
             {
               "id": 106,
               "name": "Presence of Mind",
+              "icon": "crown",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -186,6 +199,7 @@
             {
               "id": 107,
               "name": "Arcane Mind",
+              "icon": "orb",
               "maxRank": 5,
               "row": 5,
               "column": 3,
@@ -201,6 +215,7 @@
             {
               "id": 108,
               "name": "Arcane Instability",
+              "icon": "portal",
               "maxRank": 3,
               "row": 6,
               "column": 2,
@@ -214,6 +229,7 @@
             {
               "id": 109,
               "name": "Arcane Power",
+              "icon": "star",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -231,6 +247,7 @@
             {
               "id": 110,
               "name": "Improved Fireball",
+              "icon": "flame",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -246,6 +263,7 @@
             {
               "id": 111,
               "name": "Impact",
+              "icon": "fist",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -261,6 +279,7 @@
             {
               "id": 112,
               "name": "Ignite",
+              "icon": "meteor",
               "maxRank": 5,
               "row": 2,
               "column": 1,
@@ -276,6 +295,7 @@
             {
               "id": 113,
               "name": "Flame Throwing",
+              "icon": "bow",
               "maxRank": 2,
               "row": 2,
               "column": 2,
@@ -288,6 +308,7 @@
             {
               "id": 114,
               "name": "Improved Fire Blast",
+              "icon": "spark",
               "maxRank": 3,
               "row": 2,
               "column": 3,
@@ -301,6 +322,7 @@
             {
               "id": 115,
               "name": "Incinerate",
+              "icon": "skull",
               "maxRank": 2,
               "row": 3,
               "column": 1,
@@ -313,6 +335,7 @@
             {
               "id": 116,
               "name": "Improved Flamestrike",
+              "icon": "hammer",
               "maxRank": 3,
               "row": 3,
               "column": 2,
@@ -326,6 +349,7 @@
             {
               "id": 117,
               "name": "Pyroblast",
+              "icon": "meteor",
               "maxRank": 1,
               "row": 3,
               "column": 3,
@@ -337,6 +361,7 @@
             {
               "id": 118,
               "name": "Burning Soul",
+              "icon": "wraith",
               "maxRank": 2,
               "row": 3,
               "column": 4,
@@ -349,6 +374,7 @@
             {
               "id": 119,
               "name": "Improved Scorch",
+              "icon": "flame",
               "maxRank": 3,
               "row": 4,
               "column": 1,
@@ -362,6 +388,7 @@
             {
               "id": 120,
               "name": "Improved Fire Ward",
+              "icon": "shield",
               "maxRank": 2,
               "row": 4,
               "column": 2,
@@ -374,6 +401,7 @@
             {
               "id": 121,
               "name": "Master of Elements",
+              "icon": "orb",
               "maxRank": 3,
               "row": 4,
               "column": 4,
@@ -387,6 +415,7 @@
             {
               "id": 122,
               "name": "Critical Mass",
+              "icon": "target",
               "maxRank": 3,
               "row": 5,
               "column": 2,
@@ -400,6 +429,7 @@
             {
               "id": 123,
               "name": "Blast Wave",
+              "icon": "wave",
               "maxRank": 1,
               "row": 5,
               "column": 3,
@@ -411,6 +441,7 @@
             {
               "id": 124,
               "name": "Fire Power",
+              "icon": "sun",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -426,6 +457,7 @@
             {
               "id": 125,
               "name": "Combustion",
+              "icon": "portal",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -443,6 +475,7 @@
             {
               "id": 126,
               "name": "Frost Warding",
+              "icon": "shield",
               "maxRank": 2,
               "row": 1,
               "column": 1,
@@ -455,6 +488,7 @@
             {
               "id": 127,
               "name": "Improved Frostbolt",
+              "icon": "frost",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -470,6 +504,7 @@
             {
               "id": 128,
               "name": "Elemental Precision",
+              "icon": "target",
               "maxRank": 3,
               "row": 1,
               "column": 3,
@@ -483,6 +518,7 @@
             {
               "id": 129,
               "name": "Ice Shards",
+              "icon": "snowflake",
               "maxRank": 5,
               "row": 2,
               "column": 1,
@@ -498,6 +534,7 @@
             {
               "id": 130,
               "name": "Frostbite",
+              "icon": "claw",
               "maxRank": 3,
               "row": 2,
               "column": 2,
@@ -511,6 +548,7 @@
             {
               "id": 131,
               "name": "Improved Frost Nova",
+              "icon": "spark",
               "maxRank": 2,
               "row": 2,
               "column": 3,
@@ -523,6 +561,7 @@
             {
               "id": 132,
               "name": "Permafrost",
+              "icon": "frost",
               "maxRank": 3,
               "row": 2,
               "column": 4,
@@ -536,6 +575,7 @@
             {
               "id": 133,
               "name": "Piercing Ice",
+              "icon": "dagger",
               "maxRank": 3,
               "row": 3,
               "column": 1,
@@ -549,6 +589,7 @@
             {
               "id": 134,
               "name": "Cold Snap",
+              "icon": "snowflake",
               "maxRank": 1,
               "row": 3,
               "column": 2,
@@ -560,6 +601,7 @@
             {
               "id": 135,
               "name": "Improved Blizzard",
+              "icon": "wave",
               "maxRank": 3,
               "row": 3,
               "column": 4,
@@ -573,6 +615,7 @@
             {
               "id": 136,
               "name": "Arctic Reach",
+              "icon": "bow",
               "maxRank": 2,
               "row": 4,
               "column": 1,
@@ -585,6 +628,7 @@
             {
               "id": 137,
               "name": "Frost Channeling",
+              "icon": "mana",
               "maxRank": 3,
               "row": 4,
               "column": 2,
@@ -598,6 +642,7 @@
             {
               "id": 138,
               "name": "Shatter",
+              "icon": "hammer",
               "maxRank": 5,
               "row": 4,
               "column": 3,
@@ -613,6 +658,7 @@
             {
               "id": 139,
               "name": "Ice Block",
+              "icon": "frost",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -624,6 +670,7 @@
             {
               "id": 140,
               "name": "Improved Cone of Cold",
+              "icon": "wave",
               "maxRank": 3,
               "row": 5,
               "column": 3,
@@ -637,6 +684,7 @@
             {
               "id": 141,
               "name": "Winter's Chill",
+              "icon": "snowflake",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -652,6 +700,7 @@
             {
               "id": 142,
               "name": "Ice Barrier",
+              "icon": "shield",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -674,6 +723,7 @@
             {
               "id": 285,
               "name": "Convection",
+              "icon": "flame",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -689,6 +739,7 @@
             {
               "id": 286,
               "name": "Concussion",
+              "icon": "hammer",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -704,6 +755,7 @@
             {
               "id": 287,
               "name": "Earth's Grasp",
+              "icon": "roots",
               "maxRank": 2,
               "row": 2,
               "column": 1,
@@ -716,6 +768,7 @@
             {
               "id": 288,
               "name": "Elemental Warding",
+              "icon": "shield",
               "maxRank": 3,
               "row": 2,
               "column": 2,
@@ -729,6 +782,7 @@
             {
               "id": 289,
               "name": "Call of Flame",
+              "icon": "flame",
               "maxRank": 3,
               "row": 2,
               "column": 3,
@@ -742,6 +796,7 @@
             {
               "id": 290,
               "name": "Elemental Focus",
+              "icon": "orb",
               "maxRank": 1,
               "row": 3,
               "column": 1,
@@ -753,6 +808,7 @@
             {
               "id": 291,
               "name": "Reverberation",
+              "icon": "horn",
               "maxRank": 5,
               "row": 3,
               "column": 2,
@@ -768,6 +824,7 @@
             {
               "id": 292,
               "name": "Call of Thunder",
+              "icon": "lightning",
               "maxRank": 5,
               "row": 3,
               "column": 3,
@@ -783,6 +840,7 @@
             {
               "id": 293,
               "name": "Improved Fire Totems",
+              "icon": "totem",
               "maxRank": 2,
               "row": 4,
               "column": 1,
@@ -795,6 +853,7 @@
             {
               "id": 294,
               "name": "Eye of the Storm",
+              "icon": "eye",
               "maxRank": 3,
               "row": 4,
               "column": 2,
@@ -808,6 +867,7 @@
             {
               "id": 295,
               "name": "Elemental Devastation",
+              "icon": "meteor",
               "maxRank": 3,
               "row": 4,
               "column": 4,
@@ -821,6 +881,7 @@
             {
               "id": 296,
               "name": "Storm Reach",
+              "icon": "bow",
               "maxRank": 2,
               "row": 5,
               "column": 1,
@@ -833,6 +894,7 @@
             {
               "id": 297,
               "name": "Elemental Fury",
+              "icon": "fist",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -844,6 +906,7 @@
             {
               "id": 298,
               "name": "Lightning Mastery",
+              "icon": "lightning",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -859,6 +922,7 @@
             {
               "id": 299,
               "name": "Elemental Mastery",
+              "icon": "book",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -876,6 +940,7 @@
             {
               "id": 300,
               "name": "Ancestral Knowledge",
+              "icon": "book",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -891,6 +956,7 @@
             {
               "id": 301,
               "name": "Shield Specialization",
+              "icon": "shield",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -906,6 +972,7 @@
             {
               "id": 302,
               "name": "Guardian Totems",
+              "icon": "totem",
               "maxRank": 2,
               "row": 2,
               "column": 1,
@@ -918,6 +985,7 @@
             {
               "id": 303,
               "name": "Thundering Strikes",
+              "icon": "lightning",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -933,6 +1001,7 @@
             {
               "id": 304,
               "name": "Improved Ghost Wolf",
+              "icon": "paw",
               "maxRank": 2,
               "row": 2,
               "column": 3,
@@ -945,6 +1014,7 @@
             {
               "id": 305,
               "name": "Improved Lightning Shield",
+              "icon": "shield",
               "maxRank": 3,
               "row": 2,
               "column": 4,
@@ -958,6 +1028,7 @@
             {
               "id": 306,
               "name": "Enhancing Totems",
+              "icon": "totem",
               "maxRank": 2,
               "row": 3,
               "column": 1,
@@ -970,6 +1041,7 @@
             {
               "id": 307,
               "name": "Two-Handed Axes and Maces",
+              "icon": "axe",
               "maxRank": 1,
               "row": 3,
               "column": 3,
@@ -981,6 +1053,7 @@
             {
               "id": 308,
               "name": "Anticipation",
+              "icon": "helmet",
               "maxRank": 5,
               "row": 3,
               "column": 4,
@@ -996,6 +1069,7 @@
             {
               "id": 309,
               "name": "Flurry",
+              "icon": "blades",
               "maxRank": 5,
               "row": 4,
               "column": 2,
@@ -1011,6 +1085,7 @@
             {
               "id": 310,
               "name": "Toughness",
+              "icon": "armor",
               "maxRank": 5,
               "row": 4,
               "column": 3,
@@ -1026,6 +1101,7 @@
             {
               "id": 311,
               "name": "Improved Weapon Totems",
+              "icon": "totem",
               "maxRank": 2,
               "row": 5,
               "column": 1,
@@ -1038,6 +1114,7 @@
             {
               "id": 312,
               "name": "Elemental Weapons",
+              "icon": "star",
               "maxRank": 3,
               "row": 5,
               "column": 2,
@@ -1051,6 +1128,7 @@
             {
               "id": 313,
               "name": "Parry",
+              "icon": "dagger",
               "maxRank": 1,
               "row": 5,
               "column": 3,
@@ -1062,6 +1140,7 @@
             {
               "id": 314,
               "name": "Weapon Mastery",
+              "icon": "fist",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -1077,6 +1156,7 @@
             {
               "id": 315,
               "name": "Stormstrike",
+              "icon": "lightning",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -1094,6 +1174,7 @@
             {
               "id": 316,
               "name": "Improved Healing Wave",
+              "icon": "wave",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -1109,6 +1190,7 @@
             {
               "id": 317,
               "name": "Tidal Focus",
+              "icon": "eye",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -1124,6 +1206,7 @@
             {
               "id": 318,
               "name": "Improved Reincarnation",
+              "icon": "wings",
               "maxRank": 2,
               "row": 2,
               "column": 1,
@@ -1136,6 +1219,7 @@
             {
               "id": 319,
               "name": "Ancestral Healing",
+              "icon": "hands",
               "maxRank": 3,
               "row": 2,
               "column": 2,
@@ -1149,6 +1233,7 @@
             {
               "id": 320,
               "name": "Totemic Focus",
+              "icon": "totem",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -1164,6 +1249,7 @@
             {
               "id": 321,
               "name": "Nature's Guidance",
+              "icon": "leaf",
               "maxRank": 3,
               "row": 3,
               "column": 1,
@@ -1177,6 +1263,7 @@
             {
               "id": 322,
               "name": "Healing Focus",
+              "icon": "heart",
               "maxRank": 5,
               "row": 3,
               "column": 2,
@@ -1192,6 +1279,7 @@
             {
               "id": 323,
               "name": "Totemic Mastery",
+              "icon": "book",
               "maxRank": 1,
               "row": 3,
               "column": 3,
@@ -1203,6 +1291,7 @@
             {
               "id": 324,
               "name": "Healing Grace",
+              "icon": "feather",
               "maxRank": 3,
               "row": 3,
               "column": 4,
@@ -1216,6 +1305,7 @@
             {
               "id": 325,
               "name": "Restorative Totems",
+              "icon": "totem",
               "maxRank": 5,
               "row": 4,
               "column": 2,
@@ -1231,6 +1321,7 @@
             {
               "id": 326,
               "name": "Tidal Mastery",
+              "icon": "wave",
               "maxRank": 5,
               "row": 4,
               "column": 3,
@@ -1246,6 +1337,7 @@
             {
               "id": 327,
               "name": "Healing Way",
+              "icon": "hands",
               "maxRank": 3,
               "row": 5,
               "column": 1,
@@ -1259,6 +1351,7 @@
             {
               "id": 328,
               "name": "Nature's Swiftness",
+              "icon": "boot",
               "maxRank": 1,
               "row": 5,
               "column": 3,
@@ -1270,6 +1363,7 @@
             {
               "id": 329,
               "name": "Purification",
+              "icon": "sun",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -1285,6 +1379,7 @@
             {
               "id": 330,
               "name": "Mana Tide Totem",
+              "icon": "mana",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -1307,6 +1402,7 @@
             {
               "id": 234,
               "name": "Improved Eviscerate",
+              "icon": "dagger",
               "maxRank": 3,
               "row": 1,
               "column": 1,
@@ -1320,6 +1416,7 @@
             {
               "id": 235,
               "name": "Remorseless Attacks",
+              "icon": "blades",
               "maxRank": 2,
               "row": 1,
               "column": 2,
@@ -1332,6 +1429,7 @@
             {
               "id": 236,
               "name": "Malice",
+              "icon": "eye",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -1347,6 +1445,7 @@
             {
               "id": 237,
               "name": "Ruthlessness",
+              "icon": "skull",
               "maxRank": 3,
               "row": 2,
               "column": 1,
@@ -1360,6 +1459,7 @@
             {
               "id": 238,
               "name": "Murder",
+              "icon": "mask",
               "maxRank": 2,
               "row": 2,
               "column": 2,
@@ -1372,6 +1472,7 @@
             {
               "id": 239,
               "name": "Improved Slice and Dice",
+              "icon": "blades",
               "maxRank": 3,
               "row": 2,
               "column": 4,
@@ -1385,6 +1486,7 @@
             {
               "id": 240,
               "name": "Relentless Strikes",
+              "icon": "fist",
               "maxRank": 1,
               "row": 3,
               "column": 1,
@@ -1396,6 +1498,7 @@
             {
               "id": 241,
               "name": "Improved Expose Armor",
+              "icon": "armor",
               "maxRank": 2,
               "row": 3,
               "column": 2,
@@ -1408,6 +1511,7 @@
             {
               "id": 242,
               "name": "Lethality",
+              "icon": "blood",
               "maxRank": 5,
               "row": 3,
               "column": 3,
@@ -1423,6 +1527,7 @@
             {
               "id": 243,
               "name": "Vile Poisons",
+              "icon": "vial",
               "maxRank": 5,
               "row": 4,
               "column": 2,
@@ -1438,6 +1543,7 @@
             {
               "id": 244,
               "name": "Improved Poisons",
+              "icon": "serpent",
               "maxRank": 5,
               "row": 4,
               "column": 3,
@@ -1453,6 +1559,7 @@
             {
               "id": 245,
               "name": "Cold Blood",
+              "icon": "frost",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -1464,6 +1571,7 @@
             {
               "id": 246,
               "name": "Improved Kidney Shot",
+              "icon": "target",
               "maxRank": 3,
               "row": 5,
               "column": 3,
@@ -1477,6 +1585,7 @@
             {
               "id": 247,
               "name": "Seal Fate",
+              "icon": "crown",
               "maxRank": 5,
               "row": 6,
               "column": 2,
@@ -1492,6 +1601,7 @@
             {
               "id": 248,
               "name": "Vigor",
+              "icon": "heart",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -1509,6 +1619,7 @@
             {
               "id": 249,
               "name": "Improved Gouge",
+              "icon": "eye",
               "maxRank": 3,
               "row": 1,
               "column": 1,
@@ -1522,6 +1633,7 @@
             {
               "id": 250,
               "name": "Improved Sinister Strike",
+              "icon": "dagger",
               "maxRank": 2,
               "row": 1,
               "column": 2,
@@ -1534,6 +1646,7 @@
             {
               "id": 251,
               "name": "Lightning Reflexes",
+              "icon": "lightning",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -1549,6 +1662,7 @@
             {
               "id": 252,
               "name": "Improved Backstab",
+              "icon": "mask",
               "maxRank": 3,
               "row": 2,
               "column": 1,
@@ -1562,6 +1676,7 @@
             {
               "id": 253,
               "name": "Deflection",
+              "icon": "shield",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -1577,6 +1692,7 @@
             {
               "id": 254,
               "name": "Precision",
+              "icon": "target",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -1592,6 +1708,7 @@
             {
               "id": 255,
               "name": "Endurance",
+              "icon": "heart",
               "maxRank": 2,
               "row": 3,
               "column": 1,
@@ -1604,6 +1721,7 @@
             {
               "id": 256,
               "name": "Riposte",
+              "icon": "blades",
               "maxRank": 1,
               "row": 3,
               "column": 2,
@@ -1615,6 +1733,7 @@
             {
               "id": 257,
               "name": "Improved Sprint",
+              "icon": "boot",
               "maxRank": 2,
               "row": 3,
               "column": 4,
@@ -1627,6 +1746,7 @@
             {
               "id": 258,
               "name": "Improved Kick",
+              "icon": "boot",
               "maxRank": 2,
               "row": 4,
               "column": 1,
@@ -1639,6 +1759,7 @@
             {
               "id": 259,
               "name": "Dagger Specialization",
+              "icon": "dagger",
               "maxRank": 5,
               "row": 4,
               "column": 2,
@@ -1654,6 +1775,7 @@
             {
               "id": 260,
               "name": "Dual Wield Specialization",
+              "icon": "blades",
               "maxRank": 5,
               "row": 4,
               "column": 3,
@@ -1669,6 +1791,7 @@
             {
               "id": 261,
               "name": "Mace Specialization",
+              "icon": "hammer",
               "maxRank": 5,
               "row": 5,
               "column": 1,
@@ -1684,6 +1807,7 @@
             {
               "id": 262,
               "name": "Blade Flurry",
+              "icon": "axe",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -1695,6 +1819,7 @@
             {
               "id": 263,
               "name": "Sword Specialization",
+              "icon": "blades",
               "maxRank": 5,
               "row": 5,
               "column": 3,
@@ -1710,6 +1835,7 @@
             {
               "id": 264,
               "name": "Fist Weapon Specialization",
+              "icon": "fist",
               "maxRank": 5,
               "row": 5,
               "column": 4,
@@ -1725,6 +1851,7 @@
             {
               "id": 265,
               "name": "Weapon Expertise",
+              "icon": "book",
               "maxRank": 2,
               "row": 6,
               "column": 2,
@@ -1737,6 +1864,7 @@
             {
               "id": 266,
               "name": "Aggression",
+              "icon": "bear",
               "maxRank": 3,
               "row": 6,
               "column": 3,
@@ -1750,6 +1878,7 @@
             {
               "id": 267,
               "name": "Adrenaline Rush",
+              "icon": "horn",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -1767,6 +1896,7 @@
             {
               "id": 268,
               "name": "Master of Deception",
+              "icon": "mask",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -1782,6 +1912,7 @@
             {
               "id": 269,
               "name": "Opportunity",
+              "icon": "target",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -1797,6 +1928,7 @@
             {
               "id": 270,
               "name": "Sleight of Hand",
+              "icon": "fist",
               "maxRank": 2,
               "row": 2,
               "column": 1,
@@ -1809,6 +1941,7 @@
             {
               "id": 271,
               "name": "Elusiveness",
+              "icon": "feather",
               "maxRank": 2,
               "row": 2,
               "column": 2,
@@ -1821,6 +1954,7 @@
             {
               "id": 272,
               "name": "Camouflage",
+              "icon": "leaf",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -1836,6 +1970,7 @@
             {
               "id": 273,
               "name": "Initiative",
+              "icon": "boot",
               "maxRank": 3,
               "row": 3,
               "column": 1,
@@ -1849,6 +1984,7 @@
             {
               "id": 274,
               "name": "Ghostly Strike",
+              "icon": "wraith",
               "maxRank": 1,
               "row": 3,
               "column": 2,
@@ -1860,6 +1996,7 @@
             {
               "id": 275,
               "name": "Improved Ambush",
+              "icon": "dagger",
               "maxRank": 3,
               "row": 3,
               "column": 3,
@@ -1873,6 +2010,7 @@
             {
               "id": 276,
               "name": "Setup",
+              "icon": "trap",
               "maxRank": 3,
               "row": 4,
               "column": 1,
@@ -1886,6 +2024,7 @@
             {
               "id": 277,
               "name": "Improved Sap",
+              "icon": "chain",
               "maxRank": 3,
               "row": 4,
               "column": 2,
@@ -1899,6 +2038,7 @@
             {
               "id": 278,
               "name": "Serrated Blades",
+              "icon": "blades",
               "maxRank": 3,
               "row": 4,
               "column": 3,
@@ -1912,6 +2052,7 @@
             {
               "id": 279,
               "name": "Heightened Senses",
+              "icon": "eye",
               "maxRank": 2,
               "row": 5,
               "column": 1,
@@ -1924,6 +2065,7 @@
             {
               "id": 280,
               "name": "Preparation",
+              "icon": "book",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -1935,6 +2077,7 @@
             {
               "id": 281,
               "name": "Dirty Deeds",
+              "icon": "mask",
               "maxRank": 2,
               "row": 5,
               "column": 3,
@@ -1947,6 +2090,7 @@
             {
               "id": 282,
               "name": "Hemorrhage",
+              "icon": "blood",
               "maxRank": 1,
               "row": 5,
               "column": 4,
@@ -1958,6 +2102,7 @@
             {
               "id": 283,
               "name": "Deadliness",
+              "icon": "skull",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -1973,6 +2118,7 @@
             {
               "id": 284,
               "name": "Premeditation",
+              "icon": "orb",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -1995,6 +2141,7 @@
             {
               "id": 381,
               "name": "Improved Heroic Strike",
+              "icon": "blades",
               "maxRank": 3,
               "row": 1,
               "column": 1,
@@ -2008,6 +2155,7 @@
             {
               "id": 382,
               "name": "Deflection",
+              "icon": "shield",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -2023,6 +2171,7 @@
             {
               "id": 383,
               "name": "Improved Rend",
+              "icon": "blood",
               "maxRank": 3,
               "row": 1,
               "column": 3,
@@ -2036,6 +2185,7 @@
             {
               "id": 384,
               "name": "Improved Charge",
+              "icon": "boot",
               "maxRank": 2,
               "row": 2,
               "column": 1,
@@ -2048,6 +2198,7 @@
             {
               "id": 385,
               "name": "Tactical Mastery",
+              "icon": "book",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -2063,6 +2214,7 @@
             {
               "id": 386,
               "name": "Improved Thunder Clap",
+              "icon": "lightning",
               "maxRank": 3,
               "row": 2,
               "column": 4,
@@ -2076,6 +2228,7 @@
             {
               "id": 387,
               "name": "Improved Overpower",
+              "icon": "fist",
               "maxRank": 2,
               "row": 3,
               "column": 1,
@@ -2088,6 +2241,7 @@
             {
               "id": 388,
               "name": "Anger Management",
+              "icon": "helmet",
               "maxRank": 1,
               "row": 3,
               "column": 2,
@@ -2099,6 +2253,7 @@
             {
               "id": 389,
               "name": "Deep Wounds",
+              "icon": "claw",
               "maxRank": 3,
               "row": 3,
               "column": 3,
@@ -2112,6 +2267,7 @@
             {
               "id": 390,
               "name": "Two-Handed Weapon Specialization",
+              "icon": "axe",
               "maxRank": 5,
               "row": 4,
               "column": 2,
@@ -2127,6 +2283,7 @@
             {
               "id": 391,
               "name": "Impale",
+              "icon": "dagger",
               "maxRank": 2,
               "row": 4,
               "column": 3,
@@ -2139,6 +2296,7 @@
             {
               "id": 392,
               "name": "Axe Specialization",
+              "icon": "axe",
               "maxRank": 5,
               "row": 5,
               "column": 1,
@@ -2154,6 +2312,7 @@
             {
               "id": 393,
               "name": "Sweeping Strikes",
+              "icon": "blades",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -2165,6 +2324,7 @@
             {
               "id": 394,
               "name": "Mace Specialization",
+              "icon": "hammer",
               "maxRank": 5,
               "row": 5,
               "column": 3,
@@ -2180,6 +2340,7 @@
             {
               "id": 395,
               "name": "Sword Specialization",
+              "icon": "blades",
               "maxRank": 5,
               "row": 5,
               "column": 4,
@@ -2195,6 +2356,7 @@
             {
               "id": 396,
               "name": "Polearm Specialization",
+              "icon": "bow",
               "maxRank": 5,
               "row": 6,
               "column": 1,
@@ -2210,6 +2372,7 @@
             {
               "id": 397,
               "name": "Improved Hamstring",
+              "icon": "chain",
               "maxRank": 3,
               "row": 6,
               "column": 3,
@@ -2223,6 +2386,7 @@
             {
               "id": 398,
               "name": "Mortal Strike",
+              "icon": "skull",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -2240,6 +2404,7 @@
             {
               "id": 399,
               "name": "Booming Voice",
+              "icon": "horn",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -2255,6 +2420,7 @@
             {
               "id": 400,
               "name": "Cruelty",
+              "icon": "dagger",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -2270,6 +2436,7 @@
             {
               "id": 401,
               "name": "Improved Demoralizing Shout",
+              "icon": "mask",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -2285,6 +2452,7 @@
             {
               "id": 402,
               "name": "Unbridled Wrath",
+              "icon": "fist",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -2300,6 +2468,7 @@
             {
               "id": 403,
               "name": "Improved Cleave",
+              "icon": "axe",
               "maxRank": 3,
               "row": 3,
               "column": 1,
@@ -2313,6 +2482,7 @@
             {
               "id": 404,
               "name": "Piercing Howl",
+              "icon": "paw",
               "maxRank": 1,
               "row": 3,
               "column": 2,
@@ -2324,6 +2494,7 @@
             {
               "id": 405,
               "name": "Blood Craze",
+              "icon": "blood",
               "maxRank": 3,
               "row": 3,
               "column": 3,
@@ -2337,6 +2508,7 @@
             {
               "id": 406,
               "name": "Improved Battle Shout",
+              "icon": "horn",
               "maxRank": 5,
               "row": 3,
               "column": 4,
@@ -2352,6 +2524,7 @@
             {
               "id": 407,
               "name": "Dual Wield Specialization",
+              "icon": "blades",
               "maxRank": 5,
               "row": 4,
               "column": 1,
@@ -2367,6 +2540,7 @@
             {
               "id": 408,
               "name": "Improved Execute",
+              "icon": "skull",
               "maxRank": 2,
               "row": 4,
               "column": 2,
@@ -2379,6 +2553,7 @@
             {
               "id": 409,
               "name": "Enrage",
+              "icon": "bear",
               "maxRank": 5,
               "row": 4,
               "column": 3,
@@ -2394,6 +2569,7 @@
             {
               "id": 410,
               "name": "Improved Slam",
+              "icon": "hammer",
               "maxRank": 5,
               "row": 5,
               "column": 1,
@@ -2409,6 +2585,7 @@
             {
               "id": 411,
               "name": "Death Wish",
+              "icon": "wraith",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -2420,6 +2597,7 @@
             {
               "id": 412,
               "name": "Improved Intercept",
+              "icon": "boot",
               "maxRank": 2,
               "row": 5,
               "column": 4,
@@ -2432,6 +2610,7 @@
             {
               "id": 413,
               "name": "Improved Berserker Rage",
+              "icon": "fist",
               "maxRank": 2,
               "row": 6,
               "column": 1,
@@ -2444,6 +2623,7 @@
             {
               "id": 414,
               "name": "Flurry",
+              "icon": "blades",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -2459,6 +2639,7 @@
             {
               "id": 415,
               "name": "Bloodthirst",
+              "icon": "blood",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -2476,6 +2657,7 @@
             {
               "id": 416,
               "name": "Shield Specialization",
+              "icon": "shield",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -2491,6 +2673,7 @@
             {
               "id": 417,
               "name": "Anticipation",
+              "icon": "eye",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -2506,6 +2689,7 @@
             {
               "id": 418,
               "name": "Improved Bloodrage",
+              "icon": "blood",
               "maxRank": 2,
               "row": 2,
               "column": 1,
@@ -2518,6 +2702,7 @@
             {
               "id": 419,
               "name": "Toughness",
+              "icon": "armor",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -2533,6 +2718,7 @@
             {
               "id": 420,
               "name": "Iron Will",
+              "icon": "helmet",
               "maxRank": 5,
               "row": 2,
               "column": 4,
@@ -2548,6 +2734,7 @@
             {
               "id": 421,
               "name": "Last Stand",
+              "icon": "heart",
               "maxRank": 1,
               "row": 3,
               "column": 1,
@@ -2559,6 +2746,7 @@
             {
               "id": 422,
               "name": "Improved Shield Block",
+              "icon": "shield",
               "maxRank": 3,
               "row": 3,
               "column": 2,
@@ -2572,6 +2760,7 @@
             {
               "id": 423,
               "name": "Improved Revenge",
+              "icon": "blades",
               "maxRank": 3,
               "row": 3,
               "column": 3,
@@ -2585,6 +2774,7 @@
             {
               "id": 424,
               "name": "Defiance",
+              "icon": "fist",
               "maxRank": 5,
               "row": 3,
               "column": 4,
@@ -2600,6 +2790,7 @@
             {
               "id": 425,
               "name": "Improved Sunder Armor",
+              "icon": "armor",
               "maxRank": 3,
               "row": 4,
               "column": 1,
@@ -2613,6 +2804,7 @@
             {
               "id": 426,
               "name": "Improved Disarm",
+              "icon": "chain",
               "maxRank": 3,
               "row": 4,
               "column": 2,
@@ -2626,6 +2818,7 @@
             {
               "id": 427,
               "name": "Improved Taunt",
+              "icon": "horn",
               "maxRank": 2,
               "row": 4,
               "column": 3,
@@ -2638,6 +2831,7 @@
             {
               "id": 428,
               "name": "Improved Shield Wall",
+              "icon": "shield",
               "maxRank": 2,
               "row": 5,
               "column": 1,
@@ -2650,6 +2844,7 @@
             {
               "id": 429,
               "name": "Concussion Blow",
+              "icon": "hammer",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -2661,6 +2856,7 @@
             {
               "id": 430,
               "name": "Improved Shield Bash",
+              "icon": "helmet",
               "maxRank": 2,
               "row": 5,
               "column": 3,
@@ -2673,6 +2869,7 @@
             {
               "id": 431,
               "name": "One-Handed Weapon Specialization",
+              "icon": "dagger",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -2688,6 +2885,7 @@
             {
               "id": 432,
               "name": "Shield Slam",
+              "icon": "shield",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -2710,6 +2908,7 @@
             {
               "id": 1,
               "name": "Improved Wrath",
+              "icon": "star",
               "maxRank": 5,
               "row": 1,
               "column": 1,
@@ -2725,6 +2924,7 @@
             {
               "id": 2,
               "name": "Nature's Grasp",
+              "icon": "roots",
               "maxRank": 1,
               "row": 1,
               "column": 2,
@@ -2736,6 +2936,7 @@
             {
               "id": 3,
               "name": "Improved Nature's Grasp",
+              "icon": "leaf",
               "maxRank": 4,
               "row": 1,
               "column": 3,
@@ -2750,6 +2951,7 @@
             {
               "id": 4,
               "name": "Improved Entangling Roots",
+              "icon": "roots",
               "maxRank": 3,
               "row": 2,
               "column": 1,
@@ -2763,6 +2965,7 @@
             {
               "id": 5,
               "name": "Improved Moonfire",
+              "icon": "moon",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -2778,6 +2981,7 @@
             {
               "id": 6,
               "name": "Natural Weapons",
+              "icon": "blades",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -2793,6 +2997,7 @@
             {
               "id": 7,
               "name": "Natural Shapeshifter",
+              "icon": "paw",
               "maxRank": 3,
               "row": 2,
               "column": 4,
@@ -2806,6 +3011,7 @@
             {
               "id": 8,
               "name": "Improved Thorns",
+              "icon": "claw",
               "maxRank": 3,
               "row": 3,
               "column": 1,
@@ -2819,6 +3025,7 @@
             {
               "id": 9,
               "name": "Omen of Clarity",
+              "icon": "orb",
               "maxRank": 1,
               "row": 3,
               "column": 3,
@@ -2830,6 +3037,7 @@
             {
               "id": 10,
               "name": "Nature's Reach",
+              "icon": "bow",
               "maxRank": 2,
               "row": 3,
               "column": 4,
@@ -2842,6 +3050,7 @@
             {
               "id": 11,
               "name": "Vengeance",
+              "icon": "fist",
               "maxRank": 5,
               "row": 4,
               "column": 2,
@@ -2857,6 +3066,7 @@
             {
               "id": 12,
               "name": "Improved Starfire",
+              "icon": "spark",
               "maxRank": 5,
               "row": 4,
               "column": 3,
@@ -2872,6 +3082,7 @@
             {
               "id": 13,
               "name": "Nature's Grace",
+              "icon": "wings",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -2883,6 +3094,7 @@
             {
               "id": 14,
               "name": "Moonglow",
+              "icon": "moon",
               "maxRank": 3,
               "row": 5,
               "column": 3,
@@ -2896,6 +3108,7 @@
             {
               "id": 15,
               "name": "Moonfury",
+              "icon": "star",
               "maxRank": 5,
               "row": 6,
               "column": 2,
@@ -2911,6 +3124,7 @@
             {
               "id": 16,
               "name": "Moonkin Form",
+              "icon": "feather",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -2928,6 +3142,7 @@
             {
               "id": 17,
               "name": "Ferocity",
+              "icon": "bear",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -2943,6 +3158,7 @@
             {
               "id": 18,
               "name": "Feral Aggression",
+              "icon": "claw",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -2958,6 +3174,7 @@
             {
               "id": 19,
               "name": "Feral Instinct",
+              "icon": "eye",
               "maxRank": 5,
               "row": 2,
               "column": 1,
@@ -2973,6 +3190,7 @@
             {
               "id": 20,
               "name": "Brutal Impact",
+              "icon": "fist",
               "maxRank": 2,
               "row": 2,
               "column": 2,
@@ -2985,6 +3203,7 @@
             {
               "id": 21,
               "name": "Thick Hide",
+              "icon": "armor",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -3000,6 +3219,7 @@
             {
               "id": 22,
               "name": "Feline Swiftness",
+              "icon": "boot",
               "maxRank": 2,
               "row": 3,
               "column": 1,
@@ -3012,6 +3232,7 @@
             {
               "id": 23,
               "name": "Feral Charge",
+              "icon": "paw",
               "maxRank": 1,
               "row": 3,
               "column": 2,
@@ -3023,6 +3244,7 @@
             {
               "id": 24,
               "name": "Sharpened Claws",
+              "icon": "claw",
               "maxRank": 3,
               "row": 3,
               "column": 3,
@@ -3036,6 +3258,7 @@
             {
               "id": 25,
               "name": "Improved Shred",
+              "icon": "dagger",
               "maxRank": 2,
               "row": 4,
               "column": 1,
@@ -3048,6 +3271,7 @@
             {
               "id": 26,
               "name": "Predatory Strikes",
+              "icon": "target",
               "maxRank": 3,
               "row": 4,
               "column": 2,
@@ -3061,6 +3285,7 @@
             {
               "id": 27,
               "name": "Blood Frenzy",
+              "icon": "blood",
               "maxRank": 2,
               "row": 4,
               "column": 3,
@@ -3073,6 +3298,7 @@
             {
               "id": 28,
               "name": "Primal Fury",
+              "icon": "bear",
               "maxRank": 2,
               "row": 4,
               "column": 4,
@@ -3085,6 +3311,7 @@
             {
               "id": 29,
               "name": "Savage Fury",
+              "icon": "blades",
               "maxRank": 2,
               "row": 5,
               "column": 1,
@@ -3097,6 +3324,7 @@
             {
               "id": 30,
               "name": "Faerie Fire (Feral)",
+              "icon": "spark",
               "maxRank": 1,
               "row": 5,
               "column": 3,
@@ -3108,6 +3336,7 @@
             {
               "id": 31,
               "name": "Heart of the Wild",
+              "icon": "heart",
               "maxRank": 5,
               "row": 6,
               "column": 2,
@@ -3123,6 +3352,7 @@
             {
               "id": 32,
               "name": "Leader of the Pack",
+              "icon": "paw",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -3140,6 +3370,7 @@
             {
               "id": 33,
               "name": "Improved Mark of the Wild",
+              "icon": "paw",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -3155,6 +3386,7 @@
             {
               "id": 34,
               "name": "Furor",
+              "icon": "fist",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -3170,6 +3402,7 @@
             {
               "id": 35,
               "name": "Improved Healing Touch",
+              "icon": "hands",
               "maxRank": 5,
               "row": 2,
               "column": 1,
@@ -3185,6 +3418,7 @@
             {
               "id": 36,
               "name": "Nature's Focus",
+              "icon": "eye",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -3200,6 +3434,7 @@
             {
               "id": 37,
               "name": "Improved Enrage",
+              "icon": "bear",
               "maxRank": 2,
               "row": 2,
               "column": 3,
@@ -3212,6 +3447,7 @@
             {
               "id": 38,
               "name": "Reflection",
+              "icon": "orb",
               "maxRank": 3,
               "row": 3,
               "column": 2,
@@ -3225,6 +3461,7 @@
             {
               "id": 39,
               "name": "Insect Swarm",
+              "icon": "leaf",
               "maxRank": 1,
               "row": 3,
               "column": 3,
@@ -3236,6 +3473,7 @@
             {
               "id": 40,
               "name": "Subtlety",
+              "icon": "mask",
               "maxRank": 5,
               "row": 3,
               "column": 4,
@@ -3251,6 +3489,7 @@
             {
               "id": 41,
               "name": "Tranquil Spirit",
+              "icon": "feather",
               "maxRank": 5,
               "row": 4,
               "column": 2,
@@ -3266,6 +3505,7 @@
             {
               "id": 42,
               "name": "Improved Rejuvenation",
+              "icon": "heart",
               "maxRank": 3,
               "row": 4,
               "column": 4,
@@ -3279,6 +3519,7 @@
             {
               "id": 43,
               "name": "Nature's Swiftness",
+              "icon": "boot",
               "maxRank": 1,
               "row": 5,
               "column": 1,
@@ -3290,6 +3531,7 @@
             {
               "id": 44,
               "name": "Gift of Nature",
+              "icon": "sun",
               "maxRank": 5,
               "row": 5,
               "column": 3,
@@ -3305,6 +3547,7 @@
             {
               "id": 45,
               "name": "Improved Tranquility",
+              "icon": "wave",
               "maxRank": 2,
               "row": 5,
               "column": 4,
@@ -3317,6 +3560,7 @@
             {
               "id": 46,
               "name": "Improved Regrowth",
+              "icon": "leaf",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -3332,6 +3576,7 @@
             {
               "id": 47,
               "name": "Swiftmend",
+              "icon": "hands",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -3354,6 +3599,7 @@
             {
               "id": 143,
               "name": "Divine Strength",
+              "icon": "fist",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -3369,6 +3615,7 @@
             {
               "id": 144,
               "name": "Divine Intellect",
+              "icon": "book",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -3384,6 +3631,7 @@
             {
               "id": 145,
               "name": "Spiritual Focus",
+              "icon": "eye",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -3399,6 +3647,7 @@
             {
               "id": 146,
               "name": "Improved Seal of Righteousness",
+              "icon": "star",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -3414,6 +3663,7 @@
             {
               "id": 147,
               "name": "Healing Light",
+              "icon": "hands",
               "maxRank": 3,
               "row": 3,
               "column": 1,
@@ -3427,6 +3677,7 @@
             {
               "id": 148,
               "name": "Consecration",
+              "icon": "sun",
               "maxRank": 1,
               "row": 3,
               "column": 2,
@@ -3438,6 +3689,7 @@
             {
               "id": 149,
               "name": "Improved Lay on Hands",
+              "icon": "heart",
               "maxRank": 2,
               "row": 3,
               "column": 3,
@@ -3450,6 +3702,7 @@
             {
               "id": 150,
               "name": "Unyielding Faith",
+              "icon": "shield",
               "maxRank": 2,
               "row": 3,
               "column": 4,
@@ -3462,6 +3715,7 @@
             {
               "id": 151,
               "name": "Illumination",
+              "icon": "spark",
               "maxRank": 5,
               "row": 4,
               "column": 2,
@@ -3477,6 +3731,7 @@
             {
               "id": 152,
               "name": "Improved Blessing of Wisdom",
+              "icon": "mana",
               "maxRank": 2,
               "row": 4,
               "column": 3,
@@ -3489,6 +3744,7 @@
             {
               "id": 153,
               "name": "Divine Favor",
+              "icon": "wings",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -3500,6 +3756,7 @@
             {
               "id": 154,
               "name": "Lasting Judgement",
+              "icon": "hammer",
               "maxRank": 3,
               "row": 5,
               "column": 3,
@@ -3513,6 +3770,7 @@
             {
               "id": 155,
               "name": "Holy Power",
+              "icon": "crown",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -3528,6 +3786,7 @@
             {
               "id": 156,
               "name": "Holy Shock",
+              "icon": "lightning",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -3545,6 +3804,7 @@
             {
               "id": 157,
               "name": "Improved Devotion Aura",
+              "icon": "sun",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -3560,6 +3820,7 @@
             {
               "id": 158,
               "name": "Redoubt",
+              "icon": "shield",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -3575,6 +3836,7 @@
             {
               "id": 159,
               "name": "Precision",
+              "icon": "target",
               "maxRank": 3,
               "row": 2,
               "column": 1,
@@ -3588,6 +3850,7 @@
             {
               "id": 160,
               "name": "Guardian's Favor",
+              "icon": "wings",
               "maxRank": 2,
               "row": 2,
               "column": 2,
@@ -3600,6 +3863,7 @@
             {
               "id": 161,
               "name": "Toughness",
+              "icon": "armor",
               "maxRank": 5,
               "row": 2,
               "column": 4,
@@ -3615,6 +3879,7 @@
             {
               "id": 162,
               "name": "Blessing of Kings",
+              "icon": "crown",
               "maxRank": 1,
               "row": 3,
               "column": 1,
@@ -3626,6 +3891,7 @@
             {
               "id": 163,
               "name": "Improved Righteous Fury",
+              "icon": "fist",
               "maxRank": 3,
               "row": 3,
               "column": 2,
@@ -3639,6 +3905,7 @@
             {
               "id": 164,
               "name": "Shield Specialization",
+              "icon": "shield",
               "maxRank": 3,
               "row": 3,
               "column": 3,
@@ -3652,6 +3919,7 @@
             {
               "id": 165,
               "name": "Anticipation",
+              "icon": "eye",
               "maxRank": 5,
               "row": 3,
               "column": 4,
@@ -3667,6 +3935,7 @@
             {
               "id": 166,
               "name": "Improved Hammer of Justice",
+              "icon": "hammer",
               "maxRank": 3,
               "row": 4,
               "column": 2,
@@ -3680,6 +3949,7 @@
             {
               "id": 167,
               "name": "Improved Concentration Aura",
+              "icon": "book",
               "maxRank": 3,
               "row": 4,
               "column": 3,
@@ -3693,6 +3963,7 @@
             {
               "id": 168,
               "name": "Blessing of Sanctuary",
+              "icon": "portal",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -3704,6 +3975,7 @@
             {
               "id": 169,
               "name": "Reckoning",
+              "icon": "blades",
               "maxRank": 5,
               "row": 5,
               "column": 3,
@@ -3719,6 +3991,7 @@
             {
               "id": 170,
               "name": "One-Handed Weapon Specialization",
+              "icon": "dagger",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -3734,6 +4007,7 @@
             {
               "id": 171,
               "name": "Holy Shield",
+              "icon": "sun",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -3751,6 +4025,7 @@
             {
               "id": 172,
               "name": "Improved Blessing of Might",
+              "icon": "fist",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -3766,6 +4041,7 @@
             {
               "id": 173,
               "name": "Benediction",
+              "icon": "book",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -3781,6 +4057,7 @@
             {
               "id": 174,
               "name": "Improved Judgement",
+              "icon": "hammer",
               "maxRank": 2,
               "row": 2,
               "column": 1,
@@ -3793,6 +4070,7 @@
             {
               "id": 175,
               "name": "Improved Seal of the Crusader",
+              "icon": "star",
               "maxRank": 3,
               "row": 2,
               "column": 2,
@@ -3806,6 +4084,7 @@
             {
               "id": 176,
               "name": "Deflection",
+              "icon": "shield",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -3821,6 +4100,7 @@
             {
               "id": 177,
               "name": "Vindication",
+              "icon": "dagger",
               "maxRank": 3,
               "row": 3,
               "column": 1,
@@ -3834,6 +4114,7 @@
             {
               "id": 178,
               "name": "Conviction",
+              "icon": "eye",
               "maxRank": 5,
               "row": 3,
               "column": 2,
@@ -3849,6 +4130,7 @@
             {
               "id": 179,
               "name": "Seal of Command",
+              "icon": "crown",
               "maxRank": 1,
               "row": 3,
               "column": 3,
@@ -3860,6 +4142,7 @@
             {
               "id": 180,
               "name": "Pursuit of Justice",
+              "icon": "boot",
               "maxRank": 2,
               "row": 3,
               "column": 4,
@@ -3872,6 +4155,7 @@
             {
               "id": 181,
               "name": "Eye for an Eye",
+              "icon": "target",
               "maxRank": 2,
               "row": 4,
               "column": 1,
@@ -3884,6 +4168,7 @@
             {
               "id": 182,
               "name": "Improved Retribution Aura",
+              "icon": "sun",
               "maxRank": 2,
               "row": 4,
               "column": 3,
@@ -3896,6 +4181,7 @@
             {
               "id": 183,
               "name": "Two-Handed Weapon Specialization",
+              "icon": "axe",
               "maxRank": 3,
               "row": 5,
               "column": 1,
@@ -3909,6 +4195,7 @@
             {
               "id": 184,
               "name": "Sanctity Aura",
+              "icon": "wings",
               "maxRank": 1,
               "row": 5,
               "column": 3,
@@ -3920,6 +4207,7 @@
             {
               "id": 185,
               "name": "Vengeance",
+              "icon": "blades",
               "maxRank": 5,
               "row": 6,
               "column": 2,
@@ -3935,6 +4223,7 @@
             {
               "id": 186,
               "name": "Repentance",
+              "icon": "chain",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -3957,6 +4246,7 @@
             {
               "id": 48,
               "name": "Improved Aspect of the Hawk",
+              "icon": "eagle",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -3972,6 +4262,7 @@
             {
               "id": 49,
               "name": "Endurance Training",
+              "icon": "book",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -3987,6 +4278,7 @@
             {
               "id": 50,
               "name": "Improved Eyes of the Beast",
+              "icon": "eye",
               "maxRank": 2,
               "row": 2,
               "column": 1,
@@ -3999,6 +4291,7 @@
             {
               "id": 51,
               "name": "Improved Aspect of the Monkey",
+              "icon": "paw",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -4014,6 +4307,7 @@
             {
               "id": 52,
               "name": "Thick Hide",
+              "icon": "armor",
               "maxRank": 3,
               "row": 2,
               "column": 3,
@@ -4027,6 +4321,7 @@
             {
               "id": 53,
               "name": "Improved Revive Pet",
+              "icon": "wings",
               "maxRank": 2,
               "row": 2,
               "column": 4,
@@ -4039,6 +4334,7 @@
             {
               "id": 54,
               "name": "Pathfinding",
+              "icon": "boot",
               "maxRank": 2,
               "row": 3,
               "column": 1,
@@ -4051,6 +4347,7 @@
             {
               "id": 55,
               "name": "Bestial Swiftness",
+              "icon": "feather",
               "maxRank": 1,
               "row": 3,
               "column": 2,
@@ -4062,6 +4359,7 @@
             {
               "id": 56,
               "name": "Unleashed Fury",
+              "icon": "fist",
               "maxRank": 5,
               "row": 3,
               "column": 3,
@@ -4077,6 +4375,7 @@
             {
               "id": 57,
               "name": "Improved Mend Pet",
+              "icon": "hands",
               "maxRank": 2,
               "row": 4,
               "column": 2,
@@ -4089,6 +4388,7 @@
             {
               "id": 58,
               "name": "Ferocity",
+              "icon": "bear",
               "maxRank": 5,
               "row": 4,
               "column": 3,
@@ -4104,6 +4404,7 @@
             {
               "id": 59,
               "name": "Spirit Bond",
+              "icon": "heart",
               "maxRank": 2,
               "row": 5,
               "column": 1,
@@ -4116,6 +4417,7 @@
             {
               "id": 60,
               "name": "Intimidation",
+              "icon": "horn",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -4127,6 +4429,7 @@
             {
               "id": 61,
               "name": "Bestial Discipline",
+              "icon": "chain",
               "maxRank": 2,
               "row": 5,
               "column": 4,
@@ -4139,6 +4442,7 @@
             {
               "id": 62,
               "name": "Frenzy",
+              "icon": "claw",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -4154,6 +4458,7 @@
             {
               "id": 63,
               "name": "Bestial Wrath",
+              "icon": "paw",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -4171,6 +4476,7 @@
             {
               "id": 64,
               "name": "Improved Concussive Shot",
+              "icon": "bow",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -4186,6 +4492,7 @@
             {
               "id": 65,
               "name": "Efficiency",
+              "icon": "mana",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -4201,6 +4508,7 @@
             {
               "id": 66,
               "name": "Improved Hunter's Mark",
+              "icon": "target",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -4216,6 +4524,7 @@
             {
               "id": 67,
               "name": "Lethal Shots",
+              "icon": "quiver",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -4231,6 +4540,7 @@
             {
               "id": 68,
               "name": "Aimed Shot",
+              "icon": "bow",
               "maxRank": 1,
               "row": 3,
               "column": 1,
@@ -4242,6 +4552,7 @@
             {
               "id": 69,
               "name": "Improved Arcane Shot",
+              "icon": "star",
               "maxRank": 5,
               "row": 3,
               "column": 2,
@@ -4257,6 +4568,7 @@
             {
               "id": 70,
               "name": "Hawk Eye",
+              "icon": "eagle",
               "maxRank": 3,
               "row": 3,
               "column": 4,
@@ -4270,6 +4582,7 @@
             {
               "id": 71,
               "name": "Improved Serpent Sting",
+              "icon": "serpent",
               "maxRank": 5,
               "row": 4,
               "column": 2,
@@ -4285,6 +4598,7 @@
             {
               "id": 72,
               "name": "Mortal Shots",
+              "icon": "skull",
               "maxRank": 5,
               "row": 4,
               "column": 3,
@@ -4300,6 +4614,7 @@
             {
               "id": 73,
               "name": "Scatter Shot",
+              "icon": "spark",
               "maxRank": 1,
               "row": 5,
               "column": 1,
@@ -4311,6 +4626,7 @@
             {
               "id": 74,
               "name": "Barrage",
+              "icon": "quiver",
               "maxRank": 3,
               "row": 5,
               "column": 2,
@@ -4324,6 +4640,7 @@
             {
               "id": 75,
               "name": "Improved Scorpid Sting",
+              "icon": "vial",
               "maxRank": 3,
               "row": 5,
               "column": 3,
@@ -4337,6 +4654,7 @@
             {
               "id": 76,
               "name": "Ranged Weapon Specialization",
+              "icon": "dagger",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -4352,6 +4670,7 @@
             {
               "id": 77,
               "name": "Trueshot Aura",
+              "icon": "sun",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -4369,6 +4688,7 @@
             {
               "id": 78,
               "name": "Monster Slaying",
+              "icon": "skull",
               "maxRank": 3,
               "row": 1,
               "column": 1,
@@ -4382,6 +4702,7 @@
             {
               "id": 79,
               "name": "Humanoid Slaying",
+              "icon": "helmet",
               "maxRank": 3,
               "row": 1,
               "column": 2,
@@ -4395,6 +4716,7 @@
             {
               "id": 80,
               "name": "Deflection",
+              "icon": "shield",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -4410,6 +4732,7 @@
             {
               "id": 81,
               "name": "Entrapment",
+              "icon": "trap",
               "maxRank": 5,
               "row": 2,
               "column": 1,
@@ -4425,6 +4748,7 @@
             {
               "id": 82,
               "name": "Savage Strikes",
+              "icon": "blades",
               "maxRank": 2,
               "row": 2,
               "column": 2,
@@ -4437,6 +4761,7 @@
             {
               "id": 83,
               "name": "Improved Wing Clip",
+              "icon": "feather",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -4452,6 +4777,7 @@
             {
               "id": 84,
               "name": "Clever Traps",
+              "icon": "chain",
               "maxRank": 2,
               "row": 3,
               "column": 1,
@@ -4464,6 +4790,7 @@
             {
               "id": 85,
               "name": "Survivalist",
+              "icon": "heart",
               "maxRank": 5,
               "row": 3,
               "column": 2,
@@ -4479,6 +4806,7 @@
             {
               "id": 86,
               "name": "Deterrence",
+              "icon": "axe",
               "maxRank": 1,
               "row": 3,
               "column": 3,
@@ -4490,6 +4818,7 @@
             {
               "id": 87,
               "name": "Trap Mastery",
+              "icon": "book",
               "maxRank": 2,
               "row": 4,
               "column": 1,
@@ -4502,6 +4831,7 @@
             {
               "id": 88,
               "name": "Surefooted",
+              "icon": "boot",
               "maxRank": 3,
               "row": 4,
               "column": 2,
@@ -4515,6 +4845,7 @@
             {
               "id": 89,
               "name": "Improved Feign Death",
+              "icon": "wraith",
               "maxRank": 2,
               "row": 4,
               "column": 4,
@@ -4527,6 +4858,7 @@
             {
               "id": 90,
               "name": "Killer Instinct",
+              "icon": "eye",
               "maxRank": 3,
               "row": 5,
               "column": 2,
@@ -4540,6 +4872,7 @@
             {
               "id": 91,
               "name": "Counterattack",
+              "icon": "dagger",
               "maxRank": 1,
               "row": 5,
               "column": 3,
@@ -4551,6 +4884,7 @@
             {
               "id": 92,
               "name": "Lightning Reflexes",
+              "icon": "lightning",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -4566,6 +4900,7 @@
             {
               "id": 93,
               "name": "Wyvern Sting",
+              "icon": "serpent",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -4588,6 +4923,7 @@
             {
               "id": 187,
               "name": "Unbreakable Will",
+              "icon": "fist",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -4603,6 +4939,7 @@
             {
               "id": 188,
               "name": "Wand Specialization",
+              "icon": "wand",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -4618,6 +4955,7 @@
             {
               "id": 189,
               "name": "Silent Resolve",
+              "icon": "mask",
               "maxRank": 5,
               "row": 2,
               "column": 1,
@@ -4633,6 +4971,7 @@
             {
               "id": 190,
               "name": "Improved Power Word: Fortitude",
+              "icon": "heart",
               "maxRank": 2,
               "row": 2,
               "column": 2,
@@ -4645,6 +4984,7 @@
             {
               "id": 191,
               "name": "Improved Power Word: Shield",
+              "icon": "shield",
               "maxRank": 3,
               "row": 2,
               "column": 3,
@@ -4658,6 +4998,7 @@
             {
               "id": 192,
               "name": "Martyrdom",
+              "icon": "wings",
               "maxRank": 2,
               "row": 2,
               "column": 4,
@@ -4670,6 +5011,7 @@
             {
               "id": 193,
               "name": "Inner Focus",
+              "icon": "eye",
               "maxRank": 1,
               "row": 3,
               "column": 2,
@@ -4681,6 +5023,7 @@
             {
               "id": 194,
               "name": "Meditation",
+              "icon": "orb",
               "maxRank": 3,
               "row": 3,
               "column": 3,
@@ -4694,6 +5037,7 @@
             {
               "id": 195,
               "name": "Improved Inner Fire",
+              "icon": "flame",
               "maxRank": 3,
               "row": 4,
               "column": 1,
@@ -4707,6 +5051,7 @@
             {
               "id": 196,
               "name": "Mental Agility",
+              "icon": "feather",
               "maxRank": 5,
               "row": 4,
               "column": 2,
@@ -4722,6 +5067,7 @@
             {
               "id": 197,
               "name": "Improved Mana Burn",
+              "icon": "mana",
               "maxRank": 2,
               "row": 4,
               "column": 4,
@@ -4734,6 +5080,7 @@
             {
               "id": 198,
               "name": "Mental Strength",
+              "icon": "helmet",
               "maxRank": 5,
               "row": 5,
               "column": 2,
@@ -4749,6 +5096,7 @@
             {
               "id": 199,
               "name": "Divine Spirit",
+              "icon": "sun",
               "maxRank": 1,
               "row": 5,
               "column": 3,
@@ -4760,6 +5108,7 @@
             {
               "id": 200,
               "name": "Force of Will",
+              "icon": "book",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -4775,6 +5124,7 @@
             {
               "id": 201,
               "name": "Power Infusion",
+              "icon": "spark",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -4792,6 +5142,7 @@
             {
               "id": 202,
               "name": "Healing Focus",
+              "icon": "hands",
               "maxRank": 2,
               "row": 1,
               "column": 1,
@@ -4804,6 +5155,7 @@
             {
               "id": 203,
               "name": "Improved Renew",
+              "icon": "leaf",
               "maxRank": 3,
               "row": 1,
               "column": 2,
@@ -4817,6 +5169,7 @@
             {
               "id": 204,
               "name": "Holy Specialization",
+              "icon": "sun",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -4832,6 +5185,7 @@
             {
               "id": 205,
               "name": "Spell Warding",
+              "icon": "shield",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -4847,6 +5201,7 @@
             {
               "id": 206,
               "name": "Divine Fury",
+              "icon": "fist",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -4862,6 +5217,7 @@
             {
               "id": 207,
               "name": "Holy Nova",
+              "icon": "spark",
               "maxRank": 1,
               "row": 3,
               "column": 1,
@@ -4873,6 +5229,7 @@
             {
               "id": 208,
               "name": "Blessed Recovery",
+              "icon": "heart",
               "maxRank": 3,
               "row": 3,
               "column": 2,
@@ -4886,6 +5243,7 @@
             {
               "id": 209,
               "name": "Inspiration",
+              "icon": "feather",
               "maxRank": 3,
               "row": 3,
               "column": 4,
@@ -4899,6 +5257,7 @@
             {
               "id": 210,
               "name": "Holy Reach",
+              "icon": "bow",
               "maxRank": 2,
               "row": 4,
               "column": 1,
@@ -4911,6 +5270,7 @@
             {
               "id": 211,
               "name": "Improved Healing",
+              "icon": "hands",
               "maxRank": 3,
               "row": 4,
               "column": 2,
@@ -4924,6 +5284,7 @@
             {
               "id": 212,
               "name": "Searing Light",
+              "icon": "flame",
               "maxRank": 2,
               "row": 4,
               "column": 3,
@@ -4936,6 +5297,7 @@
             {
               "id": 213,
               "name": "Improved Prayer of Healing",
+              "icon": "book",
               "maxRank": 2,
               "row": 5,
               "column": 1,
@@ -4948,6 +5310,7 @@
             {
               "id": 214,
               "name": "Spirit of Redemption",
+              "icon": "wings",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -4959,6 +5322,7 @@
             {
               "id": 215,
               "name": "Spiritual Guidance",
+              "icon": "star",
               "maxRank": 5,
               "row": 5,
               "column": 3,
@@ -4974,6 +5338,7 @@
             {
               "id": 216,
               "name": "Spiritual Healing",
+              "icon": "heart",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -4989,6 +5354,7 @@
             {
               "id": 217,
               "name": "Lightwell",
+              "icon": "wave",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -5006,6 +5372,7 @@
             {
               "id": 218,
               "name": "Spirit Tap",
+              "icon": "mana",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -5021,6 +5388,7 @@
             {
               "id": 219,
               "name": "Blackout",
+              "icon": "eye",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -5036,6 +5404,7 @@
             {
               "id": 220,
               "name": "Shadow Affinity",
+              "icon": "moon",
               "maxRank": 3,
               "row": 2,
               "column": 1,
@@ -5049,6 +5418,7 @@
             {
               "id": 221,
               "name": "Improved Shadow Word: Pain",
+              "icon": "blood",
               "maxRank": 2,
               "row": 2,
               "column": 2,
@@ -5061,6 +5431,7 @@
             {
               "id": 222,
               "name": "Shadow Focus",
+              "icon": "target",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -5076,6 +5447,7 @@
             {
               "id": 223,
               "name": "Improved Psychic Scream",
+              "icon": "horn",
               "maxRank": 2,
               "row": 3,
               "column": 1,
@@ -5088,6 +5460,7 @@
             {
               "id": 224,
               "name": "Improved Mind Blast",
+              "icon": "spark",
               "maxRank": 5,
               "row": 3,
               "column": 2,
@@ -5103,6 +5476,7 @@
             {
               "id": 225,
               "name": "Mind Flay",
+              "icon": "lightning",
               "maxRank": 1,
               "row": 3,
               "column": 3,
@@ -5114,6 +5488,7 @@
             {
               "id": 226,
               "name": "Improved Fade",
+              "icon": "mask",
               "maxRank": 2,
               "row": 4,
               "column": 2,
@@ -5126,6 +5501,7 @@
             {
               "id": 227,
               "name": "Shadow Reach",
+              "icon": "bow",
               "maxRank": 3,
               "row": 4,
               "column": 3,
@@ -5139,6 +5515,7 @@
             {
               "id": 228,
               "name": "Shadow Weaving",
+              "icon": "chain",
               "maxRank": 5,
               "row": 4,
               "column": 4,
@@ -5154,6 +5531,7 @@
             {
               "id": 229,
               "name": "Silence",
+              "icon": "feather",
               "maxRank": 1,
               "row": 5,
               "column": 1,
@@ -5165,6 +5543,7 @@
             {
               "id": 230,
               "name": "Vampiric Embrace",
+              "icon": "skull",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -5176,6 +5555,7 @@
             {
               "id": 231,
               "name": "Improved Vampiric Embrace",
+              "icon": "heart",
               "maxRank": 2,
               "row": 5,
               "column": 3,
@@ -5188,6 +5568,7 @@
             {
               "id": 232,
               "name": "Darkness",
+              "icon": "wraith",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -5203,6 +5584,7 @@
             {
               "id": 233,
               "name": "Shadowform",
+              "icon": "portal",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -5225,6 +5607,7 @@
             {
               "id": 331,
               "name": "Suppression",
+              "icon": "chain",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -5240,6 +5623,7 @@
             {
               "id": 332,
               "name": "Improved Corruption",
+              "icon": "skull",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -5255,6 +5639,7 @@
             {
               "id": 333,
               "name": "Improved Curse of Weakness",
+              "icon": "wraith",
               "maxRank": 3,
               "row": 2,
               "column": 1,
@@ -5268,6 +5653,7 @@
             {
               "id": 334,
               "name": "Improved Drain Soul",
+              "icon": "moon",
               "maxRank": 2,
               "row": 2,
               "column": 2,
@@ -5280,6 +5666,7 @@
             {
               "id": 335,
               "name": "Improved Life Tap",
+              "icon": "blood",
               "maxRank": 2,
               "row": 2,
               "column": 3,
@@ -5292,6 +5679,7 @@
             {
               "id": 336,
               "name": "Improved Drain Life",
+              "icon": "heart",
               "maxRank": 5,
               "row": 2,
               "column": 4,
@@ -5307,6 +5695,7 @@
             {
               "id": 337,
               "name": "Improved Curse of Agony",
+              "icon": "dagger",
               "maxRank": 3,
               "row": 3,
               "column": 1,
@@ -5320,6 +5709,7 @@
             {
               "id": 338,
               "name": "Fel Concentration",
+              "icon": "orb",
               "maxRank": 5,
               "row": 3,
               "column": 2,
@@ -5335,6 +5725,7 @@
             {
               "id": 339,
               "name": "Amplify Curse",
+              "icon": "star",
               "maxRank": 1,
               "row": 3,
               "column": 3,
@@ -5346,6 +5737,7 @@
             {
               "id": 340,
               "name": "Grim Reach",
+              "icon": "bow",
               "maxRank": 2,
               "row": 4,
               "column": 1,
@@ -5358,6 +5750,7 @@
             {
               "id": 341,
               "name": "Nightfall",
+              "icon": "moon",
               "maxRank": 2,
               "row": 4,
               "column": 2,
@@ -5370,6 +5763,7 @@
             {
               "id": 342,
               "name": "Improved Drain Mana",
+              "icon": "mana",
               "maxRank": 2,
               "row": 4,
               "column": 4,
@@ -5382,6 +5776,7 @@
             {
               "id": 343,
               "name": "Siphon Life",
+              "icon": "heart",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -5393,6 +5788,7 @@
             {
               "id": 344,
               "name": "Curse of Exhaustion",
+              "icon": "boot",
               "maxRank": 1,
               "row": 5,
               "column": 3,
@@ -5404,6 +5800,7 @@
             {
               "id": 345,
               "name": "Improved Curse of Exhaustion",
+              "icon": "chain",
               "maxRank": 4,
               "row": 5,
               "column": 4,
@@ -5418,6 +5815,7 @@
             {
               "id": 346,
               "name": "Shadow Mastery",
+              "icon": "wraith",
               "maxRank": 5,
               "row": 6,
               "column": 2,
@@ -5433,6 +5831,7 @@
             {
               "id": 347,
               "name": "Dark Pact",
+              "icon": "book",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -5450,6 +5849,7 @@
             {
               "id": 348,
               "name": "Improved Healthstone",
+              "icon": "heart",
               "maxRank": 2,
               "row": 1,
               "column": 1,
@@ -5462,6 +5862,7 @@
             {
               "id": 349,
               "name": "Improved Imp",
+              "icon": "imp",
               "maxRank": 3,
               "row": 1,
               "column": 2,
@@ -5475,6 +5876,7 @@
             {
               "id": 350,
               "name": "Demonic Embrace",
+              "icon": "wraith",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -5490,6 +5892,7 @@
             {
               "id": 351,
               "name": "Improved Health Funnel",
+              "icon": "hands",
               "maxRank": 2,
               "row": 2,
               "column": 1,
@@ -5502,6 +5905,7 @@
             {
               "id": 352,
               "name": "Improved Voidwalker",
+              "icon": "portal",
               "maxRank": 3,
               "row": 2,
               "column": 2,
@@ -5515,6 +5919,7 @@
             {
               "id": 353,
               "name": "Fel Intellect",
+              "icon": "book",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -5530,6 +5935,7 @@
             {
               "id": 354,
               "name": "Improved Sayaad",
+              "icon": "mask",
               "maxRank": 3,
               "row": 3,
               "column": 1,
@@ -5543,6 +5949,7 @@
             {
               "id": 355,
               "name": "Fel Domination",
+              "icon": "crown",
               "maxRank": 1,
               "row": 3,
               "column": 2,
@@ -5554,6 +5961,7 @@
             {
               "id": 356,
               "name": "Fel Stamina",
+              "icon": "armor",
               "maxRank": 5,
               "row": 3,
               "column": 3,
@@ -5569,6 +5977,7 @@
             {
               "id": 357,
               "name": "Master Summoner",
+              "icon": "horn",
               "maxRank": 2,
               "row": 4,
               "column": 2,
@@ -5581,6 +5990,7 @@
             {
               "id": 358,
               "name": "Unholy Power",
+              "icon": "flame",
               "maxRank": 5,
               "row": 4,
               "column": 3,
@@ -5596,6 +6006,7 @@
             {
               "id": 359,
               "name": "Improved Subjugate Demon",
+              "icon": "chain",
               "maxRank": 5,
               "row": 5,
               "column": 1,
@@ -5611,6 +6022,7 @@
             {
               "id": 360,
               "name": "Demonic Sacrifice",
+              "icon": "skull",
               "maxRank": 1,
               "row": 5,
               "column": 2,
@@ -5622,6 +6034,7 @@
             {
               "id": 361,
               "name": "Improved Firestone",
+              "icon": "meteor",
               "maxRank": 2,
               "row": 5,
               "column": 4,
@@ -5634,6 +6047,7 @@
             {
               "id": 362,
               "name": "Master Demonologist",
+              "icon": "imp",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -5649,6 +6063,7 @@
             {
               "id": 363,
               "name": "Soul Link",
+              "icon": "blood",
               "maxRank": 1,
               "row": 7,
               "column": 2,
@@ -5660,6 +6075,7 @@
             {
               "id": 364,
               "name": "Improved Spellstone",
+              "icon": "orb",
               "maxRank": 2,
               "row": 7,
               "column": 3,
@@ -5678,6 +6094,7 @@
             {
               "id": 365,
               "name": "Improved Shadow Bolt",
+              "icon": "moon",
               "maxRank": 5,
               "row": 1,
               "column": 2,
@@ -5693,6 +6110,7 @@
             {
               "id": 366,
               "name": "Cataclysm",
+              "icon": "meteor",
               "maxRank": 5,
               "row": 1,
               "column": 3,
@@ -5708,6 +6126,7 @@
             {
               "id": 367,
               "name": "Bane",
+              "icon": "skull",
               "maxRank": 5,
               "row": 2,
               "column": 2,
@@ -5723,6 +6142,7 @@
             {
               "id": 368,
               "name": "Aftermath",
+              "icon": "portal",
               "maxRank": 5,
               "row": 2,
               "column": 3,
@@ -5738,6 +6158,7 @@
             {
               "id": 369,
               "name": "Improved Firebolt",
+              "icon": "flame",
               "maxRank": 2,
               "row": 3,
               "column": 1,
@@ -5750,6 +6171,7 @@
             {
               "id": 370,
               "name": "Improved Lash of Pain",
+              "icon": "claw",
               "maxRank": 2,
               "row": 3,
               "column": 2,
@@ -5762,6 +6184,7 @@
             {
               "id": 371,
               "name": "Devastation",
+              "icon": "axe",
               "maxRank": 5,
               "row": 3,
               "column": 3,
@@ -5777,6 +6200,7 @@
             {
               "id": 372,
               "name": "Shadowburn",
+              "icon": "spark",
               "maxRank": 1,
               "row": 3,
               "column": 4,
@@ -5788,6 +6212,7 @@
             {
               "id": 373,
               "name": "Intensity",
+              "icon": "eye",
               "maxRank": 2,
               "row": 4,
               "column": 1,
@@ -5800,6 +6225,7 @@
             {
               "id": 374,
               "name": "Destructive Reach",
+              "icon": "bow",
               "maxRank": 2,
               "row": 4,
               "column": 2,
@@ -5812,6 +6238,7 @@
             {
               "id": 375,
               "name": "Improved Searing Pain",
+              "icon": "blood",
               "maxRank": 5,
               "row": 4,
               "column": 4,
@@ -5827,6 +6254,7 @@
             {
               "id": 376,
               "name": "Pyroclasm",
+              "icon": "meteor",
               "maxRank": 2,
               "row": 5,
               "column": 1,
@@ -5839,6 +6267,7 @@
             {
               "id": 377,
               "name": "Improved Immolate",
+              "icon": "wraith",
               "maxRank": 5,
               "row": 5,
               "column": 2,
@@ -5854,6 +6283,7 @@
             {
               "id": 378,
               "name": "Ruin",
+              "icon": "hammer",
               "maxRank": 1,
               "row": 5,
               "column": 3,
@@ -5865,6 +6295,7 @@
             {
               "id": 379,
               "name": "Emberstorm",
+              "icon": "flame",
               "maxRank": 5,
               "row": 6,
               "column": 3,
@@ -5880,6 +6311,7 @@
             {
               "id": 380,
               "name": "Conflagrate",
+              "icon": "sun",
               "maxRank": 1,
               "row": 7,
               "column": 2,

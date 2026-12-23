@@ -1,5 +1,5 @@
-# Talent ikonları
+# Talent simgeleri
 
-Bu klasördeki `talent-icons.svg`, WoW Classic Hub için özgün olarak çizilmiş 28 sade SVG simgesi içerir. Tasarım, OpenAI Codex'in AI destekli kod yardımıyla bu proje için üretildi. Game-icons.net, Blizzard veya başka bir üçüncü taraf kaynağından ikon kopyalanmadı; dolayısıyla üçüncü taraf lisansı ya da eser sahibi atfı gerekmiyor.
+`runes.webp`, bu proje için OpenAI görsel üretimiyle hazırlanmış 50 tematik çizim içerir. Her Talent için `data/talent-trees.json` dosyasındaki `icon` alanı ilgili çizimi seçer. Benzer yetenekler aynı simgeyi kullanabilir. Oyundaki özgün ikonlar kullanılmadı.
 
-İkonlar proje arayüzü içinde kullanılmak üzere oluşturulmuştur; yetenek anlamlarını temsil eden stilize sembollerdir, oyun içi ikonların kopyası değildir.
+`talent-icons.svg` önceki sürümün Codex yardımıyla çizilmiş simge arşividir.

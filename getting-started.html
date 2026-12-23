@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="World of Warcraft Classic Era'ya başlamak için adım adım Türkçe rehber.">
-    <title>Classic Era'ya Başlangıç | WoW Classic Hub</title>
+    <title>İlk yolculuğun | WoW Classic Hub</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
   </head>
@@ -34,14 +34,18 @@
       <div class="page-shell">
         <section class="page-hero guide-hero" aria-labelledby="page-title">
           <div class="hero-copy">
-            <h1 class="page-title" id="page-title">Classic Era'ya Başlangıç</h1>
-            <p class="guide-lede">Oyunu kurmaktan ilk karakterini oluşturmaya kadar başlangıç adımlarını takip et.</p>
+            <p class="eyebrow">Başlangıç rehberi · 7 adım</p>
+            <h1 class="page-title" id="page-title">İlk yolculuğun</h1>
+            <p class="guide-lede">Hangi sürümü kuracaksın, hangi sunucuyu seçeceksin? İlk göreve kadar adım adım ilerle.</p>
+            <a class="button-link" href="#classic-era">İlk adıma geç ↓</a>
           </div>
         </section>
         <div class="guide-layout">
           <aside class="guide-aside">
             <nav class="guide-nav" aria-label="Başlangıç rehberi bölümleri">
-              <p class="guide-nav-title">Bu rehberde</p>
+              <p class="guide-nav-title">Bu rehberde <span id="step-count">1 / 7</span></p>
+              <div class="reading-track" aria-hidden="true"></div>
+              <select id="step-jump" aria-label="Bir rehber adımına git" hidden></select>
               <ol>
                 <li><a href="#classic-era"><span aria-hidden="true">01</span><span>Classic Era nedir?</span></a></li>
                 <li><a href="#download-battlenet"><span aria-hidden="true">02</span><span>Battle.net'i indir</span></a></li>
@@ -59,7 +63,7 @@
               <div class="guide-step-number" aria-hidden="true">01</div>
               <div class="guide-step-body">
                 <h2 id="classic-era-title">Classic Era nedir?</h2>
-                <p>World of Warcraft'ın klasik Azeroth deneyimine odaklanan oyun sürümüdür. Bu rehber yalnızca Classic Era'yı kapsar; Retail, Hardcore, Forever ve diğer Classic sürümleri bu rehberin kapsamında değildir.</p>
+                <p>Classic Era, World of Warcraft’ın ilk dönemindeki Azeroth’u keşfettiğin sürüm. Bu rehberde 1. seviyeden başlayıp 60’a kadar ilerleyeceğin bir karakter için hazırlık yapacaksın.</p>
               </div>
             </article>
 
@@ -68,7 +72,7 @@
               <div class="guide-step-body">
                 <h2 id="download-battlenet-title">Battle.net'i indir</h2>
                 <ol class="install-steps">
-                  <li>Windows veya macOS için <a class="guide-inline-link" href="https://download.battle.net/tr-tr/desktop">resmi Battle.net masaüstü uygulamasını indir <span aria-hidden="true">↗</span></a>.</li>
+                  <li>Windows veya macOS için <a class="guide-inline-link" href="https://download.battle.net/tr-tr/desktop">resmi Battle.net masaüstü uygulamasını indir <span class="link-mark" aria-hidden="true"></span></a>.</li>
                   <li>İndirilen uygulamayı cihazına kur.</li>
                   <li>Battle.net hesabı oluştur veya mevcut hesabınla giriş yap.</li>
                   <li>Uygulamadaki World of Warcraft oyun sayfasına git.</li>
@@ -88,9 +92,9 @@
               <div class="guide-step-number" aria-hidden="true">04</div>
               <div class="guide-step-body">
                 <h2 id="choose-version-title">Doğru oyun sürümünü seç</h2>
-                <p>Battle.net üzerinden World of Warcraft bölümüne git. Classic sürümünü seç, oyunu kur ve Classic Era sunucularından birini seçtiğine dikkat et.</p>
+                <p>Oyun sürümü menüsünde WoW Classic’i seç ve kurulumu başlat. Oyunu açtığında sunucu listesinden Classic Era’yı bul.</p>
                 <aside class="guide-note" aria-label="Arayüz hakkında not">
-                  <p>Battle.net ve oyun menülerindeki adlar güncellemelerle değişebilir. Sürüm ve sunucu seçimini yaparken ekrandaki güncel seçenekleri kontrol et.</p>
+                  <p>Menü adları güncellemelerle değişebilir. Arkadaşlarınla oynayacaksanız sunucunun tam adını onlardan öğren.</p>
                 </aside>
               </div>
             </article>
@@ -99,7 +103,16 @@
               <div class="guide-step-number" aria-hidden="true">05</div>
               <div class="guide-step-body">
                 <h2 id="choose-realm-title">Sunucu türünü seç</h2>
-                <dl class="realm-list">
+                <img class="guide-strip" src="img/guide/paths.webp" alt="" loading="lazy" width="1254" height="414">
+                <fieldset class="realm-quiz" hidden>
+                  <legend>Nasıl oynamak istersin?</legend>
+                  <label><input type="checkbox" id="realm-pvp"> Karşı tarafla açık dünyada savaşmak istiyorum.</label>
+                  <label><input type="checkbox" id="realm-rp"> Karakterimin hikâyesine göre rol yapmak istiyorum.</label>
+                  <output for="realm-pvp realm-rp" id="realm-result"></output>
+                </fieldset>
+                <details class="realm-types">
+                  <summary>Sunucu türlerini karşılaştır</summary>
+                  <dl class="realm-list">
                   <div class="realm-item">
                     <dt>Normal (PvE)</dt>
                     <dd>Daha sakin bir başlangıç için uygun.</dd>
@@ -117,6 +130,7 @@
                     <dd>Rol yapma ve PvP deneyimini birleştirir.</dd>
                   </div>
                 </dl>
+                </details>
                 <p class="guide-tip">Arkadaşlarınla oynayacaksan aynı sunucuyu ve fraksiyonu seç.</p>
               </div>
             </article>
@@ -125,7 +139,7 @@
               <div class="guide-step-number" aria-hidden="true">06</div>
               <div class="guide-step-body">
                 <h2 id="create-character-title">İlk karakterini oluştur</h2>
-                <p>Alliance veya Horde tarafını, ardından ırkını ve sınıfını seç. Seçenekleri karşılaştırmak için <a class="guide-inline-link" href="characters.html">Karakterler sayfasını incele <span aria-hidden="true">↗</span></a>.</p>
+                <p>Alliance veya Horde tarafını, ardından ırkını ve sınıfını seç. Seçenekleri karşılaştırmak için <a class="guide-inline-link" href="characters.html">Karakterler sayfasını incele <span class="link-mark" aria-hidden="true"></span></a>.</p>
               </div>
             </article>
 
@@ -133,15 +147,19 @@
               <div class="guide-step-number" aria-hidden="true">07</div>
               <div class="guide-step-body">
                 <h2 id="first-play-title">İlk oyun deneyimi</h2>
-                <p>Başlangıç görevlerini tamamla, temel yeteneklerini öğren ve envanterini düzenle. İlk günden çok sayıda addon kurman gerekmez; ihtiyaç duyduğun araçları bulmak için <a class="guide-inline-link" href="addons.html">Addonlar sayfasına göz at <span aria-hidden="true">↗</span></a>.</p>
+                <p>İlk görevini al ve yeteneklerini dene. Görev hedeflerini haritada bulmakta zorlanırsan <a class="guide-inline-link" href="addons.html">Addonlar rehberindeki Questie’ye göz at <span class="link-mark" aria-hidden="true"></span></a>.</p>
               </div>
             </article>
 
+            <a class="guide-finish" href="dashboard.html">
+              <img class="guide-strip" src="img/guide/forest.webp" alt="" loading="lazy" width="1254" height="414">
+              <span>İlk hedefini belirle →</span>
+            </a>
             <section class="guide-sources" aria-labelledby="guide-sources-title">
               <h2 id="guide-sources-title">Resmi kaynaklar</h2>
               <ul>
-                <li><a class="guide-inline-link" href="https://worldofwarcraft.blizzard.com/en-us/news/23090134">WoW Classic Primer for New Players — Blizzard <span aria-hidden="true">↗</span></a></li>
-                <li><a class="guide-inline-link" href="https://worldofwarcraft.blizzard.com/en-us/news/23317716/taking-your-first-steps-in-world-of-warcraft-classic">Taking Your First Steps in World of Warcraft Classic — Blizzard <span aria-hidden="true">↗</span></a></li>
+                <li><a class="guide-inline-link" href="https://worldofwarcraft.blizzard.com/en-us/news/23090134">WoW Classic Primer for New Players — Blizzard <span class="link-mark" aria-hidden="true"></span></a></li>
+                <li><a class="guide-inline-link" href="https://worldofwarcraft.blizzard.com/en-us/news/23317716/taking-your-first-steps-in-world-of-warcraft-classic">Taking Your First Steps in World of Warcraft Classic — Blizzard <span class="link-mark" aria-hidden="true"></span></a></li>
               </ul>
             </section>
           </div>

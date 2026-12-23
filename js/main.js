@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   initializeMobileNavigation();
+  initializeHome();
+  initializeFirstSteps();
   initializeCharacterExplorer();
   initializeLevelingGuide();
   initializeAddonGuide();
@@ -32,83 +34,65 @@ function initializeMobileNavigation() {
   });
 }
 
+// Only IDs validated against characters.json reach the portrait path.
+function setHeroArt(element, race, classId = "", label = "") {
+  const file = classId ? race + "-" + classId : race;
+  element.classList.add("hero-portrait");
+  element.style.backgroundImage = `url("img/characters/heroes/${file}.webp")`;
+  if (label) {
+    element.setAttribute("role", "img");
+    element.setAttribute("aria-label", label);
+  } else {
+    element.setAttribute("aria-hidden", "true");
+  }
+}
+
+const runeNames = [
+  "heart", "paw", "mask", "vial", "bow",
+  "frost", "flame", "sun", "moon", "star",
+  "chain", "shield", "boot", "claw", "lightning",
+  "leaf", "blades", "book", "fist", "trap",
+  "skull", "axe", "hammer", "target", "mana",
+  "eagle", "helmet", "eye", "serpent", "bear",
+  "dagger", "blood", "horn", "armor", "quiver",
+  "wand", "orb", "meteor", "wings", "crown",
+  "roots", "totem", "wave", "hands", "snowflake",
+  "imp", "portal", "wraith", "spark", "feather"
+];
+
+function setRune(element, name) {
+  const index = runeNames.indexOf(name);
+  element.classList.add("rune");
+  element.setAttribute("aria-hidden", "true");
+  element.style.backgroundPosition = `${(index % 5) * 25}% ${Math.floor(index / 5) * 100 / 9}%`;
+}
+
+const treeIcons = {
+  Arms: "axe", Fury: "fist", Protection: "shield", Holy: "sun", Retribution: "hammer",
+  "Beast Mastery": "paw", Marksmanship: "bow", Survival: "trap",
+  Assassination: "vial", Combat: "blades", Subtlety: "mask",
+  Discipline: "book", Shadow: "moon", Elemental: "lightning", Enhancement: "fist",
+  Restoration: "leaf", Arcane: "star", Fire: "flame", Frost: "frost",
+  Affliction: "vial", Demonology: "skull", Destruction: "flame", Balance: "moon", "Feral Combat": "claw"
+};
+
+function revealSelection(panel, offset = "translateY(12px)") {
+  if (!panel || panel.hidden) return;
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    panel.animate?.([{ opacity: 0.35, transform: offset }, { opacity: 1, transform: "none" }],
+      { duration: 340, easing: "ease-out" });
+  }
+  const top = panel.getBoundingClientRect().top;
+  if (top < -80 || top > window.innerHeight * 0.62) panel.scrollIntoView({ block: "start" });
+}
+
 function initializeCharacterExplorer() {
   const explorer = document.querySelector("#character-explorer");
   if (!explorer) return;
 
-  const portraitCatalog = {
-    factions: {
-      alliance: "img/characters/alliance-landscape.webp",
-      horde: "img/characters/horde-landscape.webp"
-    },
-    races: {
-      human: { column: 0, row: 0 },
-      dwarf: { column: 1, row: 0 },
-      gnome: { column: 2, row: 0 },
-      "night-elf": { column: 3, row: 0 },
-      orc: { column: 0, row: 1 },
-      tauren: { column: 1, row: 1 },
-      troll: { column: 2, row: 1 },
-      undead: { column: 3, row: 1 }
-    },
-    classes: {
-      warrior: { column: 0, row: 0 },
-      paladin: { column: 1, row: 0 },
-      hunter: { column: 2, row: 0 },
-      rogue: { column: 0, row: 1 },
-      priest: { column: 1, row: 1 },
-      shaman: { column: 2, row: 1 },
-      mage: { column: 0, row: 2 },
-      warlock: { column: 1, row: 2 },
-      druid: { column: 2, row: 2 }
-    },
-    specializations: {
-      warrior: {
-        arms: { atlas: 1, column: 0, row: 0 },
-        fury: { atlas: 1, column: 1, row: 0 },
-        protection: { atlas: 1, column: 2, row: 0 }
-      },
-      paladin: {
-        holy: { atlas: 1, column: 0, row: 1 },
-        protection: { atlas: 1, column: 1, row: 1 },
-        retribution: { atlas: 1, column: 2, row: 1 }
-      },
-      hunter: {
-        "beast-mastery": { atlas: 1, column: 0, row: 2 },
-        marksmanship: { atlas: 1, column: 1, row: 2 },
-        survival: { atlas: 1, column: 2, row: 2 }
-      },
-      rogue: {
-        assassination: { atlas: 2, column: 0, row: 0 },
-        combat: { atlas: 2, column: 1, row: 0 },
-        subtlety: { atlas: 2, column: 2, row: 0 }
-      },
-      priest: {
-        discipline: { atlas: 2, column: 0, row: 1 },
-        holy: { atlas: 2, column: 1, row: 1 },
-        shadow: { atlas: 2, column: 2, row: 1 }
-      },
-      shaman: {
-        elemental: { atlas: 2, column: 0, row: 2 },
-        enhancement: { atlas: 2, column: 1, row: 2 },
-        restoration: { atlas: 2, column: 2, row: 2 }
-      },
-      mage: {
-        arcane: { atlas: 3, column: 0, row: 0 },
-        fire: { atlas: 3, column: 1, row: 0 },
-        frost: { atlas: 3, column: 2, row: 0 }
-      },
-      warlock: {
-        affliction: { atlas: 3, column: 0, row: 1 },
-        demonology: { atlas: 3, column: 1, row: 1 },
-        destruction: { atlas: 3, column: 2, row: 1 }
-      },
-      druid: {
-        balance: { atlas: 3, column: 0, row: 2 },
-        "feral-combat": { atlas: 3, column: 1, row: 2 },
-        restoration: { atlas: 3, column: 2, row: 2 }
-      }
-    }
+  const landscapes = {
+    alliance: "img/characters/alliance-landscape.webp",
+    horde: "img/characters/horde-landscape.webp"
   };
 
   const elements = {
@@ -189,32 +173,6 @@ function initializeCharacterExplorer() {
     });
   };
 
-  const applyPortrait = (element, atlasType, coordinates, label) => {
-    const atlasClasses = [
-      "portrait-race-atlas",
-      "portrait-class-atlas",
-      "portrait-spec-one-atlas",
-      "portrait-spec-two-atlas",
-      "portrait-spec-three-atlas"
-    ];
-    element.classList.remove(...atlasClasses);
-
-    const columns = atlasType === "race" ? 4 : 3;
-    const rows = atlasType === "race" ? 2 : 3;
-    const columnPosition = coordinates.column / (columns - 1) * 100;
-    const rowPosition = coordinates.row / (rows - 1) * 100;
-
-    if (atlasType === "race") element.classList.add("portrait-race-atlas");
-    if (atlasType === "class") element.classList.add("portrait-class-atlas");
-    if (atlasType === "spec-1") element.classList.add("portrait-spec-one-atlas");
-    if (atlasType === "spec-2") element.classList.add("portrait-spec-two-atlas");
-    if (atlasType === "spec-3") element.classList.add("portrait-spec-three-atlas");
-
-    element.style.backgroundPosition = `${columnPosition}% ${rowPosition}%`;
-    element.setAttribute("role", "img");
-    element.setAttribute("aria-label", label);
-  };
-
   const createRoleBadge = (roleId) => {
     const role = state.data.roles.find((item) => item.id === roleId);
     if (!role) return document.createElement("span");
@@ -268,7 +226,7 @@ function initializeCharacterExplorer() {
 
     const image = document.createElement("img");
     image.classList.add("faction-choice-image");
-    image.src = portraitCatalog.factions[faction.id];
+    image.src = landscapes[faction.id];
     image.alt = `${faction.name} için temsili özgün manzara`;
     image.loading = "lazy";
 
@@ -292,7 +250,14 @@ function initializeCharacterExplorer() {
     prompt.setAttribute("aria-hidden", "true");
     prompt.textContent = "Bu tarafa geç  →";
 
-    copy.append(label, title, summary, prompt);
+    const faces = document.createElement("span");
+    faces.className = "faction-faces";
+    faction.raceIds.forEach(id => {
+      const face = document.createElement("span");
+      setHeroArt(face, id);
+      faces.append(face);
+    });
+    copy.append(label, title, summary, faces, prompt);
     button.append(image, copy);
     return button;
   };
@@ -314,7 +279,7 @@ function initializeCharacterExplorer() {
 
     const portrait = document.createElement("span");
     portrait.classList.add("atlas-portrait", "race-portrait");
-    applyPortrait(portrait, "race", portraitCatalog.races[race.id], `${race.name} için temsili özgün portre`);
+    setHeroArt(portrait, race.id);
 
     const copy = document.createElement("span");
     copy.classList.add("race-choice-copy");
@@ -362,7 +327,7 @@ function initializeCharacterExplorer() {
 
     const portrait = document.createElement("span");
     portrait.classList.add("atlas-portrait", "class-choice-portrait");
-    applyPortrait(portrait, "class", portraitCatalog.classes[classData.id], `${classData.name} sınıfı için temsili özgün portre`);
+    setHeroArt(portrait, state.raceId, classData.id);
 
     const content = document.createElement("span");
     content.classList.add("class-choice-content");
@@ -406,20 +371,21 @@ function initializeCharacterExplorer() {
       const race = getRace(raceId);
       if (!race) return;
 
-      const tag = document.createElement("li");
+      const item = document.createElement("li");
+      const tag = document.createElement("button");
+      tag.type = "button";
       tag.classList.add("race-tag", `race-tag-${race.factionId}`);
-      tag.textContent = race.name;
-      elements.raceTags.append(tag);
+      tag.dataset.switchRace = raceId;
+      tag.setAttribute("aria-pressed", String(state.raceId === raceId));
+      const face = document.createElement("span");
+      setHeroArt(face, raceId, classData.id);
+      tag.append(face, race.name);
+      item.append(tag);
+      elements.raceTags.append(item);
     });
   };
 
-  const getSpecializationAtlas = (classId, specializationId) => {
-    const coordinates = portraitCatalog.specializations[classId]?.[specializationId];
-    if (!coordinates) return null;
-    return { ...coordinates, type: `spec-${coordinates.atlas}` };
-  };
-
-  const createSpecializationChoice = (classData, specialization) => {
+  const createSpecializationChoice = (specialization) => {
     const button = document.createElement("button");
     button.type = "button";
     button.classList.add("specialization-choice");
@@ -427,12 +393,9 @@ function initializeCharacterExplorer() {
     button.dataset.selectSpecialization = specialization.id;
     button.setAttribute("aria-pressed", String(state.specializationId === specialization.id));
 
-    const sprite = getSpecializationAtlas(classData.id, specialization.id);
     const portrait = document.createElement("span");
     portrait.classList.add("atlas-portrait", "specialization-choice-portrait");
-    if (sprite) {
-      applyPortrait(portrait, sprite.type, sprite, `${classData.name} ${specialization.name} uzmanlığı için temsili özgün portre`);
-    }
+    setRune(portrait, treeIcons[specialization.name] || "star");
 
     const copy = document.createElement("span");
     copy.classList.add("specialization-choice-copy");
@@ -453,11 +416,11 @@ function initializeCharacterExplorer() {
   const renderSpecializationChoices = (classData) => {
     elements.specializationList.replaceChildren();
     classData.specializations.forEach((specialization) => {
-      elements.specializationList.append(createSpecializationChoice(classData, specialization));
+      elements.specializationList.append(createSpecializationChoice(specialization));
     });
   };
 
-  const renderSpecializationFocus = (classData, specialization) => {
+  const renderSpecializationFocus = (specialization) => {
     if (!specialization) {
       elements.specializationFocus.hidden = true;
       return;
@@ -474,17 +437,6 @@ function initializeCharacterExplorer() {
 
     elements.specializationNote.textContent = specialization.roleNote || "";
     elements.specializationNote.hidden = !specialization.roleNote;
-
-    const sprite = getSpecializationAtlas(classData.id, specialization.id);
-    if (sprite) {
-      applyPortrait(
-        elements.classArt,
-        sprite.type,
-        sprite,
-        `${classData.name} ${specialization.name} uzmanlığı için temsili özgün portre`
-      );
-      elements.portraitCaption.textContent = `${specialization.name} · temsili özgün illüstrasyon`;
-    }
   };
 
   const renderClassDetail = () => {
@@ -498,26 +450,17 @@ function initializeCharacterExplorer() {
     const levelingLink = document.querySelector("#class-leveling-link");
     if (levelingLink) {
       const linkHash = new URLSearchParams({ class: classData.id, level: "1" });
+      if (state.specializationId) linkHash.set("spec", state.specializationId);
       levelingLink.href = `leveling.html#${linkHash.toString()}`;
     }
     renderRaceTags(classData);
     renderSpecializationChoices(classData);
 
     const specialization = getSpecialization(classData, state.specializationId);
-    if (!specialization) {
-      applyPortrait(
-        elements.classArt,
-        "class",
-        portraitCatalog.classes[classData.id],
-        `${classData.name} sınıfı için temsili özgün portre`
-      );
-      elements.portraitCaption.textContent = `${classData.name} · temsili özgün illüstrasyon`;
-      elements.specializationFocus.hidden = true;
-      elements.specializationFocus.classList.remove("focus-tank", "focus-dps", "focus-healer");
-      return;
-    }
-
-    renderSpecializationFocus(classData, specialization);
+    const title = `${getRace(state.raceId).name} · ${classData.name}`;
+    setHeroArt(elements.classArt, state.raceId, classData.id, title + " portresi");
+    elements.portraitCaption.textContent = specialization ? title + " · " + specialization.name : title;
+    renderSpecializationFocus(specialization);
   };
 
   const createBreadcrumbButton = (label, step) => {
@@ -615,7 +558,7 @@ function initializeCharacterExplorer() {
     const faction = getFaction(state.factionId);
     if (!faction) return;
 
-    elements.factionLandscape.src = portraitCatalog.factions[faction.id];
+    elements.factionLandscape.src = landscapes[faction.id];
     elements.factionLandscape.alt = `${faction.name} için temsili özgün manzara illüstrasyonu`;
     elements.factionBanner.dataset.faction = faction.id;
     elements.factionName.textContent = faction.name;
@@ -730,6 +673,18 @@ function initializeCharacterExplorer() {
     const target = event.target.closest("button");
     if (!target) return;
 
+    if (target.dataset.switchRace) {
+      const race = getRace(target.dataset.switchRace);
+      if (!race || !getClass(state.classId)?.raceIds.includes(race.id)) return;
+      state.factionId = race.factionId;
+      state.raceId = race.id;
+      commitSelection(() => {
+        focusChoice("data-switch-race", race.id);
+        revealSelection(elements.classArt, "scale(.94)");
+      });
+      return;
+    }
+
     if (target.dataset.selectFaction) {
       state.factionId = target.dataset.selectFaction;
       state.raceId = "";
@@ -745,20 +700,29 @@ function initializeCharacterExplorer() {
       state.raceId = race.id;
       state.classId = "";
       state.specializationId = "";
-      commitSelection(() => focusChoice("data-select-race", state.raceId));
+      commitSelection(() => {
+        focusChoice("data-select-race", state.raceId);
+        revealSelection(elements.classStage);
+      });
       return;
     }
 
     if (target.dataset.selectClass) {
       state.classId = target.dataset.selectClass;
       state.specializationId = "";
-      commitSelection(() => focusChoice("data-select-class", state.classId));
+      commitSelection(() => {
+        focusChoice("data-select-class", state.classId);
+        revealSelection(elements.classDetail);
+      });
       return;
     }
 
     if (target.dataset.selectSpecialization) {
       state.specializationId = target.dataset.selectSpecialization;
-      commitSelection(() => focusChoice("data-select-specialization", state.specializationId));
+      commitSelection(() => {
+        focusChoice("data-select-specialization", state.specializationId);
+        revealSelection(elements.specializationFocus);
+      });
       return;
     }
 
@@ -875,46 +839,12 @@ function initializeLevelingGuide() {
   if (!guide) return;
 
   const portraitPositions = getClassPositions();
-  const specPositions = getSpecPositions();
-  const talentIconFor = (talent, treeName) => {
-    const meaning = `${talent.name} ${talent.descriptionsTr.join(" ")}`.toLowerCase();
-    const iconRules = [
-      [/heal|healing|healer|iyileştirme|prayer|renew|mend|holy light|flash of light|healing touch/, "icon-heart"],
-      [/beast|pet|bestial|tame|hawk|wolf|scorpid|serpent|wyvern|animal/, "icon-paw"],
-      [/stealth|sneak|vanish|subtlety|deception|ambush|backstab|shadowstep|sap|pick pocket|ghostly/, "icon-mask"],
-      [/poison|venom|serpent sting|envenom|poisoning/, "icon-vial"],
-      [/marksmanship|ranged|bow|arrow|shot|aim|eagle eye|scatter|range/, "icon-bow"],
-      [/frost|ice|chill|winter|frozen|frostbolt|cold/, "icon-frost"],
-      [/fire|flame|burning|pyro|ignite|fireball|scorch/, "icon-flame"],
-      [/holy|light|blessing|divine|judgement|consecration|sanctity/, "icon-sun"],
-      [/shadow|curse|demon|drain|fear|affliction|dark|soul/, "icon-moon"],
-      [/arcane|clearcasting|mana|meditation|intellect|spirit|spell power/, "icon-star"],
-      [/stun|root|slow|silence|interrupt|snare|trap|hamstring|counterspell/, "icon-chain"],
-      [/shield|armor|defen[cs]e|resist|parry|dodge|block|health|toughness|survival/, "icon-shield"],
-      [/charge|sprint|swiftness|movement|speed|dash|travel form/, "icon-boot"],
-      [/feral|cat form|bear form|shapeshift|claw|bite|furor|primal/, "icon-claw"],
-      [/lightning|storm|thunder|shock|totem|elemental|earth|windfury/, "icon-lightning"],
-      [/nature|root|thorn|wild|balance|moonfire|regrowth|restoration/, "icon-leaf"],
-      [/bleed|rend|rupture|wound|hemorrhage|slice and dice/, "icon-blades"],
-      [/rage|weapon|strike|attack|critical|crit|fury|combat|sword|axe|mace|dagger/, "icon-blades"],
-      [/focus|concentration|mind|knowledge|training|tactics|mastery/, "icon-book"]
-    ];
-    const match = iconRules.find(([pattern]) => pattern.test(meaning));
-    if (match) return match[1];
-    const treeIcons = {
-      Arms: "icon-blades", Fury: "icon-fist", Protection: "icon-shield",
-      Holy: "icon-sun", Retribution: "icon-blades",
-      "Beast Mastery": "icon-paw", Marksmanship: "icon-bow", Survival: "icon-trap",
-      Assassination: "icon-vial", Combat: "icon-blades", Subtlety: "icon-mask",
-      Discipline: "icon-book", Shadow: "icon-moon",
-      Elemental: "icon-lightning", Enhancement: "icon-fist", Restoration: "icon-heart",
-      Arcane: "icon-star", Fire: "icon-flame", Frost: "icon-frost",
-      Affliction: "icon-moon", Demonology: "icon-skull", Destruction: "icon-flame",
-      Balance: "icon-moon", "Feral Combat": "icon-claw"
-    };
-    return treeIcons[treeName] || "icon-star";
+  const classModels = {
+    warrior: "dwarf", paladin: "human", hunter: "orc", rogue: "gnome", priest: "human",
+    shaman: "troll", mage: "undead", warlock: "orc", druid: "night-elf"
   };
-  const atlasClasses = ["leveling-class-atlas", "leveling-spec-atlas-one", "leveling-spec-atlas-two", "leveling-spec-atlas-three"];
+  const specPositions = getSpecPositions();
+  const atlasClasses = ["leveling-spec-atlas-one", "leveling-spec-atlas-two", "leveling-spec-atlas-three"];
   const elements = {
     loading: document.querySelector("#leveling-loading"),
     error: document.querySelector("#leveling-error"),
@@ -1011,9 +941,9 @@ function initializeLevelingGuide() {
     currentHash = nextHash;
   };
 
-  const setAtlas = (element, atlasType, coordinates, label) => {
+  const setSpecPortrait = (element, coordinates, label) => {
     element.classList.remove(...atlasClasses);
-    const atlasClass = atlasType === "class" ? atlasClasses[0] : atlasClasses[coordinates.atlas];
+    const atlasClass = atlasClasses[coordinates.atlas - 1];
     element.classList.add(atlasClass);
     const column = coordinates.column / 2 * 100;
     const row = coordinates.row / 2 * 100;
@@ -1062,7 +992,7 @@ function initializeLevelingGuide() {
       button.setAttribute("aria-pressed", String(classData.id === state.classId));
       button.style.setProperty("--class-accent", coordinates.color);
       const portrait = make("span", "leveling-class-portrait");
-      setAtlas(portrait, "class", coordinates, `${classData.name} sınıfı için temsili özgün portre`);
+      setHeroArt(portrait, classModels[classData.id], classData.id, classData.name + " portresi");
       const copy = make("span", "leveling-class-card-copy");
       copy.append(make("strong", "", classData.name), make("small", "", classData.spec));
       button.append(portrait, copy, make("span", "class-card-arrow", "↗"));
@@ -1072,7 +1002,7 @@ function initializeLevelingGuide() {
 
   const renderSources = (classData, routeData) => {
     elements.sourceNote.textContent = routeData.kind === "rule-based"
-      ? "Bu örneğin puan sırası hazır bir leveling rehberinden alınmadı; Classic Era rank, kademe ve ön koşullarına göre düzenlendi."
+      ? "Bu örnek rota Classic Era’daki puan sınırlarına, kademelere ve ön koşullara göre hazırlandı."
       : "Bu kaynaklar leveling önerilerini destekler. Raid, dungeon ve PvP için oyun sonu dağılımları farklı olabilir.";
     elements.sourceList.replaceChildren();
     (routeData.sources || classData.sources).forEach((source) => {
@@ -1113,7 +1043,7 @@ function initializeLevelingGuide() {
     elements.soloDifficulty.classList.remove("difficulty-easy", "difficulty-medium", "difficulty-hard");
     const difficulty = profile.soloDifficulty.toLowerCase();
     elements.soloDifficulty.classList.add(difficulty.startsWith("zor") ? "difficulty-hard" : difficulty.startsWith("kolay") ? "difficulty-easy" : "difficulty-medium");
-    setAtlas(elements.classPortrait, "class", coordinates, `${classData.name} sınıfı için temsili özgün portre`);
+    setHeroArt(elements.classPortrait, classModels[classData.id], classData.id, classData.name + " portresi");
     elements.classRoleList.replaceChildren();
     const classRoles = [...new Set(characterClass.specializations.flatMap((specialization) => specialization.roles))];
     classRoles.forEach((roleId) => elements.classRoleList.append(createRoleBadge(roleId)));
@@ -1131,7 +1061,7 @@ function initializeLevelingGuide() {
       button.setAttribute("aria-pressed", String(specializationKeyFor(classData.id, specialization.id) === state.specializationKey));
       if (isRecommended) button.classList.add("is-leveling-recommendation");
       const portrait = make("span", "specialization-card-portrait");
-      setAtlas(portrait, `spec-${coordinates.atlas}`, coordinates, `${classData.name} ${specialization.name} için temsili özgün portre`);
+      setSpecPortrait(portrait, coordinates, `${classData.name} ${specialization.name} için temsili özgün portre`);
       const copy = make("span", "specialization-card-copy");
       copy.append(make("strong", "", specialization.name));
       const roles = make("span", "specialization-card-roles");
@@ -1149,7 +1079,7 @@ function initializeLevelingGuide() {
     elements.selectedSpecialization.style.setProperty("--class-accent", portraitPositions[classData.id].color);
     elements.selectedSpecializationName.textContent = specialization.name;
     elements.selectedSpecializationDescription.textContent = specialization.description;
-    setAtlas(elements.portrait, `spec-${coordinates.atlas}`, coordinates, `${classData.name} ${specialization.name} için temsili özgün portre`);
+    setSpecPortrait(elements.portrait, coordinates, `${classData.name} ${specialization.name} için temsili özgün portre`);
     elements.selectedSpecRoleList.replaceChildren();
     specialization.roles.forEach((roleId) => elements.selectedSpecRoleList.append(createRoleBadge(roleId)));
     elements.alternativeRouteNote.hidden = false;
@@ -1158,13 +1088,41 @@ function initializeLevelingGuide() {
       .map((tree) => `${routeData.finalPoints[tree]} puan ${tree}`);
     const routeFocus = { solo: "Solo", grup: "Grup", group: "Grup", pvp: "PvP" }[String(routeData.focus).toLowerCase()] || "Solo";
     elements.alternativeRouteNote.textContent = routeData.kind === "rule-based"
-      ? `${routeFocus} leveling için örnek dağılım: ${pointsByTree.join(", ")}. Raid, dungeon ve PvP için build farklı olabilir.`
+      ? `${routeFocus} leveling için kurallara göre hazırlanmış örnek rota. ${pointsByTree.join(", ")}. Raid, dungeon ve PvP için dağılım değişebilir.`
       : "Bu leveling dağılımı rehber önerilerine dayanır. Raid, dungeon ve PvP için oyun sonu build'i farklı olabilir.";
     elements.alternativeRouteNote.classList.toggle("is-rule-based", routeData.kind === "rule-based");
     elements.alternativeRouteNote.classList.toggle("is-recommended", isRecommended);
     elements.routeContent.hidden = false;
     renderSources(classData, routeData);
   };
+
+  const sheet = document.querySelector("#talent-sheet");
+  sheet.addEventListener("click", event => {
+    if (event.target !== sheet) return;
+    const bounds = sheet.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) sheet.close();
+  });
+  const compactTrees = matchMedia("(max-width: 900px)");
+  let visibleTree = 0;
+
+  function displayTree(index) {
+    visibleTree = Math.max(0, index);
+    [...elements.treeSummary.children].forEach((card, i) => {
+      card.setAttribute("aria-pressed", String(i === visibleTree));
+      card.disabled = !compactTrees.matches;
+    });
+    [...elements.talentMap.children].forEach((column, i) => {
+      column.hidden = compactTrees.matches && i !== visibleTree;
+    });
+    if (sheet.open) sheet.close();
+  }
+
+  compactTrees.addEventListener("change", () => displayTree(visibleTree));
+  elements.treeSummary.addEventListener("click", event => {
+    const button = event.target.closest("[data-tree]");
+    if (button && compactTrees.matches) displayTree(Number(button.dataset.tree));
+  });
 
   const renderTreeSummary = (classData, routeData, currentRanks) => {
     elements.treeSummary.replaceChildren();
@@ -1173,22 +1131,28 @@ function initializeLevelingGuide() {
         .find((item) => item.id === classData.id)?.trees.find((item) => item.name === tree)?.talents
         .reduce((sum, talent) => sum + (currentRanks.get(String(talent.id)) || 0), 0) || 0;
       const total = routeData.finalPoints[tree] || 0;
-      const card = make("div", "tree-total");
+      const card = make("button", "tree-total");
+      card.type = "button";
+      card.dataset.tree = String(elements.treeSummary.childElementCount);
+      card.setAttribute("aria-controls", "talent-column-" + card.dataset.tree);
       card.append(make("span", "tree-total-name", tree), make("strong", "", `${current} / ${total}`), make("small", "", "yatırıldı / 60. seviye hedefi"));
       elements.treeSummary.append(card);
     });
   };
 
-  const talentDescription = (talent, rank, finalRank) => {
+  const talentDescription = (talent, rank) => {
     const chosenRank = Math.max(1, Math.min(talent.maxRank, rank || 1));
     const sourceDescription = talent.descriptionsTr[chosenRank - 1] || talent.descriptionsTr[0] || "";
     const untranslatedFragment = /\b(?:the|your|you|chance|spell|spells|damage|healing|increases|reduces|decreases|when|while|after|from|with|target|caused|value|effect|casting|silence|stun|freeze|resistance|resistances|armor|maximum|range|radius|cooldown|duration|attack|weapon|combo|melee|ranged)\b/i;
-    if (sourceDescription && !untranslatedFragment.test(sourceDescription)) return sourceDescription;
+    const generic = /açıklanan|yeni bir saldırı etkisi sağlar|yeni bir grup desteği sağlar|sonraki Presence of Mind/i;
+    if (sourceDescription && !untranslatedFragment.test(sourceDescription) && !generic.test(sourceDescription)) {
+      return sourceDescription;
+    }
     const source = sourceDescription.toLowerCase();
     const effectSummaries = [
       [/mana|clearcasting/, "Mana kullanımını veya yenilenmesini"],
       [/threat/, "Threat üretimini"],
-      [/damage|hasar/, "hasar miktarını ya da hasar etkileşimini"],
+      [/damage|hasar/, "hasarı"],
       [/healing|heal|iyileştirme/, "iyileştirme etkisini"],
       [/critical|crit/, "kritik vuruş olasılığını veya etkisini"],
       [/cooldown/, "yeteneklerin bekleme süresini"],
@@ -1199,30 +1163,52 @@ function initializeLevelingGuide() {
       [/movement|speed|slow|stun|freeze|root/, "hareket ve kontrol etkilerini"],
       [/range|radius|yard/, "büyü menzilini"]
     ].filter(([pattern]) => pattern.test(source)).map(([, summary]) => summary);
-    const summary = effectSummaries.length ? effectSummaries.slice(0, 2).join(" ve ") : "talent etkisini";
-    const rankCopy = talent.maxRank === 1
-      ? "Tek rank ile alınır."
-      : `${talent.maxRank} rank'a kadar geliştirilebilir.`;
-    const finalCopy = finalRank > 0 ? ` 60. seviye hedefi ${finalRank}/${talent.maxRank} rank içerir.` : " 60. seviye hedefinde kullanılmaz.";
-    return `${talent.name}, ${summary} etkiler. ${rankCopy}${finalCopy}`;
+    const summary = effectSummaries.slice(0, 2).join(" ve ");
+    if (!summary) return "Bu yeteneğin ayrıntılarını oyun içinde inceleyebilirsin.";
+    const text = summary + " etkiler.";
+    return text[0].toLocaleUpperCase("tr") + text.slice(1);
   };
 
   const talentTooltipText = (talent, rank, finalRank, active) => {
-    const description = talentDescription(talent, rank, finalRank);
+    const description = talentDescription(talent, rank);
     const current = rank > 0 ? `Yatırılan rank ${rank}/${talent.maxRank}.` : `Henüz puan verilmedi (0/${talent.maxRank}).`;
     const final = finalRank > 0 ? `60. seviye hedefi ${finalRank}/${talent.maxRank}.` : "60. seviye dağılımında bu talent kullanılmıyor.";
-    return `${talent.name}. ${description} ${current} ${final}${active ? " Bu seviyede bir puan daha ver." : ""}`;
+    return `${talent.name}. ${description} ${current} ${final}${active ? " Bu seviyenin önerisi." : ""}`;
   };
 
-  const renderTalentInspector = (talent, rank, finalRank, active) => {
-    elements.talentInspector.replaceChildren();
-    elements.talentInspector.hidden = false;
-    elements.talentInspector.append(
-      make("strong", "talent-inspector-name", talent.name),
-      make("span", "talent-inspector-rank", `Rank ${rank}/${talent.maxRank}${finalRank ? ` · 60. seviye: ${finalRank}/${talent.maxRank}` : ""}`),
-      make("p", "", talentDescription(talent, rank, finalRank))
-    );
-    if (active) elements.talentInspector.append(make("span", "talent-inspector-active", "Bu seviyede önerilen +1 puan"));
+  const renderTalentInspector = (talent, rank, finalRank, active, routeData, button) => {
+    const title = make("strong", "talent-inspector-name", talent.name);
+    title.id = "talent-name";
+    const icon = make("span", "");
+    setRune(icon, runeNames.includes(talent.icon) ? talent.icon : "star");
+    const ranks = make("span", "talent-inspector-rank",
+      `Seviye ${state.level} · ${rank}/${talent.maxRank} puan · 60. seviye hedefi ${finalRank}/${talent.maxRank}`);
+    const inspector = elements.talentInspector;
+    inspector.replaceChildren(icon, title, ranks, make("p", "", talentDescription(talent, rank)));
+    const next = routeData.groups.find(group => group.talentId === talent.id && group.end > state.level);
+    if (active) {
+      inspector.append(make("p", "talent-inspector-active", "Bu seviyede 1 puan öneriliyor."));
+    } else if (next) {
+      const level = Math.max(state.level + 1, next.start);
+      inspector.append(make("p", "talent-inspector-active", `Bu rotada sıradaki puanı ${level}. seviyede ver.`));
+    }
+    const levels = routeData.groups.filter(group => group.talentId === talent.id)
+      .map(group => group.start === group.end ? group.start : `${group.start}–${group.end}`);
+    const reset = routeData.reset;
+    if (reset?.allocation.some(item => item.talentId === talent.id)) {
+      levels.push(reset.level + " (yeniden dağıtım)");
+      levels.sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+    }
+    const timeline = levels.length ? "Puan verilen seviyeler · " + levels.join(", ") : "Bu rotada puan ayrılmıyor.";
+    inspector.append(make("p", "talent-timeline", timeline));
+    if (button.classList.contains("is-locked")) {
+      const needed = (talent.row - 1) * 5;
+      const required = button.closest(".talent-tree-column")
+        .querySelector(`[data-talent-id="${talent.prerequisiteId}"]`);
+      const prerequisite = required ? " " + required.dataset.name + " tam puan olmalı." : "";
+      inspector.append(make("p", "talent-requirement", `Kilitli · Bu ağaca en az ${needed} puan vermelisin.${prerequisite}`));
+    }
+    sheet.showModal();
   };
 
   const makeTalentNode = (talent, treeName, currentRanks, finalRanks, activeGroup, treeSpent, talentById, isResetRoute) => {
@@ -1239,6 +1225,8 @@ function initializeLevelingGuide() {
     const button = make("button", "talent-node");
     button.type = "button";
     button.dataset.talentId = id;
+    button.dataset.name = talent.name;
+    button.setAttribute("aria-haspopup", "dialog");
     button.dataset.column = String(talent.column);
     button.style.gridArea = `${talent.row} / ${talent.column}`;
     button.classList.toggle("is-active", Boolean(isActive));
@@ -1247,19 +1235,11 @@ function initializeLevelingGuide() {
     button.classList.toggle("is-locked", isLocked);
     button.classList.toggle("is-complete", currentRank >= talent.maxRank);
     button.classList.toggle("is-resetting", isResetRoute && currentRank > finalRank);
-    button.setAttribute("aria-label", `${talent.name}. ${status}. Rank ${currentRank}/${talent.maxRank}. ${tooltip}`);
-    button.setAttribute("aria-pressed", String(Boolean(isActive)));
+    button.setAttribute("aria-label", `${status}. ${tooltip}`);
+    if (isActive) button.setAttribute("aria-current", "step");
     button.dataset.tooltip = tooltip;
-    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    icon.classList.add("talent-node-icon");
-    icon.setAttribute("viewBox", "0 0 48 48");
-    icon.setAttribute("aria-hidden", "true");
-    icon.setAttribute("focusable", "false");
-    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-    const iconReference = `img/talents/talent-icons.svg#${talentIconFor(talent, treeName)}`;
-    use.setAttribute("href", iconReference);
-    use.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", iconReference);
-    icon.append(use);
+    const icon = make("span", "talent-node-icon");
+    setRune(icon, runeNames.includes(talent.icon) ? talent.icon : treeIcons[treeName]);
     const rankBadge = make("span", "talent-rank-badge", `${currentRank}/${talent.maxRank}`);
     rankBadge.setAttribute("aria-hidden", "true");
     button.append(icon, rankBadge);
@@ -1268,19 +1248,21 @@ function initializeLevelingGuide() {
 
   const renderTalentMap = (classData, routeData, currentRanks, finalRanks, activeGroup) => {
     elements.talentMap.replaceChildren();
-    elements.talentInspector.hidden = true;
+    if (sheet.open) sheet.close();
     const talentClass = state.talentData.classes.find((item) => item.id === classData.id);
     const talentById = new Map(talentClass.trees.flatMap((tree) => tree.talents.map((talent) => [talent.id, talent])));
     const resetRoute = routeData.reset && state.level < routeData.reset.level;
     classData.trees.forEach((tree, treeIndex) => {
       const column = make("section", "talent-tree-column");
+      column.id = "talent-column-" + treeIndex;
       column.append(make("h3", "talent-tree-title", tree));
       const treeData = talentClass.trees.find((item) => item.name === tree);
       const treeSpent = treeData.talents.reduce((sum, talent) => sum + (currentRanks.get(String(talent.id)) || 0), 0);
       const plot = make("div", "talent-tree-plot");
       plot.setAttribute("role", "group");
       plot.setAttribute("aria-label", `${tree} talent ağacı, 4 sütun ve 7 kademe`);
-      const links = make("svg", "talent-prerequisite-links");
+      const links = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      links.classList.add("talent-prerequisite-links");
       links.setAttribute("viewBox", "0 0 400 700");
       links.setAttribute("preserveAspectRatio", "none");
       links.setAttribute("aria-hidden", "true");
@@ -1302,12 +1284,15 @@ function initializeLevelingGuide() {
       links.append(definitions);
       treeData.talents.forEach((talent) => {
         const prerequisite = talentById.get(talent.prerequisiteId);
-        if (!prerequisite || prerequisite.row >= talent.row) return;
+        if (!prerequisite) return;
         const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", String((prerequisite.column - 0.5) * 100));
-        line.setAttribute("y1", String((prerequisite.row - 0.5) * 100));
-        line.setAttribute("x2", String((talent.column - 0.5) * 100));
-        line.setAttribute("y2", String((talent.row - 0.5) * 100));
+        // The four-by-seven plot uses 100 units per cell. End the arrow at the frame.
+        const dx = Math.sign(talent.column - prerequisite.column);
+        const dy = Math.sign(talent.row - prerequisite.row);
+        line.setAttribute("x1", (prerequisite.column - 0.5) * 100 + dx * 35);
+        line.setAttribute("y1", (prerequisite.row - 0.5) * 100 + dy * 35);
+        line.setAttribute("x2", (talent.column - 0.5) * 100 - dx * 39);
+        line.setAttribute("y2", (talent.row - 0.5) * 100 - dy * 39);
         line.setAttribute("class", "talent-prerequisite-line");
         line.setAttribute("marker-end", `url(#${markerId})`);
         links.append(line);
@@ -1321,24 +1306,23 @@ function initializeLevelingGuide() {
 
   const renderActiveRecommendation = (routeData, activeGroup, currentRanks, finalRanks) => {
     if (routeData.reset && state.level === routeData.reset.level) {
-      elements.activeRecommendation.textContent = `Öneri: Talent puanlarını sıfırla ve ${routeData.reset.allocation.reduce((sum, item) => sum + item.points, 0)} puanı yeni dağılıma yerleştir.`;
+      elements.activeRecommendation.textContent = `Bu rotada Talent puanlarını sıfırla ve ${routeData.reset.allocation.reduce((sum, item) => sum + item.points, 0)} puanı yeni dağılıma yerleştir.`;
       return;
     }
     if (state.level < state.data.firstTalentLevel) {
-      elements.activeRecommendation.textContent = `Seviye ${state.level}: Talent puanı açılmadı. İlk puan seviye ${state.data.firstTalentLevel}’da gelir.`;
+      elements.activeRecommendation.textContent = `İlk Talent puanını ${state.data.firstTalentLevel}. seviyede alırsın.`;
       return;
     }
     if (!activeGroup) {
-      elements.activeRecommendation.textContent = `Seviye ${state.level}: Bu seviyede yeni bir talent önerisi yok.`;
+      elements.activeRecommendation.textContent = `Bu seviyede yeni bir Talent önerisi yok.`;
       return;
     }
     const rank = currentRanks.get(keyFor(activeGroup)) || 0;
     const finalRank = finalRanks.get(keyFor(activeGroup)) || 0;
-    const withinGroup = Math.max(1, Math.min(activeGroup.points, state.level - activeGroup.start + 1));
     const finalStatus = finalRank > 0
-      ? `60. seviyedeki hedef rank ${finalRank}/${finalRank}`
-      : "bu puan 40. seviye resetinde kaldırılır";
-    elements.activeRecommendation.textContent = `Seviye ${state.level} · ${activeGroup.tree}: ${activeGroup.talent}. Önceki ${Math.max(0, rank - 1)} rank üzerine bu seviyede +1 önerilir; yatırılan rank ${rank}. ${finalStatus} (bu sıradaki rank: ${withinGroup}/${activeGroup.points}).`;
+      ? `60. seviye hedefi ${finalRank} puan.`
+      : "40. seviyede bu puan yeniden dağıtılacak.";
+    elements.activeRecommendation.textContent = `${state.level}. seviye · ${activeGroup.tree} · ${activeGroup.talent} +1 puan. Toplam ${rank} puan. ${finalStatus}`;
   };
 
   const renderResetCallout = (routeData) => {
@@ -1347,7 +1331,7 @@ function initializeLevelingGuide() {
     if (elements.resetCallout.hidden) return;
     elements.resetCallout.append(make("strong", "reset-callout-title", `Seviye ${routeData.reset.level} · Talent reseti`), make("p", "", routeData.reset.note));
     const allocation = make("ul", "reset-allocation");
-    routeData.reset.allocation.forEach((item) => allocation.append(make("li", "", `${item.tree} · ${item.talent} ${item.points}/${item.points}`)));
+    routeData.reset.allocation.forEach((item) => allocation.append(make("li", "", `${item.tree} · ${item.talent} · ${item.points} puan`)));
     elements.resetCallout.append(allocation);
     const resetTotal = routeData.reset.allocation.reduce((sum, item) => sum + item.points, 0);
     elements.resetCallout.append(make("p", "reset-total", `${resetTotal} puanlık yeni dağılım gösteriliyor. Seviye 1–39 arasındaki eski puanlar buna eklenmez.`));
@@ -1386,6 +1370,8 @@ function initializeLevelingGuide() {
     renderTreeSummary(classData, routeData, currentRanks);
     renderActiveRecommendation(routeData, activeGroup, currentRanks, finalRanks);
     renderTalentMap(classData, routeData, currentRanks, finalRanks, activeGroup);
+    const preferredTree = activeGroup?.tree || getSpecialization()?.name;
+    displayTree(classData.trees.indexOf(preferredTree));
     renderResetCallout(routeData);
   };
 
@@ -1602,12 +1588,21 @@ function initializeLevelingGuide() {
     }
   };
 
+  document.querySelector(".leveling-hero .button-link").addEventListener("click", event => {
+    event.preventDefault();
+    document.querySelector("#class-picker").scrollIntoView();
+    const chosen = elements.classGrid.querySelector("button[aria-pressed=true]");
+    const first = elements.classGrid.querySelector("button");
+    (chosen || first)?.focus({ preventScroll: true });
+  });
+
   elements.classGrid.addEventListener("click", (event) => {
     const button = event.target.closest("[data-leveling-class]");
     if (!button || !state.data) return;
     state.classId = button.dataset.levelingClass;
     state.specializationKey = "";
     render();
+    revealSelection(elements.classAssessment, "translateX(-12px)");
     writeHash(true);
   });
 
@@ -1616,6 +1611,7 @@ function initializeLevelingGuide() {
     if (!button || !state.data || !getCharacterClass()?.specializations.some((item) => item.id === button.dataset.specializationId)) return;
     state.specializationKey = specializationKeyFor(state.classId, button.dataset.specializationId);
     render();
+    revealSelection(elements.selectedSpecialization, "translateX(-12px)");
     writeHash(true);
   });
 
@@ -1644,7 +1640,7 @@ function initializeLevelingGuide() {
     const activeGroup = routeData.reset && state.level === routeData.reset.level
       ? null
       : routeGroups(routeData, state.level).find((group) => !group.isResetAllocation && group.talentId === talent.id && group.start <= state.level && group.end >= state.level);
-    renderTalentInspector(talent, ranks.get(String(talent.id)) || 0, finalRanks.get(String(talent.id)) || 0, Boolean(activeGroup));
+    renderTalentInspector(talent, ranks.get(String(talent.id)) || 0, finalRanks.get(String(talent.id)) || 0, Boolean(activeGroup), routeData, button);
   });
   elements.finalBuild.addEventListener("click", () => chooseLevel(state.data.maxLevel));
   elements.retry.addEventListener("click", loadLevelingData);
@@ -1907,7 +1903,7 @@ function initializeAdventureDashboard() {
       title.textContent = item.text;
       tip.textContent = item.tip || "Tamamladığında bu hedefi listende işaretle.";
       if (here && item.href) {
-        guide.textContent = item.action + " ↗";
+        guide.textContent = item.action;
         guide.href = item.href;
         guide.hidden = false;
       } else {
@@ -1950,6 +1946,7 @@ function initializeAdventureDashboard() {
       if (hero && recommended() === index) pin.setAttribute("aria-current", "step");
       else pin.removeAttribute("aria-current");
       pin.setAttribute("aria-label", stopName(index) + " · Seviye " + ranges[index] + " · " + count + "/" + group.length + " görev");
+      pin.style.setProperty("--stop-progress", group.length ? count / group.length : 0);
       pin.classList.toggle("is-finished", complete);
       pin.querySelector("span").textContent = complete ? "✓" : index + 1;
       roads[index]?.classList.toggle("is-travelled", complete);
@@ -2226,6 +2223,20 @@ function initializeAdventureDashboard() {
   }
 
   function showHero() {
+    if (!hero) {
+      byId("journal-hero").textContent = "Karakterim";
+      byId("hero-hint").textContent = "Uzmanlığını ve seviyeni seç, sıradaki Talent önerini gör.";
+      byId("hero-controls").hidden = true;
+      byId("hero-link").hidden = true;
+      byId("hero-link").href = "leveling.html";
+      byId("hero-plan").textContent = "";
+      const portrait = byId("journal-portrait");
+      portrait.classList.remove("has-spec");
+      portrait.style.removeProperty("background-image");
+      portrait.style.removeProperty("background-position");
+      edit.textContent = "Karakter seç";
+      return;
+    }
     const chosen = classes.find(entry => entry.id === hero?.class);
     const spec = chosen?.specializations.find(entry => entry.id === hero.spec);
     if (!spec || !Number.isInteger(hero.level) || hero.level < 1 || hero.level > 60) return;
@@ -2242,23 +2253,26 @@ function initializeAdventureDashboard() {
     link.href = "leveling.html#" + new URLSearchParams(hero);
     link.hidden = false;
     if (byId("task-leveling")) byId("task-leveling").href = link.href;
-    edit.textContent = "Karakter değiştir";
+    edit.textContent = "Düzenle";
     suggestGoal();
   }
   const chooser = byId("profile-list");
   const nickname = byId("profile-name");
-  const normalize = s => s.trim().toLocaleLowerCase("tr");
-  function findProfile() {
-    return profiles.findIndex(p => p.hero.class === classSelect.value && p.hero.spec === specSelect.value
-      && normalize(p.name) === normalize(nickname.value));
-  }
+  const deleteProfile = byId("delete-profile");
+  const deleteDialog = byId("delete-dialog");
+  // Seçilen kayıt sabit kalır. Sadece yeni karakter seçeneğinin değeri -1.
   function updateSpecs() {
     const chosen = classes.find(c => c.id === classSelect.value);
     specSelect.replaceChildren(...chosen.specializations.map(item => new Option(item.name, item.id)));
   }
   function populateProfile(index) {
     const profile = profiles[index];
-    nickname.setCustomValidity("");
+    byId("hero-heading").textContent = profile ? "Karakteri düzenle" : "Yeni karakter";
+    byId("profile-help").textContent = profile
+      ? "Adını, sınıfını veya uzmanlığını değiştirdiğinde görevlerin korunur."
+      : "Kaydettikten sonra bu karakterin görevlerini ayrı takip edebilirsin.";
+    byId("save-profile").textContent = profile ? "Kaydet" : "Oluştur";
+    deleteProfile.hidden = !profile;
     classSelect.value = profile?.hero.class || classes[0].id;
     updateSpecs();
     if (profile) specSelect.value = profile.hero.spec;
@@ -2266,18 +2280,18 @@ function initializeAdventureDashboard() {
     level.value = profile?.hero.level || 1;
     previewHero();
   }
-  function matchProfile() {
-    nickname.setCustomValidity("");
-    const index = findProfile();
-    chooser.value = String(index);
-    if (index >= 0) level.value = profiles[index].hero.level;
-    previewHero();
-  }
   function populateChooser() {
     const options = profiles.map((p, index) => {
       const cls = classes.find(c => c.id === p.hero.class);
       const spec = cls.specializations.find(s => s.id === p.hero.spec);
       return new Option([p.name, cls.name, spec.name, "Sv. " + p.hero.level].filter(Boolean).join(" · "), index);
+    });
+    // Önceden oluşturulan isimsiz ve aynı özellikteki kayıtlar da ayırt edilebilsin.
+    const labels = options.map(option => option.text);
+    options.forEach((option, index) => {
+      if (labels.indexOf(option.text) !== labels.lastIndexOf(option.text)) {
+        option.text = "#" + (index + 1) + " · " + option.text;
+      }
     });
     chooser.replaceChildren(...options, new Option("+ Yeni karakter", "-1"));
     chooser.value = String(active);
@@ -2288,8 +2302,6 @@ function initializeAdventureDashboard() {
     populateProfile(Number(chooser.value));
     if (chooser.value === "-1") nickname.focus();
   });
-  nickname.addEventListener("input", () => nickname.setCustomValidity(""));
-  nickname.addEventListener("change", matchProfile);
   async function loadHeroes() {
     edit.disabled = true;
     byId("profile-shortcut").disabled = true;
@@ -2301,8 +2313,6 @@ function initializeAdventureDashboard() {
       if (!data.classes?.length || !data.classes.every(entry => getClassPositions()[entry.id] && entry.specializations?.length)) throw new Error();
       classes = data.classes;
       classSelect.replaceChildren(...classes.map(item => new Option(item.name, item.id)));
-      byId("hero-hint").textContent = "Uzmanlığını ve seviyeni seç, sıradaki Talent önerini gör.";
-      edit.textContent = "Karakter seç";
       showHero();
       renderTasks();
     } catch {
@@ -2321,39 +2331,61 @@ function initializeAdventureDashboard() {
     heroDialog.showModal();
   });
   byId("profile-shortcut").addEventListener("click", () => edit.click());
-  classSelect.addEventListener("change", () => { updateSpecs(); matchProfile(); });
-  specSelect.addEventListener("change", matchProfile);
+  classSelect.addEventListener("change", () => { updateSpecs(); previewHero(); });
+  specSelect.addEventListener("change", previewHero);
   byId("cancel-hero").addEventListener("click", () => heroDialog.close());
-  byId("hero-form").addEventListener("submit", event => {
-    event.preventDefault();
-    const index = findProfile();
-    if (index >= 0 && chooser.value !== String(index)) {
-      nickname.setCustomValidity("Bu karakter kayıtlı. Listeden seç veya farklı bir ad gir.");
-      nickname.reportValidity();
-      return;
-    }
-    const character = { class: classSelect.value, level: level.valueAsNumber, spec: specSelect.value };
-    if (index !== active || index === -1) {
+
+  function activateProfile(index, message) {
+    const previous = hero;
+    active = index;
+    hero = selectedProfile()?.hero || null;
+    tasks = selectedProfile()?.tasks || starterTasks();
+    if (previous !== hero) {
       removed = null;
       drafts.fill("");
       input.value = "";
       clearError();
       byId("journal-removal").hidden = true;
     }
-    if (index < 0) {
-      // İlk profile, henüz karakter seçilmeden girilen görevleri aktar.
-      const items = profiles.length ? starterTasks() : tasks;
-      profiles.push(makeProfile(character, nickname.value.trim(), items));
-      active = profiles.length - 1;
-    } else {
-      active = index;
-      selectedProfile().hero = character;
-    }
-    hero = selectedProfile().hero;
-    tasks = selectedProfile().tasks;
     heroDialog.close();
-    syncHero();
-    save("Karakter seçimin kaydedildi. Görevleri tamamladıkça işaretle.");
+    if (hero) syncHero();
+    else {
+      showHero();
+      showChapter(0, false);
+    }
+    save(message);
+  }
+
+  deleteProfile.addEventListener("click", () => {
+    if (!profiles[Number(chooser.value)]) return;
+    byId("delete-name").textContent = chooser.selectedOptions[0].text;
+    deleteDialog.returnValue = "";
+    deleteDialog.showModal();
+  });
+  deleteDialog.addEventListener("close", () => {
+    const index = Number(chooser.value);
+    if (deleteDialog.returnValue !== "delete" || !profiles[index]) return;
+    const previous = selectedProfile();
+    profiles.splice(index, 1);
+    const next = profiles.indexOf(previous);
+    activateProfile(next >= 0 ? next : Math.min(index, profiles.length - 1), "Karakter silindi.");
+  });
+
+  byId("hero-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const index = Number(chooser.value);
+    const character = { class: classSelect.value, level: level.valueAsNumber, spec: specSelect.value };
+    const name = nickname.value.trim();
+    if (index === -1) {
+      const items = profiles.length ? starterTasks() : tasks;
+      profiles.push(makeProfile(character, name, items));
+      activateProfile(profiles.length - 1, "Karakter oluşturuldu.");
+    } else {
+      // Görevler, Talent işaretleri ve seviye bu kayda ait kalır.
+      profiles[index].name = name;
+      Object.assign(profiles[index].hero, character);
+      activateProfile(index, "Karakter kaydedildi.");
+    }
   });
 
   showChapter(current, false);
@@ -2592,6 +2624,9 @@ function initializeAddonGuide() {
     setAddonArt(modal.querySelector(".addon-item-art"), item.art);
     modal.querySelector("#example-title").textContent = item.name;
     modal.querySelector("#example-question").textContent = item.question;
+    modal.querySelectorAll("[data-sample]").forEach(sample => {
+      sample.hidden = sample.dataset.sample !== item.id;
+    });
     modal.querySelector("#example-answer").textContent = item.example;
     fillLinks(modal.querySelector(".addon-links"), item);
     modal.showModal();
@@ -2615,6 +2650,9 @@ function initializeAddonGuide() {
       notice.textContent = "Tarayıcı kayıt izni vermedi. Listen bu sayfa açıkken kullanılabilir.";
     }
     updateSaveButton(button, item);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      count.animate?.([{transform: "scale(1.5)"}, {transform: "scale(1)"}], {duration: 260});
+    }
     if (stage === "saved") {
       render();
       const remaining = grid.querySelectorAll(".addon-save");
@@ -2704,4 +2742,112 @@ function initializeAddonGuide() {
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) modal.close();
   });
   render();
+}
+
+function initializeHome() {
+  const hero = document.querySelector(".home-hero");
+  if (!hero) return;
+  const controls = hero.querySelector(".scene-controls");
+  const copy = hero.querySelector(".hero-copy");
+  const title = copy.querySelector("h1");
+  const note = copy.querySelector(".hero-note");
+  const action = copy.querySelector(".button-link");
+  const scenes = [
+    [title.firstChild.textContent, title.lastChild.textContent, note.textContent, action.textContent, action.href],
+    ["Alliance’ın ", "saflarına katıl.", "İnsan, cüce, gnom veya gece elfi. Paladin oynamak istiyorsan yolculuğun burada başlıyor.", "Alliance ırklarını gör →", "characters.html#faction=alliance"],
+    ["Horde’un ", "izini sür.", "Ork, tauren, troll veya Undead. Shaman’ın element gücünü keşfetmek için bu tarafı seç.", "Horde ırklarını gör →", "characters.html#faction=horde"]
+  ];
+  controls.hidden = false;
+  controls.addEventListener("click", event => {
+    const button = event.target.closest("[data-scene]");
+    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    const index = Number(button.dataset.scene);
+    controls.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", String(button === item)));
+    hero.querySelectorAll(".hero-image").forEach((image, i) => image.classList.toggle("current-scene", i === index));
+    const [firstLine, secondLine, description, text, url] = scenes[index];
+    title.firstChild.textContent = firstLine;
+    title.lastChild.textContent = secondLine;
+    note.textContent = description;
+    action.href = url;
+    action.textContent = text;
+    copy.querySelector(".text-link").hidden = index !== 0;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      copy.animate?.([{opacity: 0, transform: "translateX(-16px)"}, {opacity: 1, transform: "none"}], {duration: 420});
+    }
+  });
+
+  // Read the same local profile as the dashboard, without changing its tasks.
+  const heading = document.querySelector("#journal-title");
+  const summary = document.querySelector("#home-progress");
+  const defaultTitle = heading.textContent;
+  const defaultSummary = summary.textContent;
+  function updateJournal() {
+    heading.textContent = defaultTitle;
+    summary.textContent = defaultSummary;
+    try {
+      const record = JSON.parse(localStorage.getItem("wowClassicHub.journal.v3"));
+      const profile = record?.profiles?.[record.active];
+      const tasks = profile?.tasks || record?.tasks;
+      if (!Array.isArray(tasks)) return;
+      const className = profile?.hero?.class;
+      const name = profile?.name || (className && className[0].toUpperCase() + className.slice(1));
+      heading.textContent = name ? name + " · Seviye " + profile.hero.level : "Kaldığın yerden devam et";
+      summary.textContent = tasks.filter(item => item.done).length + " / " + tasks.length + " hedef tamamlandı.";
+    } catch {
+      // The default panel link also works without local storage.
+    }
+  }
+  updateJournal();
+  window.addEventListener("pageshow", updateJournal);
+  window.addEventListener("storage", updateJournal);
+}
+
+function initializeFirstSteps() {
+  const navigation = document.querySelector(".guide-nav");
+  if (!navigation) return;
+  const links = [...navigation.querySelectorAll("a")];
+  const steps = links.map(link => document.getElementById(link.hash.slice(1)));
+  const jump = navigation.querySelector("#step-jump");
+  links.forEach(link => jump.add(new Option([...link.children].map(span => span.textContent).join(" · "), link.hash)));
+  jump.addEventListener("change", () => { location.hash = jump.value; });
+  jump.hidden = false;
+  navigation.classList.add("has-jump");
+  let lastStep = -1;
+  function trackReading() {
+    const threshold = window.innerHeight * 0.32;
+    let index = 0;
+    steps.forEach((step, i) => {
+      if (step.getBoundingClientRect().top <= threshold) index = i;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) index = steps.length - 1;
+    if (index === lastStep) return;
+    lastStep = index;
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+      steps[i].classList.toggle("reading", i === index);
+    });
+    jump.selectedIndex = index;
+    navigation.querySelector("#step-count").textContent = (index + 1) + " / " + links.length;
+    navigation.style.setProperty("--read", (index + 1) / links.length);
+  }
+  window.addEventListener("scroll", trackReading, {passive: true});
+  window.addEventListener("resize", trackReading);
+  window.addEventListener("pageshow", trackReading);
+  trackReading();
+
+  const quiz = document.querySelector(".realm-quiz");
+  const choices = document.querySelectorAll(".realm-item");
+  const pvp = quiz.querySelector("#realm-pvp");
+  const rp = quiz.querySelector("#realm-rp");
+  const result = quiz.querySelector("output");
+  function recommendRealm() {
+    const choice = choices[Number(pvp.checked) + 2 * Number(rp.checked)];
+    const name = document.createElement("strong");
+    name.textContent = choice.querySelector("dt").textContent;
+    result.replaceChildren(name, " · ", choice.querySelector("dd").textContent);
+  }
+  quiz.hidden = false;
+  quiz.addEventListener("change", recommendRealm);
+  recommendRealm();
 }

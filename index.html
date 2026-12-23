@@ -31,57 +31,56 @@
     </header>
 
     <main id="main-content">
-      <section class="home-hero" aria-labelledby="home-title">
-        <img class="hero-image" src="img/hero-landscape.png" alt="" aria-hidden="true" fetchpriority="high">
+      <section class="home-hero" aria-label="Azeroth’a giriş" aria-roledescription="slayt gösterisi">
+        <img class="hero-image current-scene" src="img/home/harbor.webp" alt="" fetchpriority="high">
+        <img class="hero-image" src="img/characters/alliance-landscape.webp" alt="" fetchpriority="low">
+        <img class="hero-image" src="img/characters/horde-landscape.webp" alt="" fetchpriority="low">
         <div class="home-hero-inner">
-          <div class="hero-copy">
-            <p class="eyebrow">World of Warcraft Classic Era · Türkçe rehber</p>
-            <h1 id="home-title">Azeroth'a ilk <span>adımını at.</span></h1>
-            <p class="hero-note">World of Warcraft Classic Era'ya nereden başlayacağını bilmiyor musun? Oyun kurulumundan karakter seçimine, addonlardan ilk macerana kadar ihtiyacın olan temel bilgileri tek bir yerde keşfet.</p>
+          <div class="hero-copy" aria-live="polite" aria-atomic="true">
+            <p class="eyebrow">WoW Classic Era · Türkçe rehber</p>
+            <h1 id="home-title">Azeroth’a ilk <span>adımını at.</span></h1>
+            <p class="hero-note">Oyunu kur, karakterini tanı ve ilk görevinden ilk Raid’ine kadar kendi rotanı çiz.</p>
             <div class="hero-actions">
-              <a class="button-link" href="getting-started.html">Rehbere göz at</a>
-              <a class="text-link" href="characters.html">Karakterleri keşfet <span aria-hidden="true">↗</span></a>
+              <a class="button-link" href="getting-started.html">Yola çık →</a>
+              <a class="text-link" href="characters.html">Karakterleri keşfet <span class="link-mark" aria-hidden="true"></span></a>
             </div>
           </div>
+        </div>
+        <div class="scene-controls" role="group" aria-label="Manzara seç" hidden>
+          <button type="button" data-scene="0" aria-pressed="true">Liman</button>
+          <button type="button" data-scene="1" aria-pressed="false">Alliance</button>
+          <button type="button" data-scene="2" aria-pressed="false">Horde</button>
         </div>
       </section>
 
       <div class="page-shell">
-        <section class="content-section" aria-labelledby="path-title">
-          <div class="section-heading">
-            <div>
-              <h2 id="path-title">Yol haritası</h2>
-            </div>
-          </div>
-          <div class="writing-grid">
-            <article class="writing-card">
-              <h3>Oyuna Başla</h3>
-              <p>Battle.net kurulumu, oyun sürümü seçimi ve Azeroth'taki ilk adımların için başlangıç rehberini incele.</p>
-              <a class="text-link" href="getting-started.html">Başlangıç rehberini incele <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="writing-card">
-              <h3>Karakterini Seç</h3>
-              <p>Alliance ve Horde taraflarını, oynanabilir ırkları, sınıfları ve oyun rollerini keşfet.</p>
-              <a class="text-link" href="characters.html">Karakterleri keşfet <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="writing-card">
-              <h3>Addonlarını Hazırla</h3>
-              <p>Yeni oyuncular için faydalı addonları keşfet. Hangilerinin ihtiyaçlarına uygun olduğunu öğren.</p>
-              <a class="text-link" href="addons.html">Addonları keşfet <span aria-hidden="true">↗</span></a>
-            </article>
+        <section class="home-chapters" aria-labelledby="path-title">
+          <p class="eyebrow">Yolculuk defteri</p>
+          <h2 id="path-title">Nereden başlamak istersin?</h2>
+          <div class="chapter-shelf">
+            <a href="getting-started.html">
+              <img src="img/guide/inn.webp" alt="" loading="lazy">
+              <span>01</span><h3>İlk adımlar</h3><p>Kurulum ve sunucu seçimi</p>
+            </a>
+            <a href="characters.html">
+              <img src="img/characters/heroes/orc-hunter.webp" alt="" loading="lazy">
+              <span>02</span><h3>Karakterler</h3><p>Irklar, sınıflar ve roller</p>
+            </a>
+            <a href="leveling.html">
+              <img src="img/leveling/hero.webp" alt="" loading="lazy">
+              <span>03</span><h3>Leveling</h3><p>1’den 60’a Talent dağılımı</p>
+            </a>
+            <a href="addons.html">
+              <img src="img/addons/atlas.webp" alt="" loading="lazy">
+              <span>04</span><h3>Addonlar</h3><p>Seçim ve kurulum önerileri</p>
+            </a>
           </div>
         </section>
-
-        <section class="content-section" aria-labelledby="journal-title">
-          <div class="feature-panel">
-            <div class="feature-panel-copy">
-              <h2 id="journal-title">Maceranı planla.</h2>
-              <p class="feature-panel-description">Oyuna başlarken yapman gerekenleri kişisel kontrol listenden takip et ve ihtiyaç duyduğun addonları kaydet.</p>
-            </div>
-            <div class="feature-panel-action">
-              <a class="button-link" href="dashboard.html">Macera paneline git</a>
-            </div>
-          </div>
+        <section class="home-journal" aria-labelledby="journal-title">
+          <p class="eyebrow">Macera paneli</p>
+          <h2 id="journal-title">Rotanı çiz</h2>
+          <p id="home-progress">Karakterini kaydet, hedeflerini belirle ve her dönüşünde kaldığın yerden devam et.</p>
+          <a class="button-link" href="dashboard.html">Paneli aç →</a>
         </section>
       </div>
     </main>

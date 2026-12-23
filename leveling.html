@@ -35,8 +35,8 @@
         <img src="img/leveling/hero.webp" alt="Classic Era yolculuğunu simgeleyen, gün doğumunda uzanan fantastik bir patika">
         <div class="leveling-hero-copy">
           <p class="eyebrow">Classic Era · Seviye 1–60</p>
-          <h1 id="page-title">Classic Era seviye rehberi</h1>
-          <p>Dokuz sınıfın solo leveling, grup rolleri ve örnek Talent dağılımlarını karşılaştır.</p>
+          <h1 id="page-title">Seviye rehberi</h1>
+          <p>Sınıfını ve uzmanlığını seç. Her seviyede hangi Talent’a puan vereceğini ağacın üzerinde gör.</p>
           <a class="button-link" href="#class-picker">Sınıfını seç <span aria-hidden="true">↓</span></a>
         </div>
       </section>
@@ -187,7 +187,12 @@
               </div>
               <div class="talent-summary" id="talent-summary" aria-label="Talent puanlarının ağaçlara dağılımı"></div>
               <div class="talent-map" id="talent-map"></div>
-              <aside class="talent-inspector" id="talent-inspector" aria-live="polite" hidden></aside>
+              <dialog class="talent-sheet" id="talent-sheet" aria-labelledby="talent-name" aria-describedby="talent-inspector">
+                <form method="dialog">
+                  <button aria-label="Yeteneği kapat" autofocus>×</button>
+                </form>
+                <div class="talent-inspector" id="talent-inspector"></div>
+              </dialog>
               <aside class="reset-callout" id="priest-reset-callout" hidden></aside>
               <p class="talent-legend"><span class="legend-dot invested"></span> Yatırıldı <span class="legend-dot active"></span> Bu seviyede önerilir <span class="legend-dot future"></span> İleride önerilir <span class="legend-dot locked"></span> Kilitli talent <span class="legend-dot reset"></span> Sıfırlanacak eski puan</p>
             </section>
