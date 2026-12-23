@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="WoW Classic Hub addonlar sayfası.">
-    <title>Addonlar | WoW Classic Hub</title>
+    <meta name="description" content="WoW Classic Era için arayüz, harita, eşya, dungeon ve raid addonlarını karşılaştır. İndirme bağlantılarını kaydet, kurulum adımlarını takip et.">
+    <title>Addon Rehberi | WoW Classic Hub</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
   </head>
@@ -30,47 +30,100 @@
       </div>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" class="addon-page">
+      <section class="addon-cover" aria-labelledby="addon-title">
+        <img src="img/addons/atlas.webp" alt="" width="2098" height="749" fetchpriority="high">
+        <div class="page-shell">
+          <p class="eyebrow">WoW Classic Era</p>
+          <h1 id="addon-title">Addon rehberi</h1>
+          <p class="addon-lead">Addonlar oyun arayüzüne yeni özellikler ekler. Can barlarını düzenle, eşyalarını karşılaştır ve boss saldırılarına hazırlan.</p>
+          <div class="hero-actions">
+            <a class="button-link" href="#addon-selection">Addonları keşfet <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#addon-install">Nasıl kurulur? <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+
       <div class="page-shell">
-        <section class="page-hero" aria-labelledby="page-title">
-          <div class="hero-copy">
-            <h1 class="page-title" id="page-title">Addonlar</h1>
-            <p class="page-lede">Classic Era ile uyumlu addonları seç ve indirmeden önce sürüm bilgisini kontrol et.</p>
+        <section id="addon-selection" class="addon-library" aria-labelledby="addon-choice">
+          <div class="addon-heading">
+            <h2 id="addon-choice">Hangi addonları kurmalısın?</h2>
+            <button type="button" class="addon-list-button" data-stage="saved" aria-pressed="false" aria-controls="addon-results">
+              <span class="addon-bookmark" aria-hidden="true"></span>Listem <span id="addon-count">0</span>
+            </button>
           </div>
-        </section>
-        <section class="content-section" aria-labelledby="addons-section-title">
-          <div class="section-heading">
-            <h2 id="addons-section-title">Addon seçerken</h2>
+          <div class="addon-stages" role="group" aria-label="Oyun aşaması">
+            <button type="button" data-stage="start" aria-pressed="true" aria-controls="addon-results">
+              <span>Başlangıç</span><small>Arayüz, harita ve eşya</small>
+            </button>
+            <button type="button" data-stage="dungeon" aria-pressed="false" aria-controls="addon-results">
+              <span>Dungeon</span><small>5 kişilik grup</small>
+            </button>
+            <button type="button" data-stage="raid" aria-pressed="false" aria-controls="addon-results">
+              <span>Raid</span><small>60. seviye</small>
+            </button>
           </div>
-          <div class="addon-guide-grid">
-            <article class="addon-guide-item">
-              <span class="addon-guide-symbol" aria-hidden="true">01</span>
-              <h3>Classic Era uyumluluğunu kontrol et</h3>
-              <p>Addon sayfasında desteklenen oyun sürümünü ve son güncelleme notlarını incele. Başka bir WoW sürümü için hazırlanmış olması Classic Era'da çalışacağını garanti etmez.</p>
-            </article>
-            <article class="addon-guide-item">
-              <span class="addon-guide-symbol" aria-hidden="true">02</span>
-              <h3>Bir ihtiyaca göre seç</h3>
-              <p>Görev takibi, harita, çanta düzeni veya grup karşılaşmaları gibi hangi işi kolaylaştırmak istediğine karar ver. Aynı işi yapan birkaç aracı birlikte kurmak zorunda değilsin.</p>
-            </article>
-            <article class="addon-guide-item">
-              <span class="addon-guide-symbol" aria-hidden="true">03</span>
-              <h3>Tek tek kurup dene</h3>
-              <p>Önce bir addon ekle, oyunda çalıştığını kontrol et, sonra gerekirse yenisini kur. Sorun yaşarsan en son eklediğin addon'u kapatıp yeniden denemek kaynağı bulmayı kolaylaştırır.</p>
-            </article>
-          </div>
-          <aside class="addon-source-panel" aria-labelledby="addon-source-heading">
-            <div>
-              <h3 id="addon-source-heading">İndirme kaynakları</h3>
-              <p>Kurulum ve sürüm bilgisini indirmeden önce addonun kendi sayfasında doğrula.</p>
+          <noscript>Addon kartlarını görmek için JavaScript’i açıp sayfayı yenile.</noscript>
+          <div class="addon-tools" id="addon-tools" hidden>
+            <div class="addon-groups" role="group" aria-label="Başlangıç önerilerini filtrele">
+              <button type="button" data-group="picks" aria-pressed="true">İlk öneriler</button>
+              <button type="button" data-group="ui" aria-pressed="false">Arayüz</button>
+              <button type="button" data-group="map" aria-pressed="false">Harita</button>
+              <button type="button" data-group="gear" aria-pressed="false">Çanta ve eşya</button>
+              <button type="button" data-group="comfort" aria-pressed="false">Kolaylıklar</button>
+              <button type="button" data-group="all" aria-pressed="false">Tümü</button>
             </div>
-            <ul>
-              <li><a class="guide-inline-link" href="https://www.curseforge.com/wow/addons" target="_blank" rel="noopener noreferrer">CurseForge addon kataloğu <span aria-hidden="true">↗</span></a></li>
-              <li><a class="guide-inline-link" href="https://www.wowinterface.com/addons.php" target="_blank" rel="noopener noreferrer">WoWInterface addon kataloğu <span aria-hidden="true">↗</span></a></li>
-            </ul>
-          </aside>
+            <label class="addon-search">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path>
+              </svg>
+              <input type="search" id="addon-search" placeholder="Başlangıçta ara" aria-label="Tüm başlangıç addonlarında ara" aria-controls="addon-results">
+            </label>
+          </div>
+          <div id="addon-results">
+            <p id="addon-tip" role="status"></p>
+            <div class="addon-grid" id="addon-grid"></div>
+          </div>
+          <p id="addon-notice" role="status"></p>
+        </section>
+
+        <section class="addon-setup" id="addon-install" aria-labelledby="addon-how">
+          <div>
+            <p class="eyebrow">Kurulum</p>
+            <h2 id="addon-how">Oyuna nasıl eklerim?</h2>
+            <p>İlk denemede tek bir addon kur. Çalıştığını gördükten sonra diğerlerine geç.</p>
+          </div>
+          <div>
+            <details open>
+              <summary>CurseForge uygulamasıyla</summary>
+              <ol>
+                <li><a href="https://www.curseforge.com/download/app" target="_blank" rel="noopener noreferrer">CurseForge’u indir</a> ve World of Warcraft’ı açılan oyun listesinden seç.</li>
+                <li>Oyun sürümünü <strong>Classic Era</strong> olarak seç. Addonun adını ara ve <strong>Install</strong> düğmesine bas.</li>
+                <li>Oyunu başlat. Karakter seçimindeki <strong>AddOns</strong> menüsünde eklentinin etkin olduğunu kontrol et.</li>
+              </ol>
+            </details>
+            <details>
+              <summary>ZIP dosyasıyla elle kurulum</summary>
+              <ol>
+                <li>Oyunu kapat. Karttaki CurseForge bağlantısını açıp <strong>Files</strong> bölümünden Classic Era sürümüne uygun dosyayı indir. Kartta belirtilen ek paketleri de kontrol et.</li>
+                <li>ZIP’i aç. İçindeki eklenti klasörlerini Classic Era kurulumunun <code>Interface/AddOns</code> klasörüne kopyala.</li>
+                <li>Oyunu açıp karakter seçiminde <strong>AddOns</strong> listesini kontrol et. Eklenti görünmüyorsa <code>.toc</code> dosyasının fazladan bir alt klasörde kalmadığından emin ol.</li>
+              </ol>
+            </details>
+          </div>
         </section>
       </div>
+
+      <dialog id="addon-example" aria-labelledby="example-title">
+        <button type="button" id="addon-close" aria-label="Örneği kapat" autofocus>×</button>
+        <div class="addon-dialog-head">
+          <div class="addon-item-art" aria-hidden="true"></div>
+          <div><p class="eyebrow">Oyun içi örnek</p><h2 id="example-title"></h2></div>
+        </div>
+        <p id="example-question"></p>
+        <p id="example-answer"></p>
+        <div class="addon-links"></div>
+      </dialog>
     </main>
 
     <footer class="site-footer">

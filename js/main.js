@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeMobileNavigation();
   initializeCharacterExplorer();
   initializeLevelingGuide();
+  initializeAddonGuide();
   initializeAdventureDashboard();
 });
 
@@ -1794,4 +1795,344 @@ function initializeAdventureDashboard() {
   });
 
   renderTasks();
+}
+
+// Addon rehberi: art değeri, iki görseldeki çizimlerin soldan sağa sırasını belirtir.
+function initializeAddonGuide() {
+  const guide = document.querySelector(".addon-page");
+  if (!guide) return;
+
+  const addons = [
+    {
+      id: "questie", name: "Questie", topic: "Görev takibi", art: 0, groups: ["picks", "map"], keywords: "quest görev",
+      description: "Görevi nereden alacağını, hedefleri ve görevi kime teslim edeceğini haritada gösterir.",
+      question: "Görev için gereken son yaratığı bulamadın mı?",
+      example: "Haritada görev simgesinin üzerine gel. Hedefin bulunduğu bölgeyi kontrol et. Görev tamamlanınca teslim işaretine git.",
+      extra: ["Elle kurulum için QuestieDB", "questiedb"]
+    },
+    {
+      id: "plater-nameplates", name: "Plater Nameplates", topic: "Düşman can barları", art: 9,
+      groups: ["picks", "ui"], keywords: "isim plakası aggro tehdit",
+      description: "Düşmanların başındaki can barlarını düzenler. Renklerden hangi düşmanın sana saldırdığını daha kolay anlarsın.",
+      question: "Kalabalık bir grupta hedefini kaybediyor musun?",
+      example: "Savaş dışında barları küçült, savaşta büyüt. Tehdit renklerini rolüne göre ayarla. Tankla DPS için aynı renk farklı anlamlara gelebilir."
+    },
+    {
+      id: "pawn", name: "Pawn", topic: "Eşya karşılaştırma", art: 10,
+      groups: ["picks", "gear"], keywords: "item ekipman zırh silah stat upgrade",
+      description: "Yeni eşyayı üzerindekiyle karşılaştırır. Seçtiğin role göre hangi parçanın daha iyi olabileceğini gösterir.",
+      question: "İki görev ödülü arasında mı kaldın?",
+      example: "Rolüne uygun özellik ağırlıklarını seç ve imleci ödüllerin üzerine getir. Örneğin %8 artış, eşyanın puanını anlatır. Bu, hasarının da %8 artacağı anlamına gelmez."
+    },
+    {
+      id: "titan-panel", name: "Titan Panel", topic: "Bilgi çubuğu", art: 11,
+      groups: ["ui"], keywords: "titanbar titan bar fps xp gold para",
+      description: "Altınını, boş çanta yerini, konumunu ve deneyim puanını ekranın üstünde veya altında ince bir çubukta toplar.",
+      question: "Görev yaparken çantanda ne kadar yer kaldığını merak mı ediyorsun?",
+      example: "Çubuğu üste taşı. Çanta, altın ve deneyim göstergelerini açık bırak. Haritada koordinatların zaten görünüyorsa konum göstergesini kapatabilirsin."
+    },
+    {
+      id: "bartender4", name: "Bartender4", topic: "Yetenek çubukları", art: 12,
+      groups: ["ui"], keywords: "bar tuş kısayol actionbar",
+      description: "Yetenek çubuklarını taşıyabilir, küçültebilir ve tuşlarını değiştirebilirsin. Sık kullandığın beceriler gözünün önünde kalır.",
+      question: "Ekranın altı simgelerle mi doldu?",
+      example: "Sohbete /bt yaz. Savaşta kullandığın becerileri ortaya, binek ve meslekleri daha küçük bir yan çubuğa taşı. Tuş atamak için /kb yaz."
+    },
+    {
+      id: "omni-cc", name: "OmniCC", topic: "Bekleme süreleri", art: 13,
+      groups: ["ui"], keywords: "cooldown sayaç",
+      description: "Yetenek ve eşya simgelerinin üzerine kalan süreyi yazar. Bir büyüyü tekrar ne zaman kullanacağını tek bakışta görürsün.",
+      question: "Sıradaki büyüyü kesmeye yetişir misin?",
+      example: "Kesme yeteneğinin simgesindeki sayaca bak. Süre yetmeyecekse gruptan birinin sırayı almasını iste. Aynı sayıyı iki kez görürsen diğer sayacı kapat."
+    },
+    {
+      id: "sexymap", name: "SexyMap", topic: "Mini harita görünümü", art: 14,
+      groups: ["map"], keywords: "minimap arayüz çerçeve",
+      description: "Mini haritanın çerçevesini ve konumunu değiştirir. Etrafındaki düğmeleri yalnızca imleci yaklaştırınca gösterebilirsin.",
+      question: "Haritanın etrafı addon simgeleriyle mi dolu?",
+      example: "Sade bir çerçeve seç. Düğmeleri imleç üzerine gelince görünecek şekilde ayarla. İmleci çektiğinde haritanın çevresi yeniden boşalır."
+    },
+    {
+      id: "tomtom", name: "TomTom", topic: "Yol tarifi", art: 15,
+      groups: ["map"], keywords: "yön ok koordinat navigasyon rota",
+      description: "Haritada işaretlediğin hedefin yönünü bir okla gösterir. Yürürken sürekli haritayı açmana gerek kalmaz.",
+      question: "Arkadaşın sana 42, 65 koordinatını mı verdi?",
+      example: "Aynı bölgedeysen sohbete /tway 42 65 Buluşma yaz. Ok hedefin yönünü gösterir. Dağ veya nehir varsa geçidi kendin seçmen gerekir."
+    },
+    {
+      id: "atlasloot-classic-fork", name: "AtlasLoot Classic", topic: "Boss ganimetleri", art: 16,
+      groups: ["gear"], keywords: "item loot drop dungeon raid silah zırh",
+      description: "Hangi boss’tan hangi eşyaların düşebileceğini gösterir. İstediğin silah için hangi dungeon’a gideceğini önceden seçebilirsin.",
+      question: "Yeni silah ararken hangi gruba katılmalısın?",
+      example: "Dungeon listesinden girebileceğin yerleri aç. Boss’ların ganimetlerini karşılaştır ve istediğin silahı favorilerine ekle. İndirme bağlantısı Classic Era destekli AtlasLoot Classic (fork) sürümünü açar."
+    },
+    {
+      id: "auctionator", name: "Auctionator", topic: "Pazar fiyatları", art: 17,
+      groups: ["gear"], keywords: "altın ticaret satış müzayede auction house ah fiyat",
+      description: "Müzayede evindeki fiyatları tarar. Bir eşyanın üzerine geldiğinde son taramadaki değerini görürsün.",
+      question: "Topladığın madenleri satıcıya vermeli misin?",
+      example: "Müzayede evinde Auctionator sekmesinden Full Scan’i çalıştır. Cevherin birim fiyatını satıcının teklifiyle karşılaştır. Eski taramalardaki fiyatlar değişmiş olabilir."
+    },
+    {
+      id: "leatrix-plus", name: "Leatrix Plus", topic: "Satış ve tamir", art: 18,
+      groups: ["comfort"], keywords: "otomatik satıcı gri çöp repair yazı",
+      description: "Gri eşyaları satmayı ve ekipmanını tamir etmeyi otomatikleştirir. Görev metinlerini büyütmek gibi küçük ayarları da tek yerde toplar.",
+      question: "Kasabaya her dönüşünde aynı işlemleri mi yapıyorsun?",
+      example: "Sohbete /ltp yaz. Otomatik satış ve tamiri ayrı ayrı açabilirsin. Tamir için uygun bir satıcıya gitmen ve yeterli paran olması gerekir."
+    },
+    {
+      id: "whats-training", name: "What’s Training?", topic: "Sınıf eğitmeni", art: 19,
+      groups: ["comfort"], keywords: "trainer yetenek büyü skill eğitim",
+      description: "Büyü kitabında eğitmenden öğrenebileceğin yetenekleri gösterir. Şehre dönmeye değip değmeyeceğine karar vermeni kolaylaştırır.",
+      question: "Seviye atladın, hemen eğitmene gitmeli misin?",
+      example: "Büyü kitabındaki listeye bak. Sık kullandığın bir büyünün yeni seviyesi açıldıysa uğra. Diğerlerini bir sonraki şehir ziyaretine bırakabilirsin."
+    },
+    {
+      id: "immersion", name: "Immersion", topic: "Görev diyalogları", art: 20,
+      groups: ["comfort"], keywords: "npc hikaye diyalog konuşma arayüz",
+      description: "Uzun görev metinlerini portreli, kısa diyaloglar hâlinde sunar. Hikâyeyi takip ederken oyun dünyası görünür kalır.",
+      question: "Görevleri okumadan kabul ettiğini mi fark ettin?",
+      example: "Bir karakterle konuşup diyaloğu kendi hızında ilerlet. Görevleri otomatik kabul eden bir ayarın varsa kapat ki konuşmaları kaçırmayasın."
+    },
+    {
+      id: "leatrix-maps", name: "Leatrix Maps", topic: "Harita", art: 1, groups: ["map"], keywords: "harita koordinat",
+      description: "Haritana koordinatları, uçuş noktalarını ve dungeon girişlerini ekler. Hangi işaretleri göreceğini sen seçersin.",
+      question: "Grubun buluşma noktasını “42, 65” diye mi yazdı?",
+      example: "Koordinatları etkinleştir. Haritada imleci o değerlere getir ve kendi konumunla karşılaştır. İkinizin de aynı bölgenin haritasına baktığından emin ol."
+    },
+    {
+      id: "baganator", name: "Baganator", topic: "Çanta düzeni", art: 2, groups: ["gear"], keywords: "bag envanter",
+      description: "Tüm çantalarını tek pencerede toplar. Eşyaları türüne göre ayırabilir veya adını yazarak arayabilirsin.",
+      question: "Çantaların dolu, iksirlerin nerede?",
+      example: "Arama kutusuna iksirin adını yaz. Eşleşen eşyaları bir arada görürsün. Benzer eşyaları sık arıyorsan kategori görünümünü dene.",
+      extra: ["Gerekli ek paket · Syndicator", "syndicator"]
+    },
+    {
+      id: "deadly-boss-mods", name: "Deadly Boss Mods", topic: "Boss uyarıları", art: 6, stages: ["dungeon", "raid"],
+      description: "DBM, boss’un önemli yeteneklerini sayaç ve sesli uyarılarla haber verir. Saldırı gelmeden pozisyon almanı kolaylaştırır.",
+      question: "Alan saldırısı başlamadan ne zaman hareket etmelisin?",
+      example: "Sayaç azaldığında güvenli bir yer seç. Uyarı geldiğinde saldırı alanından çık. DBM kuruluysa gireceğin içerik için gereken modülün de etkin olduğunu kontrol et.",
+      dungeon: ["Dungeon modülü", "deadly-boss-mods-dbm-dungeons"],
+      raid: ["Classic Era raid modülü", "dbm-vanilla"]
+    },
+    {
+      id: "threatclassic2", name: "ThreatClassic2", topic: "Tehdit takibi", art: 4, stages: ["dungeon"],
+      description: "Seçtiğin düşmanın tehdit listesini gösterir. DPS oynarken düşmanın tanktan sana dönmek üzere olduğunu fark edebilirsin.",
+      question: "Düşman neden sürekli sana dönüyor?",
+      example: "Tehdit seviyen tankınkine yaklaştığında saldırılarını yavaşlat. Tank yeniden fark açınca devam et. Hedef değiştirdiğinde yeni düşmanın listesini kontrol et."
+    },
+    {
+      id: "details", name: "Details!", topic: "Savaş analizi", art: 3, stages: ["dungeon"],
+      description: "Savaşta verdiğin hasarı ve yaptığın iyileştirmeyi gösterir. Ölüm kaydından son darbeleri inceleyebilirsin.",
+      question: "Boss dövüşünde tank bir anda mı düştü?",
+      example: "Dövüşten sonra son karşılaşmanın ölüm kaydını aç. Tankın hangi saldırılardan ne kadar hasar aldığını inceleyip bir sonraki denemede savunma zamanlamasını planlayın."
+    },
+    {
+      id: "decursive", name: "Decursive", topic: "Zararlı etkiler", art: 5, stages: ["dungeon"],
+      description: "Sınıfının kaldırabildiği zararlı etkileri grup üyeleri üzerinde işaretler. İlgili kutuya tıklayarak temizleme büyünü kullanabilirsin.",
+      question: "Aynı anda birkaç kişiye lanet mi geldi?",
+      example: "Lanet kaldırabilen bir sınıf oynuyorsan işaretlenen oyuncuları kontrol et. Menzilindeki öncelikli hedefin kutusuna tıklayarak büyünü kullan."
+    },
+    {
+      id: "method-raid-tools", name: "Method Raid Tools", topic: "Ekip düzeni", art: 7, stages: ["raid"],
+      description: "Raid liderinin paylaştığı görevleri ekranda tutar. Hangi sırada kimin hangi yeteneği kullanacağını takip edersin.",
+      question: "İkinci kesme sırası kime aitti?",
+      example: "Liderin paylaştığı notta kendi adını ve sıranı kontrol et. Önündeki oyuncu boss’un büyüsünü kestikten sonra sıradaki büyü için hazır bekle."
+    },
+    {
+      id: "nova-world-buffs", name: "Nova World Buffs", topic: "Raid hazırlığı", art: 8, stages: ["raid"],
+      description: "World buff adı verilen geçici güçlendirmelerin ne zaman yenileneceğini gösterir. Raid öncesi hangi bölgeye uğrayacağını planlarsın.",
+      question: "Raid öncesi Songflower almaya vakit var mı?",
+      example: "Sohbete /sf map yazıp haritadaki sayaçlara bak. Yenilenme süresini yolculuk süren ve raid saatinle karşılaştır."
+    }
+  ];
+
+  const beginnerTips = {
+    picks: "İlk görevlerin için Questie, daha net can barları için Plater, iki eşya arasında kaldığında Pawn işine yarar.",
+    ui: "Bilgileri Titan Panel’de topla, yetenek çubuklarını Bartender4 ile düzenle. Düşmanları ayırt etmekte zorlanıyorsan Plater ile başla.",
+    map: "Görevleri Questie ile bul. Dünya haritası için Leatrix Maps’i, mini harita için SexyMap’i seç. Koordinata gitmek için TomTom’u kullan.",
+    gear: "Hangi eşyayı takacağına Pawn ile karar verebilir, nereden düştüğünü AtlasLoot’ta bulabilirsin. Satmadan önce Auctionator ile fiyatına bak.",
+    comfort: "Şehre dönmeden önce öğrenebileceğin büyülere bak. Satış ve tamiri hızlandırmak için Leatrix Plus’ı, görevleri okumak için Immersion’ı dene.",
+    all: "Hepsini kurman gerekmiyor. İlgini çekenleri kartın köşesindeki yer imiyle listene ekleyebilirsin."
+  };
+  const tips = {
+    dungeon: "İlk dungeon için DBM ile başla. Tank ve DPS için tehdit takibi, zararlı etkileri kaldırabilen sınıflar için Decursive faydalı.",
+    raid: "Önce ekibinin istediği addonları sor. DBM’nin raid modülünü kontrol et. Dungeon’da kullandığın tehdit ve hasar takibi burada da işine yarar."
+  };
+  const grid = guide.querySelector("#addon-grid");
+  const tip = guide.querySelector("#addon-tip");
+  const count = guide.querySelector("#addon-count");
+  const notice = guide.querySelector("#addon-notice");
+  const buttons = guide.querySelectorAll("[data-stage]");
+  const modal = guide.querySelector("#addon-example");
+  const key = "wow-classic-hub.addons.v1";
+  let stage = "start";
+  let lastStage = stage;
+  let group = "picks";
+  const tools = guide.querySelector("#addon-tools");
+  const filters = tools.querySelectorAll("[data-group]");
+  const search = tools.querySelector("#addon-search");
+  let saved = new Set();
+  try {
+    const ids = JSON.parse(localStorage.getItem(key) || "[]");
+    if (Array.isArray(ids)) saved = new Set(ids.filter(id => addons.some(item => item.id === id)));
+  } catch {
+    notice.textContent = "Kayıtlar okunamadı. Yeni bir listeyle devam edebilirsin.";
+  }
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function setArt(node, art) {
+    node.classList.toggle("addon-extra-art", art >= 9);
+    if (art >= 9) {
+      const tile = art - 9;
+      node.style.setProperty("--icon-x", ["0.8%", "33.6%", "66.4%", "99.2%"][tile % 4]);
+      node.style.setProperty("--icon-y", ["1.2%", "50%", "98.8%"][Math.floor(tile / 4)]);
+      return;
+    }
+    node.style.setProperty("--icon-x", ["1%", "50%", "99%"][art % 3]);
+    node.style.setProperty("--icon-y", ["1%", "49%", "99%"][Math.floor(art / 3)]);
+  }
+
+  function download(label, slug, name) {
+    const link = element("a", "addon-download", label);
+    link.href = "https://www.curseforge.com/wow/addons/" + slug;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", name + " · " + label + " (yeni sekme)");
+    return link;
+  }
+
+  function fillLinks(container, item) {
+    container.replaceChildren(download("CurseForge’dan indir", item.id, item.name));
+    if (item.extra) container.append(download(...item.extra, item.name));
+    // Kayıtlı listede ortak DBM kartı her iki modüle de erişim sağlar.
+    for (const mode of ["dungeon", "raid"]) {
+      if (item[mode] && (stage === "saved" || stage === mode)) {
+        container.append(download(...item[mode], item.name));
+      }
+    }
+  }
+
+  function showExample(item) {
+    setArt(modal.querySelector(".addon-item-art"), item.art);
+    modal.querySelector("#example-title").textContent = item.name;
+    modal.querySelector("#example-question").textContent = item.question;
+    modal.querySelector("#example-answer").textContent = item.example;
+    fillLinks(modal.querySelector(".addon-links"), item);
+    modal.showModal();
+  }
+
+  function updateSaveButton(button, item) {
+    const active = saved.has(item.id);
+    button.setAttribute("aria-pressed", String(active));
+    button.setAttribute("aria-label", item.name + " · Listeme ekle");
+    button.title = active ? "Listemden çıkar" : "Listeme ekle";
+    count.textContent = saved.size;
+  }
+
+  function toggleSaved(item, button, index) {
+    if (saved.has(item.id)) saved.delete(item.id);
+    else saved.add(item.id);
+    try {
+      localStorage.setItem(key, JSON.stringify([...saved]));
+      notice.textContent = "";
+    } catch {
+      notice.textContent = "Tarayıcı kayıt izni vermedi. Listen bu sayfa açıkken kullanılabilir.";
+    }
+    updateSaveButton(button, item);
+    if (stage === "saved") {
+      render();
+      const remaining = grid.querySelectorAll(".addon-save");
+      (remaining[Math.min(index, remaining.length - 1)] || guide.querySelector(".addon-list-button")).focus();
+    }
+  }
+
+  function createCard(item, index) {
+    const card = element("article", "addon-card");
+    card.style.setProperty("--delay", Math.min(index, 3) * 55 + "ms");
+    const header = element("div", "addon-card-head");
+    const picture = element("div", "addon-item-art");
+    picture.setAttribute("aria-hidden", "true");
+    setArt(picture, item.art);
+    const copy = element("div", "addon-name");
+    copy.append(element("p", "addon-topic", item.topic), element("h3", "", item.name));
+    const save = element("button", "addon-save");
+    save.type = "button";
+    save.append(element("span", "addon-bookmark"));
+    updateSaveButton(save, item);
+    save.addEventListener("click", () => toggleSaved(item, save, index));
+    header.append(picture, copy, save);
+    const example = element("button", "addon-open", "Örneği gör");
+    example.type = "button";
+    example.setAttribute("aria-label", item.name + " için örneği gör");
+    example.setAttribute("aria-haspopup", "dialog");
+    example.addEventListener("click", () => showExample(item));
+    const links = element("div", "addon-links");
+    fillLinks(links, item);
+    card.append(header, element("p", "addon-description", item.description), example, links);
+    return card;
+  }
+
+  function normalizeSearch(value) {
+    return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
+  }
+
+  function render() {
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.stage === stage)));
+    count.textContent = saved.size;
+    tools.hidden = stage !== "start";
+    let list;
+    if (stage === "start") {
+      const term = normalizeSearch(search.value);
+      filters.forEach(button => button.setAttribute("aria-pressed", String(!term && button.dataset.group === group)));
+      list = addons.filter(item => {
+        if (!item.groups) return false;
+        if (!term) return group === "all" || item.groups.includes(group);
+        const fields = [item.name, item.topic, item.keywords, item.description];
+        return fields.some(field => field && normalizeSearch(field).includes(term));
+      });
+      tip.textContent = beginnerTips[group];
+      if (term) {
+        tip.textContent = list.length ? list.length + " addon bulundu."
+          : "Eşleşme bulunamadı. Başka bir ad dene veya yukarıdan bir kategori seç.";
+      }
+    } else if (stage === "saved") {
+      list = addons.filter(item => saved.has(item.id));
+      tip.textContent = saved.size ? "Bu tarayıcıda kaydettiğin addonlar. Listeden çıkarmak için yer imine tekrar bas."
+        : "Listen boş. Bir oyun aşaması seçip istediğin addonun yer imi simgesine bas.";
+    } else {
+      list = addons.filter(item => item.stages?.includes(stage));
+      tip.textContent = tips[stage];
+    }
+    grid.classList.toggle("addon-pairs", list.length === 4 || list.length === 2);
+    grid.replaceChildren(...list.map(createCard));
+  }
+
+  search.addEventListener("input", render);
+  filters.forEach(button => button.addEventListener("click", () => {
+    group = button.dataset.group;
+    search.value = "";
+    render();
+  }));
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const next = button.dataset.stage;
+    if (next === stage && stage !== "saved") return;
+    if (next !== "saved") lastStage = next;
+    stage = stage === next ? lastStage : next;
+    render();
+  }));
+  guide.querySelector("#addon-close").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", event => {
+    if (event.target !== modal) return;
+    const box = modal.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) modal.close();
+  });
+  render();
 }
