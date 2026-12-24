@@ -2933,3 +2933,31 @@ function initializeFirstSteps() {
   quiz.addEventListener("change", recommendRealm);
   recommendRealm();
 }
+
+// Keep the controls and text still while the landscape follows the pointer.
+function initializeHarbor(hero) {
+  const water = document.createElement("div");
+  water.className = "water-glints";
+  for (let i = 0; i < 32; i++) {
+    const light = document.createElement("i");
+    Object.assign(light.style, {
+      left: (i * 37 % 94) + "%", top: (i * 19 % 97) + "%",
+      width: (10 + i * 13 % 32) + "px",
+      animationDuration: (2.6 + i % 6 * .47) + "s",
+      animationDelay: -(i * .73) + "s"
+    });
+    water.append(light);
+  }
+  hero.querySelector(".sea-air").append(water);
+  hero.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || !appearance.canMove()) return;
+    const rect = hero.getBoundingClientRect();
+    hero.style.setProperty("--view-x", (.8 - 1.6 * (event.clientX - rect.left) / rect.width) + "%");
+    hero.style.setProperty("--view-y", (.7 - 1.4 * (event.clientY - rect.top) / rect.height) + "%");
+  });
+  hero.addEventListener("pointerleave", () => {
+    hero.style.removeProperty("--view-x");
+    hero.style.removeProperty("--view-y");
+  });
+}
+document.querySelectorAll(".home-hero").forEach(initializeHarbor);

@@ -5465,3 +5465,58 @@ body:has(dialog[open]) {overflow:hidden}
 @media (prefers-reduced-motion: reduce) {
   #letter button[aria-busy="true"]::before { animation: none; }
 }
+
+/* Liman ışığı ve manzaralar arası geçiş */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .home-hero .hero-image {
+    transition: opacity 950ms ease-in-out, transform 1750ms cubic-bezier(.22,.68,.22,1), translate 700ms ease-out;
+  }
+  .sea-air::before, .sea-air::after, .water-glints {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .sea-air::before {
+    inset: 0 0 53% 18%;
+    background: radial-gradient(ellipse 37% 14% at 44% 37%, #fff4dd43, transparent),
+                radial-gradient(ellipse 29% 9% at 73% 46%, #ffefdc38, transparent);
+    animation: skyMist 24s ease-in-out infinite alternate;
+  }
+  .sea-air::after {
+    inset: 0;
+    background: radial-gradient(ellipse 23% 36% at 53% 19%, #ffefa963, #ffb45c25 44%, transparent);
+    animation: harborGlow 7s ease-in-out infinite alternate;
+  }
+  .water-glints {
+    inset: 77% 0 0 29%;
+    overflow: hidden;
+    mask-image: linear-gradient(transparent,#000 35%,#000 81%,transparent);
+  }
+  .water-glints i {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #fff1b4, transparent);
+    box-shadow: 0 0 5px #ffc55c42;
+    animation: tideLight 4s ease-in-out infinite;
+  }
+  .sea-air::after, .water-glints { transition: opacity 650ms ease; opacity: 0 }
+  .hero-image:first-child.current-scene ~ .sea-air::after,
+  .hero-image:first-child.current-scene ~ .sea-air .water-glints { opacity: 1 }
+  @media (hover:hover) and (pointer:fine) {
+    html:not(.still) .home-hero .hero-image {
+      scale: 1.024;
+      translate: var(--view-x, 0%) var(--view-y, 0%);
+    }
+  }
+  @media (max-width: 760px) {
+    .water-glints { display:none }
+    .sea-air::after { background: radial-gradient(ellipse 42% 21% at 27% 12%, #ffdb8252, transparent) }
+  }
+}
+@keyframes skyMist { from {transform:translateX(-12%)} to {transform:translateX(9%)} }
+@keyframes harborGlow { from {transform:scale(.93)} to {transform:scale(1.09)} }
+@keyframes tideLight {
+  0%,100% {opacity:0;transform:translateX(-5px) scaleX(.25)}
+  48% {opacity:.78;transform:translateX(5px) scaleX(1)}
+  83% {opacity:0;transform:translateX(11px) scaleX(.45)}
+}
