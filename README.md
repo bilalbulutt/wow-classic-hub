@@ -59,6 +59,8 @@ Adres çıkmazsa Mac’in Wi-Fi ayarlarındaki IP adresini kullan. Telefonda `12
 - **Güneş ve ay** simgeleri açık ve koyu tema arasında geçiş yapar. Hareketleri pusuladan veya ana sayfadaki duraklatma düğmesinden kapatabilirsin. Cihazda hareket azaltma açıksa site bu tercihe uyar.
 - **İletişim** formu konu, e-posta ve mesajı [Web3Forms](https://web3forms.com/) servisine `fetch` ile iletir. Başarı bildirimi servisin kabulünü gösterir. Onay alınamazsa metin korunur ve kopyalanabilir.
 
+Durak değiştirirken haritadaki ışık altın bir iz bırakır. Addon kaydettiğinde simge görünür durumdaki çantaya doğru hareket eder. Sınıf portresi ve önerilen yetenek kısa bir ışık efektiyle vurgulanır. Hareketleri kapattığında bu efektler de durur.
+
 **Örnek akış** — Karakterler sayfasında Horde → Ork → Hunter → Survival seç. Aynı uzmanlığı Cüce olarak incele. Leveling rehberinde 25. seviyeyi seçip bir yeteneği aç. Macera panelinde profilini kaydet ve kendi hedefini ekle. Ana sayfaya döndüğünde ilerleme özetini görebilirsin.
 
 Harita dört aşamadan oluşur. Kamp 1–9, Köy 10–19, Zindan 20–59 ve Kale 60. seviyeyi kapsar. Bu aralıklar rehberin önerdiği aşamalardır. Site oyun hesabına bağlanmaz.
@@ -79,11 +81,11 @@ Proje HTML, CSS ve tarayıcıda çalışan JavaScript ile hazırlandı. Aşağı
 | CSS değişkenleri, Flexbox ve Grid | [css/style.css](css/style.css) 1, 97, 1568 ve 5213. Tek harici stil dosyası kullanılır. |
 | Mobil menü ve klavye | [css/style.css](css/style.css) 826, 865 ve 4903. [js/main.js](js/main.js) 11. Menü tıklama ve Escape ile yönetilir. |
 | Tema ve animasyonlar | [js/appearance.js](js/appearance.js), [css/style.css](css/style.css) 5248 ve 5366, [js/atlas.js](js/atlas.js) 403. Tema ve hareket tercihi sayfalar arasında korunur. |
-| DOM ve olaylar | [js/atlas.js](js/atlas.js) 89 ve 108, [js/main.js](js/main.js) 96 ve 2756. Seçimler dizilerden `createElement` ile üretilir. `classList` ve `addEventListener` ile görünüm, tıklama, giriş ve klavye olayları yönetilir. |
-| JSON, yükleme, hata ve yeniden deneme | [js/main.js](js/main.js) 657 ve 1562. `fetch` ve `async/await` ile veri yüklenir ve HTTP yanıtı kontrol edilir. |
-| Arama, filtre ve favoriler | [js/main.js](js/main.js) 2567 ve 2734, [js/atlas.js](js/atlas.js) 265. Addon kataloğu kategori ve metne, sözlük iki dildeki arama terimlerine göre süzülür. |
+| DOM ve olaylar | [js/atlas.js](js/atlas.js) 89 ve 108, [js/main.js](js/main.js) 96 ve 2826. Seçimler dizilerden `createElement` ile üretilir. `classList` ve `addEventListener` ile görünüm, tıklama, giriş ve klavye olayları yönetilir. |
+| JSON, yükleme, hata ve yeniden deneme | [js/main.js](js/main.js) 667 ve 1577. `fetch` ve `async/await` ile veri yüklenir ve HTTP yanıtı kontrol edilir. |
+| Arama, filtre ve favoriler | [js/main.js](js/main.js) 2611 ve 2804, [js/atlas.js](js/atlas.js) 265. Addon kataloğu kategori ve metne, sözlük iki dildeki arama terimlerine göre süzülür. |
 | İletişim formu | [contact.html](contact.html) 56 ve [js/atlas.js](js/atlas.js) içindeki `initializeLetter()`. `required`, `type="email"` ve `minlength` kullanılır. `preventDefault()` sonrası alanlar doğrulanır ve gönderim sonucu gösterilir. |
-| Hedefler ve kalıcı kayıt | [dashboard.html](dashboard.html) 116 ve 190, [js/main.js](js/main.js) 1796, 2102, 2383 ve 2656. Hedeflerde uzunluk ve tekrar kontrolü yapılır. Girdiler `textContent` ile gösterilir. |
+| Hedefler ve kalıcı kayıt | [dashboard.html](dashboard.html) 116 ve 190, [js/main.js](js/main.js) 1811, 2146, 2427 ve 2725. Hedeflerde uzunluk ve tekrar kontrolü yapılır. Girdiler `textContent` ile gösterilir. |
 
 ## Veriler ve kaynaklar
 

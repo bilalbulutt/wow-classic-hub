@@ -466,6 +466,16 @@ function initializeCharacterExplorer() {
     const specialization = getSpecialization(classData, state.specializationId);
     const title = `${getRace(state.raceId).name} · ${classData.name}`;
     setHeroArt(elements.classArt, state.raceId, classData.id, title + " portresi");
+    const art = elements.classArt;
+    if (art.dataset.aura !== classData.id && appearance.canMove()) {
+      const hues = { hunter:"#b1d870", mage:"#72dfff", paladin:"#ffcb68", warrior:"#ff8350",
+        priest:"#fffdea", rogue:"#ad9ed6", warlock:"#8fff89", shaman:"#73acff", druid:"#56dfa0" };
+      const hue = hues[classData.id] || "#ffdb99";
+      art.animate?.([{boxShadow:"inset 0 0 0 transparent"},
+        {boxShadow:"inset 0 0 36px "+hue,offset:.32},
+        {boxShadow:"inset 0 0 0 transparent"}],{duration:780});
+    }
+    art.dataset.aura = classData.id;
     elements.portraitCaption.textContent = specialization ? title + " · " + specialization.name : title;
     renderSpecializationFocus(specialization);
   };
@@ -1251,6 +1261,11 @@ function initializeLevelingGuide() {
     const rankBadge = make("span", "talent-rank-badge", `${currentRank}/${talent.maxRank}`);
     rankBadge.setAttribute("aria-hidden", "true");
     button.append(icon, rankBadge);
+    if (isActive && appearance.canMove()) {
+      icon.animate?.([{filter:"brightness(1)",scale:"1"},
+        {filter:"brightness(1.7)",scale:"1.13"}, {filter:"brightness(1)",scale:"1"}],
+        {duration:460,easing:"ease-out"});
+    }
     return button;
   };
 
@@ -2029,9 +2044,22 @@ function initializeAdventureDashboard() {
 
   // Haritadaki ışık, seçilen iki durak arasındaki eğrileri sırayla izler.
   let travelFrame;
+  const beacon = byId("journey-light");
+  beacon.style.filter = "drop-shadow(0 0 6px #ffba3b)";
+  const trail = Array.from({length: 9}, (_, i) => {
+    const dot = beacon.cloneNode(false);
+    dot.removeAttribute("id");
+    dot.setAttribute("r", 6 - i * .55);
+    dot.setAttribute("fill", "#ffc452");
+    beacon.before(dot);
+    return dot;
+  });
+  let arrival;
   function travel(from, to) {
     const light = byId("journey-light");
     cancelAnimationFrame(travelFrame);
+    arrival?.cancel();
+    trail.forEach(dot => dot.setAttribute("opacity", 0));
     light.setAttribute("opacity", 0);
     if (from === to) return;
     const path = [...roads].slice(Math.min(from, to), Math.max(from, to));
@@ -2040,10 +2068,26 @@ function initializeAdventureDashboard() {
     const start = performance.now();
     function draw(time) {
       const step = Math.max(0, (time - start) / (path.length === 1 ? 580 : 350));
-      if (step >= path.length) {
+      if (step >= path.length || !appearance.canMove()) {
+        trail.forEach(dot => dot.setAttribute("opacity", 0));
+        if (appearance.canMove()) {
+          arrival = pins[to].querySelector("span").animate?.([
+            { boxShadow:"0 0 0 0 #ffdd89" }, { boxShadow:"0 0 0 18px transparent" }
+          ], { duration:480, easing:"ease-out" });
+        }
         light.setAttribute("opacity", 0);
         return;
       }
+      trail.forEach((dot, index) => {
+        const offset = step - (index + 1) * .021;
+        if (offset < 0) return;
+        const segment = Math.floor(offset);
+        const progress = offset - segment;
+        const pos = path[segment].getPointAtLength(lengths[segment] * (from > to ? 1 - progress : progress));
+        dot.setAttribute("cx", pos.x);
+        dot.setAttribute("cy", pos.y);
+        dot.setAttribute("opacity", .94 - index * .095);
+      });
       const i = Math.floor(step);
       const fraction = from > to ? 1 - (step - i) : step - i;
       const point = path[i].getPointAtLength(fraction * lengths[i]);
@@ -2586,6 +2630,31 @@ function initializeAddonGuide() {
   const grid = guide.querySelector("#addon-grid");
   const tip = guide.querySelector("#addon-tip");
   const count = guide.querySelector("#addon-count");
+  function packItem(button) {
+    const art = button.closest(".addon-card").querySelector(".addon-item-art");
+    const bag = guide.querySelector(".addon-list-button svg");
+    const end = bag.getBoundingClientRect();
+    const start = art.getBoundingClientRect();
+    const visible = end.top >= 0 && end.bottom <= innerHeight && start.bottom > 0;
+    const badge = art.cloneNode(false);
+    const x = visible ? start.left + start.width / 2 : innerWidth - 36;
+    const y = visible ? start.top + start.height / 2 : 85;
+    const dx = visible ? end.left + end.width / 2 - x : 0;
+    const dy = visible ? end.top + end.height / 2 - y : -42;
+    Object.assign(badge.style, { position:"fixed", left:x-21+"px", top:y-21+"px",
+      width:"42px", height:"42px", zIndex:999, pointerEvents:"none", boxShadow:"0 0 16px #ffc263" });
+    document.body.append(badge);
+    const flight = badge.animate([
+      {transform:"scale(.8)",opacity:0},
+      {transform:"translate("+dx*.45+"px,"+(dy*.45-24)+"px)",opacity:1,offset:.45},
+      {transform:"translate("+dx+"px,"+dy+"px) scale(.28)",opacity:0}
+    ], {duration:510,easing:"ease-in-out"});
+    flight.onfinish = flight.oncancel = () => badge.remove();
+    const target = visible ? bag : button;
+    target.animate([{transform:"none"},{transform:"rotate(-12deg) scale(1.2)"},
+      {transform:"rotate(9deg)"},{transform:"none"}],{delay:340,duration:300});
+  }
+
   const notice = guide.querySelector("#addon-notice");
   const buttons = guide.querySelectorAll("[data-stage]");
   const modal = guide.querySelector("#addon-example");
@@ -2663,6 +2732,7 @@ function initializeAddonGuide() {
     }
     updateSaveButton(button, item);
     if (appearance.canMove()) {
+      if (saved.has(item.id) && button.animate) packItem(button);
       count.animate?.([{transform: "scale(1.5)"}, {transform: "scale(1)"}], {duration: 260});
     }
     if (stage === "saved") {
