@@ -304,44 +304,47 @@ function initializeLetter() {
     if (event.target.hasAttribute("aria-invalid")) validate(event.target);
   });
   const send = form.querySelector("button[type=submit]");
+  // Let FormSubmit display its confirmation or verification challenge directly.
+  form.action = form.action.replace("/ajax/", "/");
+  form.target = "_blank";
+  form.rel = "noopener";
+  const subject = document.createElement("input");
+  subject.type = "hidden";
+  subject.name = "_subject";
+  form.append(subject);
+
+  const direct = document.querySelector(".direct-mail");
+  if (direct) {
+    const address = direct.href;
+    direct.addEventListener("click", () => {
+      const title = "WoW Classic Hub · " + topic.value;
+      const body = message.value + "\r\n\r\nEmail: " + reply.value;
+      direct.href = address + "?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+    });
+  }
+
+  const notice = document.createElement("small");
+  function explain() {
+    const english = document.documentElement.lang === "en";
+    notice.textContent = english
+      ? "Check the new tab for confirmation. If asked, complete the verification there. If the service is unavailable, use the email link below to open a draft."
+      : "Gönderim sonucunu yeni sekmede kontrol et. İstenirse doğrulamayı orada tamamla. Servis açılmazsa aşağıdaki e-posta bağlantısıyla taslak oluşturabilirsin.";
+  }
+  send.before(notice);
+  explain();
+  document.addEventListener("site-language", explain);
   send.disabled = false;
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    if (send.disabled) return;
-    result.replaceChildren();
+  form.addEventListener("submit", event => {
+    if (send.disabled) return event.preventDefault();
     const invalid = fields.filter(field => !validate(field));
     if (invalid.length) {
+      event.preventDefault();
       invalid[0].focus();
       return;
     }
-    const data = new FormData(form);
-    data.set("_subject", "WoW Classic Hub · " + topic.value);
+    subject.value = "WoW Classic Hub · " + topic.value;
     send.disabled = true;
-    fields.forEach(field => field.disabled = true);
-    result.textContent = "Gönderiliyor…";
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
-    try {
-      const response = await fetch(form.action, {
-        method: "POST", body: data, headers: { Accept: "application/json" },
-        signal: controller.signal, credentials: "omit"
-      });
-      const info = await response.json();
-      if (/activat|confirm your email/i.test(info.message || "")) {
-        result.textContent = "Form henüz etkinleştirilmedi. Lütfen aşağıdaki adrese yaz.";
-        return;
-      }
-      if (!response.ok || String(info.success) !== "true") throw new Error("Submission unconfirmed");
-      form.reset();
-      form.querySelector("#counter").textContent = "0 / 500";
-      result.textContent = "Mesajın gönderim için kabul edildi. Teşekkürler!";
-    } catch {
-      result.textContent = "Gönderim doğrulanamadı. Mesajın burada duruyor. Tekrar deneyebilir veya aşağıdaki adrese yazabilirsin.";
-    } finally {
-      clearTimeout(timer);
-      fields.forEach(field => field.disabled = false);
-      send.disabled = false;
-    }
+    setTimeout(() => { send.disabled = false; }, 3000);
   });
 }
 initializeLetter();
