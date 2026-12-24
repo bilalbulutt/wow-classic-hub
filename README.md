@@ -48,7 +48,7 @@ Adres çıkmazsa Mac’in Wi-Fi ayarlarındaki IP adresini kullan. Telefonda `12
 | [Leveling](leveling.html) | 1–60 arasında seviye seç. Yeteneklerin puanlarını, ön koşullarını ve nasıl geliştiğini incele. Telefonda üç ağaç arasında sekmelerle geçiş yap. |
 | [Addonlar](addons.html) | 21 eklentiyi arayıp filtrele. Kullanım örneklerine, indirme bağlantılarına ve kurulum adımlarına ulaş. Beğendiklerini listene ekle. |
 | [Macera paneli](dashboard.html) | Karakterine özel hedefler ekle. Seviye, haritadaki durağı ve önerileri belirler. Oyunda tamamladığın görevleri kendin işaretlersin. |
-| [İletişim](contact.html) | Eksik bilgi veya bağlantı bildir, addon öner. Mesajını doğrudan siteden gönder. |
+| [İletişim](contact.html) | Eksik bilgi veya bağlantı bildir, addon öner. Taslağı e-posta uygulamanda aç. |
 
 ### Rehber pusulası
 
@@ -57,7 +57,7 @@ Adres çıkmazsa Mac’in Wi-Fi ayarlarındaki IP adresini kullan. Telefonda `12
 - **Oyun sözlüğü** 27 terim içerir. Klavyede `/` ile sözlüğü aç, “loot” veya “ganimet” yaz. **Esc** pencereyi kapatır.
 - **EN / TR** düğmesi üst menüde ve Pusula’da bulunur. Yedi sayfanın dilini birlikte değiştirir. [js/language.js](js/language.js) dinamik metinleri de çevirir ve tercihi tarayıcıda saklar. Kendi yazdığın mesajlar ve hedefler olduğu gibi kalır.
 - **Güneş ve ay** simgeleri açık ve koyu tema arasında geçiş yapar. Hareketleri pusuladan veya ana sayfadaki duraklatma düğmesinden kapatabilirsin. Cihazda hareket azaltma açıksa site bu tercihe uyar.
-- **İletişim** formu konu, e-posta ve mesajı [FormSubmit](https://formsubmit.co/ajax-documentation) servisine POST ile iletir. İlk kullanımda alıcı adresi e-postayla etkinleştirilmelidir. Hata durumunda metin korunur. Gönderim onayı gelen kutusuna teslim garantisi vermez.
+- **İletişim** formu `mailto:` ile varsayılan e-posta uygulamasında taslak açar. Gönderimi kullanıcı tamamlar. Uygulama açılmazsa mesaj kopyalanabilir.
 
 **Örnek akış** — Karakterler sayfasında Horde → Ork → Hunter → Survival seç. Aynı uzmanlığı Cüce olarak incele. Leveling rehberinde 25. seviyeyi seçip bir yeteneği aç. Macera panelinde profilini kaydet ve kendi hedefini ekle. Ana sayfaya döndüğünde ilerleme özetini görebilirsin.
 
@@ -82,7 +82,7 @@ Proje HTML, CSS ve tarayıcıda çalışan JavaScript ile hazırlandı. Aşağı
 | DOM ve olaylar | [js/atlas.js](js/atlas.js) 89 ve 108, [js/main.js](js/main.js) 96 ve 2756. Seçimler dizilerden `createElement` ile üretilir. `classList` ve `addEventListener` ile görünüm, tıklama, giriş ve klavye olayları yönetilir. |
 | JSON, yükleme, hata ve yeniden deneme | [js/main.js](js/main.js) 657 ve 1562. `fetch` ve `async/await` ile veri yüklenir ve HTTP yanıtı kontrol edilir. |
 | Arama, filtre ve favoriler | [js/main.js](js/main.js) 2567 ve 2734, [js/atlas.js](js/atlas.js) 265. Addon kataloğu kategori ve metne, sözlük iki dildeki arama terimlerine göre süzülür. |
-| İletişim formu | [contact.html](contact.html) 55 ve [js/atlas.js](js/atlas.js) 282–342. `required`, `type="email"` ve `minlength` kullanılır. `preventDefault()` sonrası alan hataları veya gönderim durumu gösterilir. |
+| İletişim formu | [contact.html](contact.html) 55 ve [js/atlas.js](js/atlas.js) içindeki `initializeLetter()`. `required`, `type="email"` ve `minlength` kullanılır. `preventDefault()` sonrası alanlar doğrulanır ve geçerli taslak açılır. |
 | Hedefler ve kalıcı kayıt | [dashboard.html](dashboard.html) 116 ve 190, [js/main.js](js/main.js) 1796, 2102, 2383 ve 2656. Hedeflerde uzunluk ve tekrar kontrolü yapılır. Girdiler `textContent` ile gösterilir. |
 
 ## Veriler ve kaynaklar
@@ -99,7 +99,7 @@ Tarayıcının Fetch API’si üç yerel veri dosyasını okur. Harici bir API a
 
 **Kendi katkılarım** — WoW Classic Era deneyimimden yola çıkarak rehberin konusunu ve oyuncunun ilk görevden ilk raid’e kadar izleyeceği yolu belirledim. Başlangıç listesine Plater, Titan Panel ve Pawn gibi eklentilerin eklenmesini önerdim. Portreleri ve yetenek ağacının görünümünü inceleyip hangi görsellerin değişeceğini belirledim. Güncellemeleri yerel projeme uyguladım ve Safari’de denedim. Uzmanlık değiştirirken ikinci karakter oluştuğunu tespit edip düzeltmeyi kontrol ettim. Son incelemede temalar, animasyonlar, dil desteği, iletişim ve sekme simgesi için örnekler ve geri bildirim verdim.
 
-**Yapay zekâ desteği** — Araştırma, eklenti bilgilerinin ve Türkçe metinlerin hazırlanması, HTML, CSS ve JavaScript kodlarının geliştirilmesi, JSON verilerinin düzenlenmesi, hata düzeltmeleri, otomatik testler ve README için ChatGPT ve Codex kullandım. Portreler, manzaralar ve [yetenek simgeleri](img/talents/ATTRIBUTION.md) OpenAI görsel üretim araçlarıyla hazırlandı. Pusula simgesinin SVG kodu, site genelindeki İngilizce çeviriler, iki dilli hızlı rehber, sınıf önerileri, tema, hareketler ve FormSubmit bağlantısı ve iletişim formu da yapay zekâ desteğiyle hazırlandı. Hazır site şablonu veya arayüz kütüphanesi kullanılmadı.
+**Yapay zekâ desteği** — Araştırma, eklenti bilgilerinin ve Türkçe metinlerin hazırlanması, HTML, CSS ve JavaScript kodlarının geliştirilmesi, JSON verilerinin düzenlenmesi, hata düzeltmeleri, otomatik testler ve README için ChatGPT ve Codex kullandım. Portreler, manzaralar ve [yetenek simgeleri](img/talents/ATTRIBUTION.md) OpenAI görsel üretim araçlarıyla hazırlandı. Pusula simgesinin SVG kodu, site genelindeki İngilizce çeviriler, iki dilli hızlı rehber, sınıf önerileri, tema, hareketler ve iletişim formu da yapay zekâ desteğiyle hazırlandı. Hazır site şablonu veya arayüz kütüphanesi kullanılmadı.
 
 ## Testler
 
