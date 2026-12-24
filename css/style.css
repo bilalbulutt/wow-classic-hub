@@ -5449,3 +5449,19 @@ body:has(dialog[open]) {overflow:hidden}
   text-underline-offset: .25em;
 }
 #copy-letter:hover { color: var(--brass); }
+
+#letter button[aria-busy="true"] { cursor: wait; }
+#letter button[aria-busy="true"]::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  margin-right: .6em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: letter-spin .8s linear infinite;
+}
+@keyframes letter-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #letter button[aria-busy="true"]::before { animation: none; }
+}
