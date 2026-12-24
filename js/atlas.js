@@ -290,7 +290,7 @@ function initializeLetter() {
   function validate(field) {
     let error = "";
     if (field === topic && !topic.value) error = "Bir konu seç.";
-    if (field === reply && (!reply.validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply.value))) {
+    if (field === reply && reply.value && (!reply.validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply.value))) {
       error = "Geçerli bir e-posta adresi yaz.";
     }
     if (field === message && message.value.trim().length < 10) error = "Mesajını en az 10 karakterle anlat.";
@@ -304,81 +304,62 @@ function initializeLetter() {
     if (event.target.hasAttribute("aria-invalid")) validate(event.target);
   });
   const send = form.querySelector("button[type=submit]");
-  // Keep the visitor on the page. Only clear the form after a positive API response.
-  const endpoint = new URL(form.action);
-  if (!endpoint.pathname.startsWith("/ajax/")) endpoint.pathname = "/ajax" + endpoint.pathname;
+  const copy = form.querySelector("#copy-letter");
   const direct = document.querySelector(".direct-mail");
-  if (direct) {
-    const address = direct.href;
-    direct.addEventListener("click", () => {
-      const title = "WoW Classic Hub · " + topic.value;
-      const body = message.value + "\r\n\r\nEmail: " + reply.value;
-      direct.href = address + "?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
-    });
-  }
-
-  const messages = {
-    pending: ["Gönderiliyor…", "Sending…"],
-    accepted: ["FormSubmit mesajını kabul etti. Teşekkürler!", "FormSubmit accepted your message. Thank you!"],
-    offline: ["İnternet bağlantını kontrol et. Mesajın gönderilmedi.", "You're offline. Your message wasn't sent."],
-    limit: ["FormSubmit geçici olarak gönderimi sınırladı. Lütfen biraz bekle.", "FormSubmit is limiting submissions. Please wait before trying again."],
-    activation: ["Site sahibinin alıcı adresini doğrulaması gerekiyor.", "The site owner needs to confirm the recipient address."],
-    rejected: ["FormSubmit mesajı kabul etmedi. Aşağıdaki e-posta adresini kullanabilirsin.", "FormSubmit declined the message. You can use the email link below."],
-    unavailable: ["FormSubmit şu an yanıt veremiyor. Mesajın burada duruyor.", "FormSubmit is unavailable. Your message is still here."],
-    unknown: ["Gönderim onayı alınamadı. Mesajın ulaşmış olabilir. Metnin burada duruyor.", "No confirmation received. Your message may have gone through. Your text is still here."]
-  };
-  let status = "";
-  function show(key, code = "") {
-    status = key;
-    result.dataset.code = code;
-    const text = messages[key][document.documentElement.lang === "en" ? 1 : 0];
-    result.textContent = code ? text + " (" + code + ")" : text;
-  }
-  document.addEventListener("site-language", () => {
-    if (status) show(status, result.dataset.code);
-  });
-  form.addEventListener("input", () => { status = ""; });
-  send.disabled = false;
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    if (send.disabled) return;
-    const invalid = fields.filter(field => !validate(field));
-    if (invalid.length) {
-      invalid[0].focus();
-      return;
+  const english = () => document.documentElement.lang === "en";
+  let status;
+  function updateLabels() {
+    const en = english();
+    const label = form.querySelector('label[for="reply"]');
+    if (copy) {
+      label.textContent = en ? "Reply email (optional)" : "Yanıt adresin (isteğe bağlı)";
+      copy.textContent = en ? "Copy message" : "Mesajı kopyala";
     }
-    if (!navigator.onLine) return show("offline");
-    const data = Object.fromEntries(new FormData(form));
-    data._subject = "WoW Classic Hub · " + topic.value;
-    send.disabled = true;
-    fields.forEach(field => { field.disabled = true; });
-    show("pending");
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45000);
+    const note = form.querySelector("#mail-note") || form.querySelector("p");
+    note.textContent = en ? "The recipient, subject and message are filled in. Tap Send in your email app." :
+      "Alıcı, konu ve mesaj hazır açılır. Gönderimi e-posta uygulamanda tamamla.";
+    send.textContent = en ? "Open email app →" : "E-postada aç →";
+    if (status) result.textContent = status[en ? 1 : 0];
+  }
+  function notify(tr, en) {
+    status = [tr, en];
+    result.textContent = status[english() ? 1 : 0];
+  }
+  form.addEventListener("input", () => { status = null; });
+  document.addEventListener("site-language", updateLabels);
+  updateLabels();
+  function draft() {
+    const subject = "WoW Classic Hub · " + topic.value;
+    let body = message.value.trim().replace(/\r?\n/g, "\r\n");
+    if (reply.value) body += "\r\n\r\n" + (english() ? "Reply to: " : "Yanıt adresi: ") + reply.value;
+    return { subject, body };
+  }
+  function valid() {
+    const invalid = fields.filter(field => !validate(field));
+    if (invalid.length) invalid[0].focus();
+    return !invalid.length;
+  }
+  send.disabled = false;
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!valid()) return;
+    const { subject, body } = draft();
+    notify("Uygulama açılmadıysa mesajı kopyalayıp aşağıdaki adrese gönderebilirsin.",
+      "If no app opens, copy the message and send it to the address below.");
+    window.location.href = direct.href + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+  if (!copy) return;
+  copy.disabled = false;
+  copy.addEventListener("click", async () => {
+    if (!valid()) return;
+    const { subject, body } = draft();
     try {
-      const response = await fetch(endpoint, {
-        method: "POST", body: JSON.stringify(data),
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        credentials: "omit", signal: controller.signal
-      });
-      const code = response.status;
-      if (code === 429) return show("limit", code);
-      if (code >= 500) return show("unavailable", code);
-      const info = await response.json().catch(() => null);
-      const reason = String(info?.message || "");
-      if (/activat|confirm your email/i.test(reason)) return show("activation");
-      if (/too many|rate limit/i.test(reason)) return show("limit");
-      if (!response.ok || String(info?.success) === "false") return show("rejected", response.ok ? "" : code);
-      if (String(info?.success) !== "true") return show("unknown", "FORMAT");
-      form.reset();
-      form.querySelector("#counter").textContent = "0 / 500";
-      show("accepted");
-    } catch (error) {
-      show("unknown", error.name === "AbortError" ? "TIMEOUT" : "NETWORK");
-    } finally {
-      clearTimeout(timer);
-      fields.forEach(field => { field.disabled = false; });
-      send.disabled = false;
+      await navigator.clipboard.writeText(subject + "\n\n" + body);
+      notify("Mesaj kopyalandı. E-postana yapıştırıp aşağıdaki adrese gönder.", "Copied. Paste it into an email and send it to the address below.");
+    } catch {
+      message.focus();
+      message.select();
+      notify("Metni seçtim. Cihazının Kopyala komutunu kullan.", "Text selected. Use your device’s Copy command.");
     }
   });
 }
