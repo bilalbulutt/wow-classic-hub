@@ -52,23 +52,24 @@
         <p>Eksik bir görev, açılmayan bir bağlantı ya da çok işine yarayan bir addon mu var? Hangi sayfaya baktığını yaz, birlikte güncelleyelim.</p>
       </section>
       <section class="post-form" aria-labelledby="post-heading">
-        <h2 id="post-heading">Mesajını hazırla</h2>
-        <form id="letter" novalidate>
+        <h2 id="post-heading">Mesajını yaz</h2>
+        <form id="letter" method="post" action="https://formsubmit.co/ajax/bilalbulutt7@gmail.com" novalidate>
           <label for="topic">Konu</label>
-          <select id="topic" required aria-describedby="topic-error">
+          <select name="topic" id="topic" required aria-describedby="topic-error">
             <option value="">Konu seç</option>
             <option>Bilgi düzeltmesi</option><option>Addon önerisi</option>
             <option>Teknik sorun</option><option>Diğer</option>
           </select>
           <small id="topic-error"></small>
           <label for="reply">E-posta adresin</label>
-          <input id="reply" type="email" autocomplete="email" required maxlength="120" placeholder="ad@ornek.com" aria-describedby="reply-error">
+          <input name="email" id="reply" type="email" autocomplete="email" required maxlength="120" placeholder="ad@ornek.com" aria-describedby="reply-error">
           <small id="reply-error"></small>
           <label for="message">Mesajın <span id="counter">0 / 500</span></label>
-          <textarea id="message" rows="4" required minlength="10" maxlength="500" placeholder="Hangi sayfada neyi değiştirelim?" aria-describedby="message-error"></textarea>
+          <textarea name="message" id="message" rows="4" required minlength="10" maxlength="500" placeholder="Hangi sayfada neyi değiştirelim?" aria-describedby="message-error"></textarea>
           <small id="message-error"></small>
-          <p>Taslak cihazında hazırlanır. Gönderimi e-posta uygulamanda tamamlarsın. Bilgilerin bu sitede saklanmaz.</p>
-          <button class="button-link" type="submit">Taslağı hazırla →</button>
+          <p>Gönderdiğinde e-posta adresin ve mesajın FormSubmit aracılığıyla bize iletilir. Lütfen şifre veya hesap bilgisi paylaşma.</p>
+          <button class="button-link" type="submit" disabled>Gönder →</button>
+          <noscript>Göndermek için aşağıdaki e-posta adresini kullan.</noscript>
           <div role="status" id="letter-status"></div>
         </form>
         <a class="direct-mail" href="mailto:bilalbulutt7@gmail.com">bilalbulutt7@gmail.com</a>

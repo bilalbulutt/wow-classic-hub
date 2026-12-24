@@ -115,7 +115,7 @@ const siteLanguage = (() => {
   "Gezgin postası": "Traveler’s mail",
   "Bize yaz": "Write to us",
   "Eksik bir görev, açılmayan bir bağlantı ya da çok işine yarayan bir addon mu var? Hangi sayfaya baktığını yaz, birlikte güncelleyelim.": "Missing a quest, found a broken link or love an addon? Tell us which page we should update.",
-  "Mesajını hazırla": "Prepare your message",
+  "Mesajını yaz": "Write your message",
   "Konu": "Topic",
   "Konu seç": "Choose a topic",
   "Bilgi düzeltmesi": "Correction",
@@ -126,8 +126,8 @@ const siteLanguage = (() => {
   "ad@ornek.com": "you@example.com",
   "Mesajın": "Message",
   "Hangi sayfada neyi değiştirelim?": "Which page should we change and how?",
-  "Taslak cihazında hazırlanır. Gönderimi e-posta uygulamanda tamamlarsın. Bilgilerin bu sitede saklanmaz.": "The draft stays on your device. Send it from your email app. This site does not store your details.",
-  "Taslağı hazırla →": "Prepare draft →",
+  "Gönderdiğinde e-posta adresin ve mesajın FormSubmit aracılığıyla bize iletilir. Lütfen şifre veya hesap bilgisi paylaşma.": "FormSubmit forwards your email address and message to us. Please do not share passwords or account details.",
+  "Gönder →":"Send →",
   "Ana sayfaya dön →": "Back to home →",
   "Classic Era’da ilk kampından raid hazırlığına kadar görevlerini takip et. Karakterini ve favori addonlarını bu tarayıcıda sakla.": "Track your journey from camp to raid. Save your character and favorite addons in this browser.",
   "Macera Paneli | WoW Classic Hub": "Adventure log — WoW Classic Hub",
@@ -891,8 +891,10 @@ const siteLanguage = (() => {
     "Kilitli":"Locked","Koyu temaya geç":"Switch to dark mode","Hareketi başlat":"Resume motion",
     "Bir konu seç.":"Choose a topic.","Geçerli bir e-posta adresi yaz.":"Enter a valid email address.",
     "Mesajını en az 10 karakterle anlat.":"Enter at least 10 characters.",
-    "E-posta uygulamasını aç →":"Open email app →",
-    "Taslak hazır. Son adımda e-posta uygulamanda Gönder’e bas.":"Draft ready. Press Send in your email app to finish.",
+    "Gönderiliyor…":"Sending…",
+    "Mesajın gönderim için kabul edildi. Teşekkürler!":"Your message was accepted for sending. Thank you!",
+    "Gönderim doğrulanamadı. Mesajın burada duruyor. Tekrar deneyebilir veya aşağıdaki adrese yazabilirsin.":"We could not confirm submission. Your message is still here. Try again or use the email address below.",
+    "Form henüz etkinleştirilmedi. Lütfen aşağıdaki adrese yaz.":"This form is awaiting activation. Please use the email address below.",
     "yatırıldı / 60. seviye hedefi":"spent / level 60 target",
     "Icy Veins – WoW Classic class rolleri ve PvE değerlendirmesi":"Icy Veins – Classic roles and PvE overview",
     "Zockify – Classic Era talent ağacı ve rank/ön koşul kuralları":"Zockify – Talent trees, ranks and prerequisites"
@@ -967,8 +969,9 @@ const siteLanguage = (() => {
       apply(node,"text",node.data,x=>node.data=x);
       return;
     }
-    if(node.nodeType!==1 || node.matches("script,style,.atlas,.language-switch,[data-user],textarea")) return;
+    if(node.nodeType!==1 || node.matches("script,style,.atlas,.language-switch,[data-user]")) return;
     for(const key of attrs) if(node.hasAttribute(key)) apply(node,key,node.getAttribute(key),x=>node.setAttribute(key,x));
+    if(node.matches("textarea")) return;
     for(const child of node.childNodes) paint(child);
   }
   function sync() {

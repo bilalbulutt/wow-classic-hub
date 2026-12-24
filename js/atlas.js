@@ -287,7 +287,6 @@ function initializeLetter() {
   const message = form.querySelector("#message");
   const result = form.querySelector("#letter-status");
   const fields = [topic, reply, message];
-  document.addEventListener("site-language", () => { if(result.querySelector("a")) form.requestSubmit(); });
   function validate(field) {
     let error = "";
     if (field === topic && !topic.value) error = "Bir konu seç.";
@@ -304,21 +303,45 @@ function initializeLetter() {
     form.querySelector("#counter").textContent = message.value.length + " / 500";
     if (event.target.hasAttribute("aria-invalid")) validate(event.target);
   });
-  form.addEventListener("submit", event => {
+  const send = form.querySelector("button[type=submit]");
+  send.disabled = false;
+  form.addEventListener("submit", async event => {
     event.preventDefault();
+    if (send.disabled) return;
+    result.replaceChildren();
     const invalid = fields.filter(field => !validate(field));
     if (invalid.length) {
       invalid[0].focus();
       return;
     }
-    const body = message.value.trim() + (siteLanguage.english ? "\r\n\r\nContact · " : "\r\n\r\nİletişim · ") + reply.value.trim();
-    const link = document.createElement("a");
-    link.href = document.querySelector(".direct-mail").href +
-      "?subject=" + encodeURIComponent("WoW Classic Hub · " + topic.value) +
-      "&body=" + encodeURIComponent(body);
-    link.textContent = "E-posta uygulamasını aç →";
-    result.replaceChildren("Taslak hazır. Son adımda e-posta uygulamanda Gönder’e bas. ",link);
-    link.focus();
+    const data = new FormData(form);
+    data.set("_subject", "WoW Classic Hub · " + topic.value);
+    send.disabled = true;
+    fields.forEach(field => field.disabled = true);
+    result.textContent = "Gönderiliyor…";
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(form.action, {
+        method: "POST", body: data, headers: { Accept: "application/json" },
+        signal: controller.signal, credentials: "omit"
+      });
+      const info = await response.json();
+      if (/activat|confirm your email/i.test(info.message || "")) {
+        result.textContent = "Form henüz etkinleştirilmedi. Lütfen aşağıdaki adrese yaz.";
+        return;
+      }
+      if (!response.ok || String(info.success) !== "true") throw new Error("Submission unconfirmed");
+      form.reset();
+      form.querySelector("#counter").textContent = "0 / 500";
+      result.textContent = "Mesajın gönderim için kabul edildi. Teşekkürler!";
+    } catch {
+      result.textContent = "Gönderim doğrulanamadı. Mesajın burada duruyor. Tekrar deneyebilir veya aşağıdaki adrese yazabilirsin.";
+    } finally {
+      clearTimeout(timer);
+      fields.forEach(field => field.disabled = false);
+      send.disabled = false;
+    }
   });
 }
 initializeLetter();
