@@ -348,9 +348,8 @@ function initializeLetter() {
       return;
     }
     if (!navigator.onLine) return show("offline");
-    // A standard URL-encoded POST needs no cross-origin preflight or file upload.
-    const body = new URLSearchParams(new FormData(form));
-    body.set("_subject", "WoW Classic Hub · " + topic.value);
+    const data = Object.fromEntries(new FormData(form));
+    data._subject = "WoW Classic Hub · " + topic.value;
     send.disabled = true;
     fields.forEach(field => { field.disabled = true; });
     show("pending");
@@ -358,7 +357,8 @@ function initializeLetter() {
     const timer = setTimeout(() => controller.abort(), 45000);
     try {
       const response = await fetch(endpoint, {
-        method: "POST", body, headers: { Accept: "application/json" },
+        method: "POST", body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         credentials: "omit", signal: controller.signal
       });
       const code = response.status;
