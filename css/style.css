@@ -5520,3 +5520,88 @@ body:has(dialog[open]) {overflow:hidden}
   48% {opacity:.78;transform:translateX(5px) scaleX(1)}
   83% {opacity:0;transform:translateX(11px) scaleX(.45)}
 }
+
+/* Side lighting stays inside the artwork, below the captions. */
+#class-art {position:relative; isolation:isolate}
+.selection-fx, .previous-hero {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none;
+}
+.faction-banner .selection-fx {z-index:-1}
+.previous-hero {background:center/cover; animation:portraitFade .48s ease-out both}
+@keyframes portraitFade {to {opacity:0}}
+.selection-fx i {
+  position:absolute; width:5px; height:5px; border-radius:50%;
+  background:currentColor; box-shadow:0 0 9px currentColor;
+  animation:emberRise 1.45s ease-out both;
+}
+@keyframes emberRise {
+  0% {opacity:0;transform:translateY(60px) scale(.4)}
+  26% {opacity:1}
+  100% {opacity:0;transform:translate(var(--sway),-85px) scale(.2)}
+}
+.fx-alliance i, .fx-paladin i {
+  width:9%; height:160%; top:-30%!important; border-radius:0;
+  background:linear-gradient(90deg,transparent,currentColor,transparent);
+  box-shadow:none; color:#ffdc78; animation:goldRay 1.4s ease both;
+}
+.fx-alliance i {width:38%;left:0!important;color:#65baff;animation:bannerSweep 1.65s ease both}
+.fx-alliance i+i {color:#ffdc84;width:24%;animation-delay:.42s!important}
+@keyframes bannerSweep {
+  from {opacity:0;transform:translateX(-150%) skewX(-23deg)}
+  38% {opacity:.58}
+  to {opacity:0;transform:translateX(480%) skewX(-23deg)}
+}
+@keyframes goldRay {
+  0%,100% {opacity:0;transform:skewX(-17deg) scaleX(.2)}
+  42% {opacity:.62;transform:skewX(-17deg) scaleX(1.6)}
+}
+.fx-horde {background:radial-gradient(ellipse at 85% 110%,#f32b0099,transparent 65%);animation:flare 2.3s both}
+.fx-horde i,.fx-warrior i {color:#ffcf64;box-shadow:0 0 7px 2px #ff4713}
+.fx-horde i:nth-child(odd) {color:#ff652a;width:3px;height:8px}
+.fx-warrior i {width:2px;height:15px;animation:steelSpark .72s ease-out both}
+@keyframes steelSpark {
+  from {opacity:0;transform:translateY(40px) rotate(20deg)}
+  20% {opacity:1}
+  to {opacity:0;transform:translate(32px,-65px) rotate(20deg) scaleY(.15)}
+}
+.fx-hunter i {
+  width:9px;height:16px;border-radius:90% 0;
+  background:linear-gradient(30deg,#60812b 47%,#dfdc80 51%,#99b947 56%);
+  box-shadow:0 1px 5px #15290a88; animation:leafFall 2s ease-in-out both;
+}
+@keyframes leafFall {
+  from {opacity:0;transform:translateY(-85px) rotate(-50deg)}
+  35% {opacity:1;transform:translate(var(--sway),-24px) rotate(65deg)}
+  to {opacity:0;transform:translateY(95px) rotate(215deg)}
+}
+.fx-mage i,.fx-priest i {
+  width:13px;height:13px;color:#9eeaff;filter:drop-shadow(0 0 5px #359bff);
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+}
+.fx-priest {background:radial-gradient(ellipse at 50% 18%,transparent 40%,#fffdea80);animation:flare 2.3s both}
+.fx-priest i {color:white;filter:none;animation:flare 1.4s both}
+@keyframes flare {0%,100% {opacity:0} 40% {opacity:1}}
+.fx-rogue i,.fx-warlock i {
+  width:40%;height:34%;margin:-17% 0 0 -20%;box-shadow:none;
+  background:radial-gradient(ellipse,#0a061bed,transparent 70%);animation:veil 2s ease both;
+}
+.fx-warlock i {background:radial-gradient(ellipse,#81ff7399,#14ad5344 35%,transparent 70%)}
+@keyframes veil {
+  from {opacity:0; transform:translateY(45px) scale(.6)}
+  40% {opacity:1}
+  to {opacity:0;transform:translate(var(--sway),-55px) scale(1.6) rotate(55deg)}
+}
+.fx-druid i {color:#ceff79;box-shadow:0 0 9px 3px #57df7b;animation:firefly 2s ease both}
+@keyframes firefly {
+  from {opacity:0;transform:translateY(30px)}
+  45% {opacity:1;transform:translate(var(--sway),-10px)}
+  to {opacity:0;transform:translateY(-42px)}
+}
+.fx-shaman i {
+  width:12%;height:37%;border-radius:0;
+  background:linear-gradient(90deg,#55baff,white,#69baff);
+  clip-path:polygon(86% 0,45% 41%,80% 37%,0 100%,57% 45%,28% 49%);
+  animation:flare .62s ease-out both;
+}
+.fx-shaman {filter:drop-shadow(0 0 5px #459bff)}
+.still .selection-fx {display:none}

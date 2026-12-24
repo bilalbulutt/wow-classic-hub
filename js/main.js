@@ -449,7 +449,7 @@ function initializeCharacterExplorer() {
   const renderClassDetail = () => {
     const classData = getClass(state.classId);
     elements.classDetail.hidden = !classData;
-    if (!classData) return;
+    if (!classData) { delete elements.classArt.dataset.aura; return; }
 
     elements.className.textContent = classData.name;
     elements.classSummary.textContent = classData.summary;
@@ -465,17 +465,13 @@ function initializeCharacterExplorer() {
 
     const specialization = getSpecialization(classData, state.specializationId);
     const title = `${getRace(state.raceId).name} · ${classData.name}`;
-    setHeroArt(elements.classArt, state.raceId, classData.id, title + " portresi");
     const art = elements.classArt;
-    if (art.dataset.aura !== classData.id && appearance.canMove()) {
-      const hues = { hunter:"#b1d870", mage:"#72dfff", paladin:"#ffcb68", warrior:"#ff8350",
-        priest:"#fffdea", rogue:"#ad9ed6", warlock:"#8fff89", shaman:"#73acff", druid:"#56dfa0" };
-      const hue = hues[classData.id] || "#ffdb99";
-      art.animate?.([{boxShadow:"inset 0 0 0 transparent"},
-        {boxShadow:"inset 0 0 36px "+hue,offset:.32},
-        {boxShadow:"inset 0 0 0 transparent"}],{duration:780});
+    const previous = art.style.backgroundImage;
+    setHeroArt(art, state.raceId, classData.id, title + " portresi");
+    if (previous !== art.style.backgroundImage || !art.dataset.aura) {
+      showSelectionEffect(art, classData.id, previous);
+      art.dataset.aura = classData.id;
     }
-    art.dataset.aura = classData.id;
     elements.portraitCaption.textContent = specialization ? title + " · " + specialization.name : title;
     renderSpecializationFocus(specialization);
   };
@@ -567,6 +563,10 @@ function initializeCharacterExplorer() {
     elements.resultCount.textContent = `${getMatchingClasses().length} sınıf eşleşiyor`;
     elements.factionChoiceView.hidden = Boolean(state.factionId);
     elements.factionDetailView.hidden = !state.factionId;
+    if (!state.raceId) delete elements.classArt.dataset.aura;
+    if (state.factionId && explorer.dataset.faction !== state.factionId) {
+      showSelectionEffect(elements.factionBanner, state.factionId);
+    }
     explorer.dataset.faction = state.factionId || "none";
 
     renderFactionChoices();
@@ -2961,3 +2961,32 @@ function initializeHarbor(hero) {
   });
 }
 document.querySelectorAll(".home-hero").forEach(initializeHarbor);
+
+// One short effect per selection. Changing specialization keeps the same portrait.
+function showSelectionEffect(host, kind, previous) {
+  host.querySelector(".selection-fx")?.remove();
+  if (!appearance.canMove()) return;
+  const layer = document.createElement("span");
+  layer.className = "selection-fx fx-" + kind;
+  layer.setAttribute("aria-hidden", "true");
+  if (previous) {
+    const cover = document.createElement("span");
+    cover.className = "previous-hero";
+    cover.style.backgroundImage = previous;
+    layer.append(cover);
+  }
+  const amounts = { alliance: 2, horde: 22, hunter: 7, mage: 14, paladin: 5,
+    priest: 8, warrior: 15, rogue: 5, warlock: 6, druid: 12, shaman: 4 };
+  for (let i = 0; i < amounts[kind]; i++) {
+    const mote = document.createElement("i");
+    const edge = 3 + (i * 7 % 19);
+    const x = kind === "horde" ? 3 + (i * 43 % 94) : i % 2 ? 100 - edge : edge;
+    mote.style.left = x + "%";
+    mote.style.top = (16 + i * 23 % 65) + "%";
+    mote.style.setProperty("--sway", (i % 2 ? -1 : 1) * (6 + i * 9 % 21) + "px");
+    mote.style.animationDelay = (i * 137 % 720) + "ms";
+    layer.append(mote);
+  }
+  host.append(layer);
+  setTimeout(() => layer.remove(), 3000);
+}
