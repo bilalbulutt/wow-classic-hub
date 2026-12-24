@@ -290,7 +290,7 @@ function initializeLetter() {
   function validate(field) {
     let error = "";
     if (field === topic && !topic.value) error = "Bir konu seç.";
-    if (field === reply && reply.value && (!reply.validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply.value))) {
+    if (field === reply && (!reply.validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply.value))) {
       error = "Geçerli bir e-posta adresi yaz.";
     }
     if (field === message && message.value.trim().length < 10) error = "Mesajını en az 10 karakterle anlat.";
@@ -305,20 +305,21 @@ function initializeLetter() {
   });
   const send = form.querySelector("button[type=submit]");
   const copy = form.querySelector("#copy-letter");
-  const direct = document.querySelector(".direct-mail");
+  let pending = false;
+  reply.required = true;
   const english = () => document.documentElement.lang === "en";
   let status;
   function updateLabels() {
     const en = english();
     const label = form.querySelector('label[for="reply"]');
     if (copy) {
-      label.textContent = en ? "Reply email (optional)" : "Yanıt adresin (isteğe bağlı)";
+      label.textContent = en ? "Your email" : "E-posta adresin";
       copy.textContent = en ? "Copy message" : "Mesajı kopyala";
     }
     const note = form.querySelector("#mail-note") || form.querySelector("p");
-    note.textContent = en ? "The recipient, subject and message are filled in. Tap Send in your email app." :
-      "Alıcı, konu ve mesaj hazır açılır. Gönderimi e-posta uygulamanda tamamla.";
-    send.textContent = en ? "Open email app →" : "E-postada aç →";
+    note.textContent = en ? "Web3Forms forwards your message and email address. Do not share passwords or account details." :
+      "Mesajın ve e-posta adresin Web3Forms aracılığıyla iletilir. Şifre veya hesap bilgisi paylaşma.";
+    send.textContent = pending ? (en ? "Sending…" : "Gönderiliyor…") : (en ? "Send →" : "Gönder →");
     if (status) result.textContent = status[en ? 1 : 0];
   }
   function notify(tr, en) {
@@ -340,13 +341,47 @@ function initializeLetter() {
     return !invalid.length;
   }
   send.disabled = false;
-  form.addEventListener("submit", event => {
+  function setPending(value) {
+    pending = value;
+    send.disabled = value;
+    if (copy) copy.disabled = value;
+    fields.forEach(field => { field.disabled = value; });
+    send.setAttribute("aria-busy", String(value));
+    updateLabels();
+  }
+  form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!valid()) return;
-    const { subject, body } = draft();
-    notify("Uygulama açılmadıysa mesajı kopyalayıp aşağıdaki adrese gönderebilirsin.",
-      "If no app opens, copy the message and send it to the address below.");
-    window.location.href = direct.href + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    if (pending || !valid()) return;
+    const data = new FormData(form);
+    data.set("access_key", "7a9a5b3a-8d5c-43cb-ac37-cb50e0f831ce");
+    data.set("subject", draft().subject);
+    data.set("from_name", "WoW Classic Hub");
+    status = null;
+    result.replaceChildren();
+    setPending(true);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST", body: data, headers: { Accept: "application/json" },
+        signal: controller.signal, credentials: "omit"
+      });
+      const info = await response.json();
+      if (response.ok && info.success === true) {
+        form.reset();
+        form.querySelector("#counter").textContent = "0 / 500";
+        notify("✓ Mesajın gönderildi. Teşekkürler!", "✓ Message sent. Thank you!");
+      } else if (response.status === 429) {
+        notify("Gönderim sınırına ulaşıldı. Aşağıdaki adrese yazabilirsin.", "Submission limit reached. Use the email address below.");
+      } else {
+        notify("Mesaj kabul edilmedi. Metni kopyalayıp aşağıdaki adrese gönderebilirsin.", "Message declined. Copy your message and email it to the address below.");
+      }
+    } catch {
+      notify("Gönderim doğrulanamadı. Mesajın ulaşmış olabilir. Metnin burada duruyor.", "No confirmation received. Your message may have gone through. Your text is still here.");
+    } finally {
+      clearTimeout(timer);
+      setPending(false);
+    }
   });
   if (!copy) return;
   copy.disabled = false;
