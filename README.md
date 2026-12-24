@@ -61,6 +61,10 @@ Adres çıkmazsa Mac’in Wi-Fi ayarlarındaki IP adresini kullan. Telefonda `12
 
 Durak değiştirirken haritadaki ışık altın bir iz bırakır. Addon kaydettiğinde simge görünür durumdaki çantaya doğru hareket eder. Sınıf portresi ve önerilen yetenek kısa bir ışık efektiyle vurgulanır. Hareketleri kapattığında bu efektler de durur.
 
+### Başarımlar
+
+Macera panelinde altı başarım bulunur. Karakter kaydetmek, Kamp ve Zindan görevlerini bitirmek, bir yeteneğin ayrıntılarını açmak, beş farklı addon kaydetmek ve aynı görev listesinde dört durağı tamamlamak başarım kazandırır. Kazanılanlar bu tarayıcıdaki karakterler arasında ortaktır. Görevleri sıfırladığında korunur, site verilerini temizlediğinde silinir.
+
 **Örnek akış** — Karakterler sayfasında Horde → Ork → Hunter → Survival seç. Aynı uzmanlığı Cüce olarak incele. Leveling rehberinde 25. seviyeyi seçip bir yeteneği aç. Macera panelinde profilini kaydet ve kendi hedefini ekle. Ana sayfaya döndüğünde ilerleme özetini görebilirsin.
 
 Harita dört aşamadan oluşur. Kamp 1–9, Köy 10–19, Zindan 20–59 ve Kale 60. seviyeyi kapsar. Bu aralıklar rehberin önerdiği aşamalardır. Site oyun hesabına bağlanmaz.

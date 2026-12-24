@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initializeCharacterExplorer();
   initializeLevelingGuide();
   initializeAddonGuide();
+  achievements.mount();
   initializeAdventureDashboard();
 });
 
@@ -1227,6 +1228,7 @@ function initializeLevelingGuide() {
       inspector.append(make("p", "talent-requirement", `Kilitli · Bu ağaca en az ${needed} puan vermelisin.${prerequisite}`));
     }
     sheet.showModal();
+    achievements.unlock("study");
   };
 
   const makeTalentNode = (talent, treeName, currentRanks, finalRanks, activeGroup, treeSpent, talentById, isResetRoute) => {
@@ -1958,6 +1960,12 @@ function initializeAdventureDashboard() {
 
   function updateProgress() {
     suggestGoal();
+    const cleared = chapters.map((_, index) => {
+      const group = tasks.filter(task => task.chapter === index);
+      return group.length > 0 && group.every(task => task.done);
+    });
+    achievements.unlock(hero && "hero", cleared[0] && "camp", cleared[2] && "dungeon",
+      cleared.every(Boolean) && "legend");
     const done = tasks.filter(task => task.done).length;
     const percent = tasks.length ? Math.floor(100 * done / tasks.length) : 0;
     byId("journey-percent").textContent = "%" + percent;
@@ -2194,6 +2202,7 @@ function initializeAdventureDashboard() {
       byId("journal-addons").textContent = "Addon listen okunamadı.";
       return;
     }
+    if (saved.length >= 5) achievements.unlock("pack");
     byId("journal-addons").textContent = saved.length
       ? saved.slice(0, 2).map(item => item.name).join(", ") + (saved.length > 2 ? " +" + (saved.length - 2) : "")
       : "Beğendiğin addonları burada bul.";
@@ -2718,6 +2727,7 @@ function initializeAddonGuide() {
     button.setAttribute("aria-pressed", String(active));
     button.setAttribute("aria-label", item.name + " · Listeme ekle");
     button.title = active ? "Listemden çıkar" : "Listeme ekle";
+    if (saved.size >= 5) achievements.unlock("pack");
     count.textContent = saved.size;
   }
 
@@ -2775,6 +2785,7 @@ function initializeAddonGuide() {
 
   function render() {
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.stage === stage)));
+    if (saved.size >= 5) achievements.unlock("pack");
     count.textContent = saved.size;
     tools.hidden = stage !== "start";
     let list;
@@ -2990,3 +3001,87 @@ function showSelectionEffect(host, kind, previous) {
   host.append(layer);
   setTimeout(() => layer.remove(), 3000);
 }
+
+// Permanent, browser-wide awards. Only store achievement IDs, never profile data.
+const achievements = (() => {
+  const key = "wowClassicHub.achievements.v1";
+  const badges = [
+    ["hero","🌱","İlk Adım","İlk karakterini kaydet.","First Step","Save your first character."],
+    ["camp","🧭","Kâşif","Kamp görevlerini tamamla.","Explorer","Finish the Camp tasks."],
+    ["study","📚","Bilgi Avcısı","Talent ağacında bir yeteneği aç.","Knowledge Seeker","Inspect a talent in the tree."],
+    ["pack","🎒","Hazırlıklı Maceracı","Listene 5 farklı addon ekle.","Prepared Adventurer","Save 5 different addons."],
+    ["dungeon","⚔️","Zindan Gezgini","Zindan görevlerini tamamla.","Dungeon Explorer","Finish the Dungeon tasks."],
+    ["legend","👑","Azeroth Efsanesi","Dört durağı da tamamla.","Legend of Azeroth","Complete all four stops."]
+  ];
+  const earned = new Set();
+  let board, toast, timer;
+  let recent = [];
+  const english = () => document.documentElement.lang === "en";
+  function read() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(ids)) for (const [id] of badges) if (ids.includes(id)) earned.add(id);
+    } catch { /* Private browsing can block storage. */ }
+  }
+  function paint() {
+    const en = english();
+    if (toast) toast.textContent = (en ? "Achievement unlocked · " : "Başarım kazandın · ") +
+      recent.map(b => b[1] + " " + b[en ? 4 : 2]).join(" · ");
+    if (!board) return;
+    const heading = document.createElement("h2");
+    heading.textContent = (en ? "Achievements" : "Başarımlar") + " · " + earned.size + " / 6";
+    const list = document.createElement("ul");
+    for (const badge of badges) {
+      const won = earned.has(badge[0]);
+      const row = document.createElement("li");
+      row.classList.toggle("earned", won);
+      const icon = document.createElement("span");
+      icon.setAttribute("aria-hidden","true");
+      icon.textContent = badge[1];
+      const title = document.createElement("strong");
+      title.textContent = badge[en ? 4 : 2] + (won ? " ✓" : "");
+      const status = won ? (en ? "Unlocked" : "Kazanıldı") : (en ? "Locked" : "Kilitli");
+      row.setAttribute("aria-label", status + " · " + title.textContent + " · " + badge[en ? 5 : 3]);
+      row.append(icon, title, badge[en ? 5 : 3]);
+      list.append(row);
+    }
+    board.replaceChildren(heading,list);
+  }
+  function mount() {
+    read();
+    const bottom = document.querySelector(".journal-bottom");
+    if (bottom) {
+      board = document.createElement("section");
+      board.className = "badge-shelf";
+      board.dataset.user = "";
+      bottom.before(board);
+    }
+    paint();
+    document.addEventListener("site-language",paint);
+    const refresh = () => { read(); paint(); };
+    window.addEventListener("pageshow",refresh);
+    window.addEventListener("storage",e => { if (e.key === key) refresh(); });
+    document.addEventListener("close",e => {
+      if (toast && e.target.contains(toast)) document.body.append(toast);
+    },true);
+  }
+  function unlock(...ids) {
+    if (!ids.some(id => id && !earned.has(id))) return;
+    read();
+    const fresh = badges.filter(b => ids.includes(b[0]) && !earned.has(b[0]));
+    if (!fresh.length) return;
+    fresh.forEach(b => earned.add(b[0]));
+    try { localStorage.setItem(key,JSON.stringify([...earned])); } catch { /* Keep in memory. */ }
+    clearTimeout(timer);
+    recent = fresh;
+    toast?.remove();
+    toast = document.createElement("div");
+    toast.className = "badge-toast";
+    toast.dataset.user = "";
+    toast.setAttribute("role","status");
+    (document.querySelector("dialog[open]") || document.body).append(toast);
+    paint();
+    timer = setTimeout(() => { toast.remove(); toast = null; }, 3500);
+  }
+  return {mount,unlock};
+})();
