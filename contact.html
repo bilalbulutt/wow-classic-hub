@@ -8,10 +8,10 @@
     <link rel="icon" type="image/png" sizes="64x64" href="img/compass.png">
     <link rel="icon" type="image/svg+xml" sizes="any" href="img/compass.svg">
     <script src="js/appearance.js"></script>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=mail-app-3">
     <script src="js/main.js" defer></script>
     <script src="js/language.js?v=71f8b2e" defer></script>
-    <script src="js/atlas.js?v=direct-json-2" defer></script>
+    <script src="js/atlas.js?v=mail-app-3" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -53,8 +53,7 @@
       </section>
       <section class="post-form" aria-labelledby="post-heading">
         <h2 id="post-heading">Mesajını yaz</h2>
-        <form id="letter" method="post" action="https://formsubmit.co/ajax/bilalbulutt7@gmail.com" novalidate>
-          <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+        <form id="letter" action="mailto:bilalbulutt7@gmail.com" novalidate>
           <label for="topic">Konu</label>
           <select name="topic" id="topic" required aria-describedby="topic-error">
             <option value="">Konu seç</option>
@@ -62,16 +61,17 @@
             <option>Teknik sorun</option><option>Diğer</option>
           </select>
           <small id="topic-error"></small>
-          <label for="reply">E-posta adresin</label>
-          <input name="email" id="reply" type="email" autocomplete="email" required maxlength="120" placeholder="ad@ornek.com" aria-describedby="reply-error">
+          <label for="reply" data-user>Yanıt adresin (isteğe bağlı)</label>
+          <input name="email" id="reply" type="email" autocomplete="email" maxlength="120" placeholder="ad@ornek.com" aria-describedby="reply-error">
           <small id="reply-error"></small>
           <label for="message">Mesajın <span id="counter">0 / 500</span></label>
           <textarea name="message" id="message" rows="4" required minlength="10" maxlength="500" placeholder="Hangi sayfada neyi değiştirelim?" aria-describedby="message-error"></textarea>
           <small id="message-error"></small>
-          <p>Gönderdiğinde e-posta adresin ve mesajın FormSubmit aracılığıyla bize iletilir. Lütfen şifre veya hesap bilgisi paylaşma.</p>
-          <button class="button-link" type="submit" disabled>Gönder →</button>
+          <p id="mail-note" data-user>Alıcı, konu ve mesaj hazır açılır. Gönderimi e-posta uygulamanda tamamla.</p>
+          <button class="button-link" type="submit" data-user disabled>E-postada aç →</button>
+          <button class="text-link" type="button" id="copy-letter" data-user disabled>Mesajı kopyala</button>
           <noscript>Göndermek için aşağıdaki e-posta adresini kullan.</noscript>
-          <div role="status" id="letter-status"></div>
+          <div role="status" id="letter-status" data-user></div>
         </form>
         <a class="direct-mail" href="mailto:bilalbulutt7@gmail.com">bilalbulutt7@gmail.com</a>
       </section>
