@@ -5439,3 +5439,13 @@ body:has(dialog[open]) {overflow:hidden}
 @media (max-width:980px) { .brand-name small{display:none} .header-inner{gap:.4rem} .book-tools{gap:.22rem} }
 @media (max-width:410px) { .brand-name{font-size:.85rem} .header-inner{width:96%} }
 @media (max-width:360px) { .header-inner .brand-name{display:none} }
+
+#copy-letter {
+  color: var(--parchment);
+  background: transparent;
+  padding: .75rem 1rem;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+#copy-letter:hover { color: var(--brass); }
