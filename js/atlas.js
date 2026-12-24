@@ -155,9 +155,9 @@
       const info = make("div");
       info.append(make("small",side+" · "+role),make("strong",name+" · "+spec),
         make("p",trEn(result[4]+" istiyorsan bu uzmanlığı dene.",result[5]+".")));
-      const explore = make("a",trEn("Karakteri incele →","Explore character (TR) →"));
+      const explore = make("a",trEn("Karakteri incele →","Explore character →"));
       explore.href = "characters.html#"+query;
-      const talents = make("a",trEn("Yetenek ağacına git →","See talents (TR) →"));
+      const talents = make("a",trEn("Yetenek ağacına git →","See talents →"));
       talents.href = "leveling.html#"+new URLSearchParams({class:id,spec:build,level:10});
       info.append(explore,talents);
       card.append(portrait,info);
@@ -209,21 +209,21 @@
     heading.textContent = trEn("Rehber pusulası","Field guide");
     caption.textContent = trEn("Bugün nereye gidiyoruz?", "Where to next?");
     language.textContent = trEn("EN","TR");
-    language.setAttribute("aria-label",trEn("English quick guide","Türkçe hızlı rehber"));
+    language.setAttribute("aria-label",trEn("Switch site to English","Siteyi Türkçeye çevir"));
     close.setAttribute("aria-label",trEn("Kapat","Close"));
-    tour.textContent = trEn("Rotalar","Routes (TR)");
+    tour.textContent = trEn("Rotalar","Routes");
     picker.textContent = trEn("Sınıfını bul","Find a class");
     glossary.textContent = trEn("Oyun sözlüğü","Glossary");
     for (const tab of menu.children) tab.setAttribute("aria-pressed",String(section === tab));
     search.hidden = section !== glossary;
     search.placeholder = trEn("Terim ara · ör. aggro, ganimet","Find a term · e.g. aggro, loot");
     search.setAttribute("aria-label",search.placeholder);
-    contact.textContent = trEn("İletişim →","Contact (TR) →");
+    contact.textContent = trEn("İletişim →","Contact →");
     appearance.sync();
     showResults();
   }
   function openBook(en, start = tour) {
-    english = en;
+    english = siteLanguage.english;
     choices.length = 0;
     section = start;
     search.value = "";
@@ -254,7 +254,8 @@
           event.clientY < rect.top || event.clientY > rect.bottom) atlas.close();
     }
   });
-  language.addEventListener("click", () => { english = !english; render(); });
+  language.addEventListener("click", () => { siteLanguage.set(!english); });
+  document.addEventListener("site-language", () => { english = siteLanguage.english; if (atlas.open) render(); });
   for (const tab of menu.children) {
     tab.addEventListener("click", () => {
       section = tab;
@@ -286,6 +287,7 @@ function initializeLetter() {
   const message = form.querySelector("#message");
   const result = form.querySelector("#letter-status");
   const fields = [topic, reply, message];
+  document.addEventListener("site-language", () => { if(result.querySelector("a")) form.requestSubmit(); });
   function validate(field) {
     let error = "";
     if (field === topic && !topic.value) error = "Bir konu seç.";
@@ -309,7 +311,7 @@ function initializeLetter() {
       invalid[0].focus();
       return;
     }
-    const body = message.value.trim() + "\r\n\r\nİletişim · " + reply.value.trim();
+    const body = message.value.trim() + (siteLanguage.english ? "\r\n\r\nContact · " : "\r\n\r\nİletişim · ") + reply.value.trim();
     const link = document.createElement("a");
     link.href = document.querySelector(".direct-mail").href +
       "?subject=" + encodeURIComponent("WoW Classic Hub · " + topic.value) +

@@ -1723,7 +1723,7 @@ function initializeAdventureDashboard() {
     && Object.hasOwn(portraits, h.class) && Object.hasOwn(portraits[h.class], h.spec);
   const ranges = ["1–9", "10–19", "20–59", "60"];
   const stopFor = n => n < 10 ? 0 : n < 20 ? 1 : n < 60 ? 2 : 3;
-  const stopName = i => pins[i].querySelector("b").textContent;
+  const stopName = i => siteLanguage.source(pins[i].querySelector("b"));
   let tasks = starterTasks();
   let current = 0;
   let hero = null;
@@ -1909,6 +1909,7 @@ function initializeAdventureDashboard() {
     if (upcoming) {
       const item = details(upcoming);
       label.textContent = "Sıradaki hedefin · " + stopName(target);
+      title.toggleAttribute("data-user",upcoming.id.startsWith("custom-"));
       title.textContent = item.text;
       tip.textContent = item.tip || "Tamamladığında bu hedefi listende işaretle.";
       if (here && item.href) {
@@ -1922,6 +1923,7 @@ function initializeAdventureDashboard() {
     } else {
       const empty = !tasks.some(t => t.chapter === home);
       label.textContent = hero ? "Seviyene uygun durak · " + place : "Yolculuğun";
+      title.removeAttribute("data-user");
       title.textContent = allDone ? "Tüm hedeflerini tamamladın!" : empty ? "Kendi hedefini ekle" : place + " hedeflerini tamamladın!";
       tip.textContent = hero && home < 3 ? [ "10. seviyede Köy", "20. seviyede Zindan", "60. seviyede Kale" ][home] +
         " önerilecek. Dilersen şimdiden haritadan incele." : "Yeni bir hedef ekleyebilir veya diğer duraklara göz atabilirsin.";
@@ -1981,6 +1983,7 @@ function initializeAdventureDashboard() {
       box.checked = task.done;
       const text = document.createElement("span");
       const itemInfo = details(task);
+      if (task.id.startsWith("custom-")) text.dataset.user = "";
       text.textContent = itemInfo.text;
       label.append(box, text);
       item.append(label);
@@ -2367,7 +2370,7 @@ function initializeAdventureDashboard() {
 
   deleteProfile.addEventListener("click", () => {
     if (!profiles[Number(chooser.value)]) return;
-    byId("delete-name").textContent = chooser.selectedOptions[0].text;
+    byId("delete-name").textContent = siteLanguage.source(chooser.selectedOptions[0]);
     deleteDialog.returnValue = "";
     deleteDialog.showModal();
   });
@@ -2712,7 +2715,7 @@ function initializeAddonGuide() {
         if (!item.groups) return false;
         if (!term) return group === "all" || item.groups.includes(group);
         const fields = [item.name, item.topic, item.keywords, item.description];
-        return fields.some(field => field && normalizeSearch(field).includes(term));
+        return fields.some(field => field && (normalizeSearch(field).includes(term) || normalizeSearch(siteLanguage.translate(field)).includes(term)));
       });
       tip.textContent = beginnerTips[group];
       if (term) {
@@ -2854,7 +2857,7 @@ function initializeFirstSteps() {
     const choice = choices[Number(pvp.checked) + 2 * Number(rp.checked)];
     const name = document.createElement("strong");
     name.textContent = choice.querySelector("dt").textContent;
-    result.replaceChildren(name, " · ", choice.querySelector("dd").textContent);
+    result.replaceChildren(name, " · ", siteLanguage.source(choice.querySelector("dd")));
   }
   quiz.hidden = false;
   quiz.addEventListener("change", recommendRealm);

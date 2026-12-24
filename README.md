@@ -55,7 +55,7 @@ Adres çıkmazsa Mac’in Wi-Fi ayarlarındaki IP adresini kullan. Telefonda `12
 Üst menüdeki kitap simgesi her sayfadan **Pusula**’yı açar. **Rotalar** sekmesi beş rehbere, **Sınıfını bul** ise tarafına, rolüne ve oyun tarzına göre bir karaktere yönlendirir. Örneğin Horde → DPS → Hayvan dostumla uzaktan savaşmak yolunu izleyince Ork Hunter ve Beast Mastery önerilir. Sonuç ekranından karaktere veya 10. seviyedeki yeteneklere geçebilirsin. Bu seçim mevcut profilini değiştirmez.
 
 - **Oyun sözlüğü** 27 terim içerir. Klavyede `/` ile sözlüğü aç, “loot” veya “ganimet” yaz. **Esc** pencereyi kapatır.
-- **EN / TR** hızlı rehberin, sınıf önerilerinin ve sözlük açıklamalarının dilini değiştirir. Ayrıntılı sayfalar Türkçedir.
+- **EN / TR** düğmesi üst menüde ve Pusula’da bulunur. Yedi sayfanın dilini birlikte değiştirir. [js/language.js](js/language.js) dinamik metinleri de çevirir ve tercihi tarayıcıda saklar. Kendi yazdığın mesajlar ve hedefler olduğu gibi kalır.
 - **Güneş ve ay** simgeleri açık ve koyu tema arasında geçiş yapar. Hareketleri pusuladan veya ana sayfadaki duraklatma düğmesinden kapatabilirsin. Cihazda hareket azaltma açıksa site bu tercihe uyar.
 - **İletişim** sayfası mesajı otomatik göndermez. Taslağı kontrol edip kendi e-posta uygulamanda gönderirsin. E-posta uygulaman yoksa sayfadaki adresi kopyalayabilirsin. Form bilgileri sitede saklanmaz.
 
@@ -99,7 +99,7 @@ Tarayıcının Fetch API’si üç yerel veri dosyasını okur. Harici bir API a
 
 **Kendi katkılarım** — WoW Classic Era deneyimimden yola çıkarak rehberin konusunu ve oyuncunun ilk görevden ilk raid’e kadar izleyeceği yolu belirledim. Başlangıç listesine Plater, Titan Panel ve Pawn gibi eklentilerin eklenmesini önerdim. Portreleri ve yetenek ağacının görünümünü inceleyip hangi görsellerin değişeceğini belirledim. Güncellemeleri yerel projeme uyguladım ve Safari’de denedim. Uzmanlık değiştirirken ikinci karakter oluştuğunu tespit edip düzeltmeyi kontrol ettim. Son incelemede temalar, animasyonlar, dil desteği, iletişim ve sekme simgesi için örnekler ve geri bildirim verdim.
 
-**Yapay zekâ desteği** — Araştırma, eklenti bilgilerinin ve Türkçe metinlerin hazırlanması, HTML, CSS ve JavaScript kodlarının geliştirilmesi, JSON verilerinin düzenlenmesi, hata düzeltmeleri, otomatik testler ve README için ChatGPT ve Codex kullandım. Portreler, manzaralar ve [yetenek simgeleri](img/talents/ATTRIBUTION.md) OpenAI görsel üretim araçlarıyla hazırlandı. Pusula simgesinin SVG kodu, iki dilli hızlı rehber, sınıf önerileri, tema, hareketler ve iletişim formu da yapay zekâ desteğiyle hazırlandı. Hazır site şablonu veya arayüz kütüphanesi kullanılmadı.
+**Yapay zekâ desteği** — Araştırma, eklenti bilgilerinin ve Türkçe metinlerin hazırlanması, HTML, CSS ve JavaScript kodlarının geliştirilmesi, JSON verilerinin düzenlenmesi, hata düzeltmeleri, otomatik testler ve README için ChatGPT ve Codex kullandım. Portreler, manzaralar ve [yetenek simgeleri](img/talents/ATTRIBUTION.md) OpenAI görsel üretim araçlarıyla hazırlandı. Pusula simgesinin SVG kodu, site genelindeki İngilizce çeviriler, iki dilli hızlı rehber, sınıf önerileri, tema, hareketler ve iletişim formu da yapay zekâ desteğiyle hazırlandı. Hazır site şablonu veya arayüz kütüphanesi kullanılmadı.
 
 ## Testler
 

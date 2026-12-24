@@ -21,7 +21,7 @@ const appearance = (() => {
     theme.setAttribute("aria-label", theme.title);
     document.querySelectorAll("[data-motion]").forEach(button => {
       button.hidden = system.matches;
-      const en = button.closest('[lang="en"]');
+      const en = button.closest('.atlas[lang="en"]');
       const start = en ? "Resume motion" : "Hareketi başlat";
       const stop = en ? "Pause motion" : "Hareketi durdur";
       button.title = paused ? start : stop;

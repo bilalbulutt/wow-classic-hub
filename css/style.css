@@ -5433,3 +5433,9 @@ body:has(dialog[open]) {overflow:hidden}
 @media (prefers-reduced-motion:reduce) {
   .sea-air {display:none}
 }
+
+.book-tools .language-switch {font:700 .8rem system-ui;letter-spacing:.04em}
+@media (max-width:1300px) { .book-tools .open-atlas span{display:none} .header-inner .site-nav{gap:.7rem} }
+@media (max-width:980px) { .brand-name small{display:none} .header-inner{gap:.4rem} .book-tools{gap:.22rem} }
+@media (max-width:410px) { .brand-name{font-size:.85rem} .header-inner{width:96%} }
+@media (max-width:360px) { .header-inner .brand-name{display:none} }
