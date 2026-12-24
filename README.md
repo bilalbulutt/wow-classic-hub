@@ -78,16 +78,16 @@ Proje HTML, CSS ve tarayıcıda çalışan JavaScript ile hazırlandı. Aşağı
 | Anlamsal HTML ve ortak menü | [index.html](index.html) 5–47, 110. Yedi sayfada da viewport, ana gezinme, içeriğe atlama bağlantısı ve alt bilgi bulunur. |
 | CSS değişkenleri, Flexbox ve Grid | [css/style.css](css/style.css) 1, 97, 1568 ve 5213. Tek harici stil dosyası kullanılır. |
 | Mobil menü ve klavye | [css/style.css](css/style.css) 826, 865 ve 4903. [js/main.js](js/main.js) 11. Menü tıklama ve Escape ile yönetilir. |
-| Tema ve animasyonlar | [js/appearance.js](js/appearance.js), [css/style.css](css/style.css) 5248 ve 5366, [js/atlas.js](js/atlas.js) 324. Tema ve hareket tercihi sayfalar arasında korunur. |
+| Tema ve animasyonlar | [js/appearance.js](js/appearance.js), [css/style.css](css/style.css) 5248 ve 5366, [js/atlas.js](js/atlas.js) 403. Tema ve hareket tercihi sayfalar arasında korunur. |
 | DOM ve olaylar | [js/atlas.js](js/atlas.js) 89 ve 108, [js/main.js](js/main.js) 96 ve 2756. Seçimler dizilerden `createElement` ile üretilir. `classList` ve `addEventListener` ile görünüm, tıklama, giriş ve klavye olayları yönetilir. |
 | JSON, yükleme, hata ve yeniden deneme | [js/main.js](js/main.js) 657 ve 1562. `fetch` ve `async/await` ile veri yüklenir ve HTTP yanıtı kontrol edilir. |
 | Arama, filtre ve favoriler | [js/main.js](js/main.js) 2567 ve 2734, [js/atlas.js](js/atlas.js) 265. Addon kataloğu kategori ve metne, sözlük iki dildeki arama terimlerine göre süzülür. |
-| İletişim formu | [contact.html](contact.html) 55 ve [js/atlas.js](js/atlas.js) içindeki `initializeLetter()`. `required`, `type="email"` ve `minlength` kullanılır. `preventDefault()` sonrası alanlar doğrulanır ve gönderim sonucu gösterilir. |
+| İletişim formu | [contact.html](contact.html) 56 ve [js/atlas.js](js/atlas.js) içindeki `initializeLetter()`. `required`, `type="email"` ve `minlength` kullanılır. `preventDefault()` sonrası alanlar doğrulanır ve gönderim sonucu gösterilir. |
 | Hedefler ve kalıcı kayıt | [dashboard.html](dashboard.html) 116 ve 190, [js/main.js](js/main.js) 1796, 2102, 2383 ve 2656. Hedeflerde uzunluk ve tekrar kontrolü yapılır. Girdiler `textContent` ile gösterilir. |
 
 ## Veriler ve kaynaklar
 
-Tarayıcının Fetch API’si üç yerel veri dosyasını okur. Harici bir API anahtarı gerekmez.
+Tarayıcının Fetch API’si üç yerel veri dosyasını okur. Bu veriler için anahtar gerekmez. İletişim formunun herkese açık Web3Forms anahtarı `js/atlas.js` içinde tanımlıdır.
 
 - [characters.json](data/characters.json) tarafları, ırkları, oynanabilir sınıfları ve 27 uzmanlığı tanımlar.
 - [leveling.json](data/leveling.json) sınıf değerlendirmelerini, puan sırasını ve kaynak bağlantılarını içerir. Dokuz rota Icy Veins rehberlerine dayanır. Diğer 18 rota, yetenek kurallarına göre hazırlanmış alternatif örneklerdir. Oyun sonu için ayrı bir dağılım gerekebilir.
@@ -103,7 +103,7 @@ Tarayıcının Fetch API’si üç yerel veri dosyasını okur. Harici bir API a
 
 ## Testler
 
-Chromium’da 320–1440 piksel aralığındaki ekran düzenleri, 40 ırk ve sınıf eşleşmesi, 120 uzmanlık görünümü ve 1.620 seviye durumu kontrol edildi. Karakter düzenleme, silmeyi iptal etme, son karakteri silme ve sayfayı yenileyince kayıtların korunması da test edildi. Yedi sayfa iki temada dokuz ekran genişliğinde kontrol edildi. Sınıf önerilerinin 18 olası sonucu ve bunların 36 bağlantısı, iki dilli arama, hareket tercihleri, form hataları ve örnek sunucu yanıtları denendi. Test sırasında e-posta gönderilmedi. Telefon görüntüleri tarayıcı emülasyonundan alındı.
+Chromium’da 320–1440 piksel aralığındaki ekran düzenleri, 40 ırk ve sınıf eşleşmesi, 120 uzmanlık görünümü ve 1.620 seviye durumu kontrol edildi. Karakter düzenleme, silmeyi iptal etme, son karakteri silme ve sayfayı yenileyince kayıtların korunması da test edildi. Yedi sayfa iki temada dokuz ekran genişliğinde kontrol edildi. Sınıf önerilerinin 18 olası sonucu ve bunların 36 bağlantısı, iki dilli arama, hareket tercihleri, form hataları ve örnek sunucu yanıtları denendi. Otomatik testlerde gerçek e-posta gönderilmedi. Canlı sitedeki ayrı Web3Forms denemesinde e-postanın alıcıya ulaştığı doğrulandı. Telefon görüntüleri tarayıcı emülasyonundan alındı.
 
 ## Ekran görüntüleri
 
